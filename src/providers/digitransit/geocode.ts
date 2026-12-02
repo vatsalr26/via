@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { LatLon, Locale, Place } from '@/domain/types';
-import { rankPlaces, type GeoFeature, kindOf } from '@/domain/geocode-rank';
+import { aliasQuery, rankPlaces, type GeoFeature, kindOf } from '@/domain/geocode-rank';
 import { fetchJson } from '@/server/http';
 import { TtlCache } from '@/server/cache';
 import { requireKey } from './client';
@@ -36,7 +36,7 @@ async function call(path: 'search' | 'autocomplete' | 'reverse', params: Record<
 }
 
 export async function searchPlaces({ text, locale, focus, signal }: { text: string; locale: Locale; focus?: LatLon; signal?: AbortSignal }): Promise<Place[]> {
-  const q = text.trim().replace(/\s+/g, ' ').slice(0, 120);
+  const q = aliasQuery(text.trim().replace(/\s+/g, ' ').slice(0, 120));
   if (q.length < 2) return [];
   // Focus defaults to central Helsinki, where most trips start; round it so the cache works.
   const f = focus ?? { lat: 60.17, lon: 24.94 };

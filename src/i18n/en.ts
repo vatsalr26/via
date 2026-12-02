@@ -196,7 +196,7 @@ const en = {
     transportPage: 'Official public transport page',
     operatorSite: 'Operator website (from timetable data)',
     unknown: 'No fare in the data for this ride',
-    adult: 'Adult fare. Discounts are listed on the operator’s page.',
+    adult: 'Adult fare from the timetable data. The price can depend on how you buy (app, machine or contactless), and discounts exist; the operator’s page has the full list.',
   },
   live: {
     title: 'Live trip',

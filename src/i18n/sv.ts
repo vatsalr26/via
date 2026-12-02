@@ -189,7 +189,7 @@ const sv: Dict = {
     transportPage: 'Officiell sida om kollektivtrafik',
     operatorSite: 'Trafikföretagets webbplats (från tidtabellsdata)',
     unknown: 'Inget pris i data för den här delen',
-    adult: 'Vuxenpris. Rabatter finns på trafikföretagets sida.',
+    adult: 'Vuxenpris från tidtabellsdata. Priset kan bero på hur du köper (app, automat eller kontaktlöst), och det finns rabatter; hela prislistan finns på trafikföretagets sida.',
   },
   live: {
     title: 'Resa i realtid',

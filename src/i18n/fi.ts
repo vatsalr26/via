@@ -189,7 +189,7 @@ const fi: Dict = {
     transportPage: 'Virallinen joukkoliikennesivu',
     operatorSite: 'Liikennöitsijän sivusto (aikataulutiedoista)',
     unknown: 'Tälle osuudelle ei ole hintaa tiedoissa',
-    adult: 'Aikuisen hinta. Alennukset löytyvät liikennöitsijän sivuilta.',
+    adult: 'Aikuisen hinta aikataulutiedoista. Hinta voi riippua ostotavasta (sovellus, automaatti tai lähimaksu), ja alennuksia on saatavilla; täysi hinnasto on liikennöitsijän sivulla.',
   },
   live: {
     title: 'Reaaliaikainen matka',

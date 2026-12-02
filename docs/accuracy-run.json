@@ -1,0 +1,1778 @@
+[
+ {
+  "from": "Tikkurila rautatieasema",
+  "to": "Helsingin päärautatieasema",
+  "at": "2026-12-04T08:00",
+  "planner": "hsl",
+  "note": "commuter rail",
+  "fromLabel": "Tikkurilan rautatieasema, Jokiniemi, Vantaa",
+  "toLabel": "Helsingin päärautatieasema, Kaivokatu 1, Helsinki",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "08:03",
+    "end": "08:20",
+    "ride": "R 08:05"
+   },
+   {
+    "start": "08:08",
+    "end": "08:25",
+    "ride": "Z 08:10"
+   },
+   {
+    "start": "08:13",
+    "end": "08:30",
+    "ride": "R 08:15"
+   },
+   {
+    "start": "08:18",
+    "end": "08:44",
+    "ride": "P 08:21"
+   },
+   {
+    "start": "08:23",
+    "end": "08:49",
+    "ride": "K 08:26"
+   },
+   {
+    "start": "08:33",
+    "end": "08:50",
+    "ride": "R 08:35"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Tikkurilan%20rautatieasema%3A%3A60.292895%2C25.044487/Helsingin%20p%C3%A4%C3%A4rautatieasema%3A%3A60.170747%2C24.941445?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:03",
+    "end": "08:19",
+    "ride": "R 08:05"
+   },
+   {
+    "start": "08:08",
+    "end": "08:24",
+    "ride": "Z 08:10"
+   },
+   {
+    "start": "08:13",
+    "end": "08:29",
+    "ride": "R 08:15"
+   },
+   {
+    "start": "08:18",
+    "end": "08:44",
+    "ride": "P 08:21"
+   },
+   {
+    "start": "08:23",
+    "end": "08:49",
+    "ride": "K 08:26"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Helsinki-Vantaan lentoasema",
+  "to": "Kamppi",
+  "at": "2026-12-04T08:00",
+  "planner": "hsl",
+  "note": "airport train + metro",
+  "fromLabel": "Helsinki-Vantaan lentoasema, Lentoasemantie 1, Vantaa",
+  "toLabel": "Kamppi, Helsinki",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "08:02",
+    "end": "08:53",
+    "ride": "P 08:12"
+   },
+   {
+    "start": "08:02",
+    "end": "08:54",
+    "ride": "P 08:12"
+   },
+   {
+    "start": "08:04",
+    "end": "08:59",
+    "ride": "I 08:14"
+   },
+   {
+    "start": "08:04",
+    "end": "08:59",
+    "ride": "I 08:14"
+   },
+   {
+    "start": "08:12",
+    "end": "09:02",
+    "ride": "P 08:22"
+   },
+   {
+    "start": "08:12",
+    "end": "09:04",
+    "ride": "P 08:22"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Helsinki-Vantaan%20lentoasema%3A%3A60.318933%2C24.968296/Kamppi%3A%3A60.169018%2C24.932362?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:03",
+    "end": "08:53",
+    "ride": "P 08:12"
+   },
+   {
+    "start": "08:05",
+    "end": "08:58",
+    "ride": "I 08:14"
+   },
+   {
+    "start": "08:13",
+    "end": "09:02",
+    "ride": "P 08:22"
+   },
+   {
+    "start": "08:13",
+    "end": "09:03",
+    "ride": "P 08:22"
+   },
+   {
+    "start": "08:15",
+    "end": "09:08",
+    "ride": "I 08:24"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Kamppi",
+  "to": "Otaniemi",
+  "at": "2026-12-04T08:00",
+  "planner": "hsl",
+  "note": "metro",
+  "fromLabel": "Kamppi, Helsinki",
+  "toLabel": "Otaniemi, Espoo",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "08:02",
+    "end": "08:25",
+    "ride": "M2 08:04"
+   },
+   {
+    "start": "08:05",
+    "end": "08:28",
+    "ride": "M1 08:07"
+   },
+   {
+    "start": "08:08",
+    "end": "08:31",
+    "ride": "M2 08:10"
+   },
+   {
+    "start": "08:11",
+    "end": "08:34",
+    "ride": "M1 08:13"
+   },
+   {
+    "start": "08:14",
+    "end": "08:37",
+    "ride": "M2 08:16"
+   },
+   {
+    "start": "08:17",
+    "end": "08:40",
+    "ride": "M1 08:19"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Kamppi%3A%3A60.169018%2C24.932362/Otaniemi%3A%3A60.187938%2C24.83182?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:02",
+    "end": "08:25",
+    "ride": "M2 08:04"
+   },
+   {
+    "start": "08:05",
+    "end": "08:28",
+    "ride": "M1 08:07"
+   },
+   {
+    "start": "08:08",
+    "end": "08:31",
+    "ride": "M2 08:10"
+   },
+   {
+    "start": "08:11",
+    "end": "08:34",
+    "ride": "M1 08:13"
+   },
+   {
+    "start": "08:14",
+    "end": "08:37",
+    "ride": "M2 08:16"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Itäkeskus",
+  "to": "Leppävaara",
+  "at": "2026-12-04T08:00",
+  "planner": "hsl",
+  "note": "cross-town",
+  "fromLabel": "Itäkeskus, Puotinharju, Helsinki",
+  "toLabel": "Leppävaara, Pohjois-Leppävaara, Espoo",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "08:00",
+    "end": "08:42",
+    "ride": "54 08:03"
+   },
+   {
+    "start": "08:00",
+    "end": "08:50",
+    "ride": "15 08:02"
+   },
+   {
+    "start": "08:04",
+    "end": "08:51",
+    "ride": "M1 08:09"
+   },
+   {
+    "start": "08:12",
+    "end": "08:54",
+    "ride": "15 08:14"
+   },
+   {
+    "start": "08:13",
+    "end": "08:54",
+    "ride": "M2 08:18"
+   },
+   {
+    "start": "08:06",
+    "end": "08:56",
+    "ride": "15 08:08"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/It%C3%A4keskus%3A%3A60.209595%2C25.074508/Lepp%C3%A4vaara%3A%3A60.21948%2C24.813541?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:00",
+    "end": "08:42",
+    "ride": "54 08:03"
+   },
+   {
+    "start": "08:01",
+    "end": "08:50",
+    "ride": "15 08:02"
+   },
+   {
+    "start": "08:04",
+    "end": "08:50",
+    "ride": "M1 08:09"
+   },
+   {
+    "start": "08:13",
+    "end": "08:54",
+    "ride": "15 08:14"
+   },
+   {
+    "start": "08:07",
+    "end": "08:56",
+    "ride": "15 08:08"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Kauppatori, Helsinki",
+  "to": "Suomenlinna",
+  "at": "2026-12-04T10:00",
+  "planner": "hsl",
+  "note": "ferry",
+  "fromLabel": "Kauppatorin saaristoliikennelaituri, Kaartinkaupunki, Helsinki",
+  "toLabel": "Suomenlinna (liikenne), Suomenlinna, Helsinki",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "10:39",
+    "end": "10:55",
+    "ride": "19 10:40"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Kauppatorin%20saaristoliikennelaituri%3A%3A60.166873%2C24.954903/Suomenlinna%3A%3A60.149082%2C24.984226?time=1796371200&arriveBy=false",
+  "official": [
+   {
+    "start": "10:39",
+    "end": "10:55",
+    "ride": "19 10:40"
+   },
+   {
+    "start": "11:19",
+    "end": "11:35",
+    "ride": "19 11:20"
+   },
+   {
+    "start": "11:59",
+    "end": "12:15",
+    "ride": "19 12:00"
+   },
+   {
+    "start": "12:59",
+    "end": "13:15",
+    "ride": "19 13:00"
+   },
+   {
+    "start": "13:39",
+    "end": "13:55",
+    "ride": "19 13:40"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Hakaniemi",
+  "to": "Tapiola",
+  "at": "2026-12-04T08:00",
+  "planner": "hsl",
+  "note": "metro",
+  "fromLabel": "Hakaniemi, Siltasaari, Helsinki",
+  "toLabel": "Tapiola (M), Tapiolan Keskus, Espoo",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "08:01",
+    "end": "08:29",
+    "ride": "M1 08:09"
+   },
+   {
+    "start": "08:04",
+    "end": "08:32",
+    "ride": "M2 08:12"
+   },
+   {
+    "start": "08:07",
+    "end": "08:35",
+    "ride": "M1 08:15"
+   },
+   {
+    "start": "08:10",
+    "end": "08:38",
+    "ride": "M2 08:18"
+   },
+   {
+    "start": "08:13",
+    "end": "08:41",
+    "ride": "M1 08:21"
+   },
+   {
+    "start": "08:16",
+    "end": "08:44",
+    "ride": "M2 08:24"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Hakaniemi%3A%3A60.179002%2C24.95128/Tapiola%20(M)%3A%3A60.175022%2C24.804236?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:01",
+    "end": "08:29",
+    "ride": "M1 08:09"
+   },
+   {
+    "start": "08:04",
+    "end": "08:32",
+    "ride": "M2 08:12"
+   },
+   {
+    "start": "08:07",
+    "end": "08:35",
+    "ride": "M1 08:15"
+   },
+   {
+    "start": "08:10",
+    "end": "08:38",
+    "ride": "M2 08:18"
+   },
+   {
+    "start": "08:13",
+    "end": "08:41",
+    "ride": "M1 08:21"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Myyrmäki",
+  "to": "Helsinki-Vantaan lentoasema",
+  "at": "2026-12-04T08:00",
+  "planner": "hsl",
+  "note": "ring rail",
+  "fromLabel": "Myyrmäki (junapysäkki), Myyrmäki, Vantaa",
+  "toLabel": "Helsinki-Vantaan lentoasema, Lentoasemantie 1, Vantaa",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "08:04",
+    "end": "08:30",
+    "ride": "P 08:05"
+   },
+   {
+    "start": "08:14",
+    "end": "08:40",
+    "ride": "P 08:15"
+   },
+   {
+    "start": "08:24",
+    "end": "08:50",
+    "ride": "P 08:25"
+   },
+   {
+    "start": "08:34",
+    "end": "09:00",
+    "ride": "P 08:35"
+   },
+   {
+    "start": "08:44",
+    "end": "09:10",
+    "ride": "P 08:45"
+   },
+   {
+    "start": "08:54",
+    "end": "09:20",
+    "ride": "P 08:55"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Myyrm%C3%A4ki%3A%3A60.261327%2C24.854751/Helsinki-Vantaan%20lentoasema%3A%3A60.318933%2C24.968296?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:04",
+    "end": "08:29",
+    "ride": "P 08:05"
+   },
+   {
+    "start": "08:14",
+    "end": "08:39",
+    "ride": "P 08:15"
+   },
+   {
+    "start": "08:24",
+    "end": "08:49",
+    "ride": "P 08:25"
+   },
+   {
+    "start": "08:34",
+    "end": "08:59",
+    "ride": "P 08:35"
+   },
+   {
+    "start": "08:44",
+    "end": "09:09",
+    "ride": "P 08:45"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Kerava",
+  "to": "Pasila",
+  "at": "2026-12-04T08:00",
+  "planner": "hsl",
+  "note": "zone D",
+  "fromLabel": "Kerava (junapysäkki), Kerava",
+  "toLabel": "Pasila (junapysäkki), Keski-Pasila, Helsinki",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "08:04",
+    "end": "08:26",
+    "ride": "R 08:06"
+   },
+   {
+    "start": "08:09",
+    "end": "08:45",
+    "ride": "K 08:12"
+   },
+   {
+    "start": "08:24",
+    "end": "08:46",
+    "ride": "R 08:26"
+   },
+   {
+    "start": "08:40",
+    "end": "09:02",
+    "ride": "Z 08:42"
+   },
+   {
+    "start": "08:54",
+    "end": "09:16",
+    "ride": "R 08:56"
+   },
+   {
+    "start": "08:59",
+    "end": "09:35",
+    "ride": "K 09:02"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Kerava%3A%3A60.404297%2C25.106028/Pasila%3A%3A60.198689%2C24.933521?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:04",
+    "end": "08:26",
+    "ride": "R 08:06"
+   },
+   {
+    "start": "08:09",
+    "end": "08:45",
+    "ride": "K 08:12"
+   },
+   {
+    "start": "08:24",
+    "end": "08:46",
+    "ride": "R 08:26"
+   },
+   {
+    "start": "08:40",
+    "end": "09:02",
+    "ride": "Z 08:42"
+   },
+   {
+    "start": "08:54",
+    "end": "09:16",
+    "ride": "R 08:56"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Kauppatori, Turku",
+  "to": "Turun lentoasema",
+  "at": "2026-12-04T08:00",
+  "planner": "foli",
+  "note": "Föli bus",
+  "fromLabel": "Kauppatori, Kauppatori VI, Turku",
+  "toLabel": "Turun lentoasema, Lentokenttä, Turku",
+  "viaRouter": "waltti",
+  "via": [
+   {
+    "start": "08:02",
+    "end": "08:26",
+    "ride": "1 08:03"
+   },
+   {
+    "start": "08:08",
+    "end": "08:32",
+    "ride": "1 08:09"
+   },
+   {
+    "start": "08:14",
+    "end": "08:38",
+    "ride": "1 08:15"
+   },
+   {
+    "start": "08:22",
+    "end": "08:46",
+    "ride": "1 08:23"
+   },
+   {
+    "start": "08:30",
+    "end": "08:54",
+    "ride": "1 08:31"
+   },
+   {
+    "start": "08:40",
+    "end": "09:04",
+    "ride": "1 08:41"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.foli.fi/reitti/Kauppatori%3A%3A60.451693%2C22.26669/Turun%20lentoasema%3A%3A60.511092%2C22.274211?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:02",
+    "end": "08:26",
+    "ride": "1 08:03"
+   },
+   {
+    "start": "08:08",
+    "end": "08:32",
+    "ride": "1 08:09"
+   },
+   {
+    "start": "08:14",
+    "end": "08:38",
+    "ride": "1 08:15"
+   },
+   {
+    "start": "08:22",
+    "end": "08:46",
+    "ride": "1 08:23"
+   },
+   {
+    "start": "08:30",
+    "end": "08:54",
+    "ride": "1 08:31"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Turun rautatieasema",
+  "to": "Turun satama",
+  "at": "2026-12-04T08:00",
+  "planner": "foli",
+  "note": "Föli bus",
+  "fromLabel": "Turun rautatieasema, Tuurepori VI, Turku",
+  "toLabel": "Turun satama, Rahti-satama, Turku",
+  "viaRouter": "waltti",
+  "via": [
+   {
+    "start": "08:00",
+    "end": "08:28",
+    "ride": "220 08:11"
+   },
+   {
+    "start": "08:02",
+    "end": "08:34",
+    "ride": "27 08:10"
+   },
+   {
+    "start": "08:00",
+    "end": "08:35",
+    "ride": "20 08:01"
+   },
+   {
+    "start": "08:04",
+    "end": "08:35",
+    "ride": "1 08:16"
+   },
+   {
+    "start": "08:08",
+    "end": "08:38",
+    "ride": "3 08:16"
+   },
+   {
+    "start": "08:09",
+    "end": "08:43",
+    "ride": "1 08:18"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.foli.fi/reitti/Turun%20rautatieasema%3A%3A60.455775%2C22.260661/Turun%20satama%3A%3A60.43958%2C22.226584?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:00",
+    "end": "08:28",
+    "ride": "220 08:11"
+   },
+   {
+    "start": "08:02",
+    "end": "08:34",
+    "ride": "27 08:10"
+   },
+   {
+    "start": "08:00",
+    "end": "08:35",
+    "ride": "20 08:01"
+   },
+   {
+    "start": "08:04",
+    "end": "08:35",
+    "ride": "1 08:16"
+   },
+   {
+    "start": "08:08",
+    "end": "08:38",
+    "ride": "3 08:16"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Kauppatori, Turku",
+  "to": "Kaarina",
+  "at": "2026-12-04T08:00",
+  "planner": "foli",
+  "note": "Föli regional",
+  "fromLabel": "Kauppatori, Kauppatori VI, Turku",
+  "toLabel": "Kaarina",
+  "viaRouter": "waltti",
+  "via": [
+   {
+    "start": "08:12",
+    "end": "08:41",
+    "ride": "22 08:15"
+   },
+   {
+    "start": "08:13",
+    "end": "08:41",
+    "ride": "801 08:19"
+   },
+   {
+    "start": "08:17",
+    "end": "08:43",
+    "ride": "6A 08:20"
+   },
+   {
+    "start": "08:18",
+    "end": "08:43",
+    "ride": "722S 08:25"
+   },
+   {
+    "start": "08:20",
+    "end": "08:49",
+    "ride": "3A 08:22"
+   },
+   {
+    "start": "08:21",
+    "end": "08:49",
+    "ride": "706 08:27"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.foli.fi/reitti/Kauppatori%3A%3A60.451693%2C22.26669/Kaarina%3A%3A60.40769%2C22.371838?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:13",
+    "end": "08:41",
+    "ride": "801 08:19"
+   },
+   {
+    "start": "08:18",
+    "end": "08:43",
+    "ride": "722S 08:25"
+   },
+   {
+    "start": "08:21",
+    "end": "08:49",
+    "ride": "706 08:27"
+   },
+   {
+    "start": "08:48",
+    "end": "09:16",
+    "ride": "801 08:54"
+   },
+   {
+    "start": "08:56",
+    "end": "09:24",
+    "ride": "705 09:02"
+   }
+  ],
+  "match": true,
+  "sameFirst": false
+ },
+ {
+  "from": "Helsinki",
+  "to": "Tampere",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "long-distance rail",
+  "fromLabel": "Helsinki, Kluuvi, Helsinki",
+  "toLabel": "Tampere, Tulli, Tampere",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:16",
+    "end": "09:59",
+    "ride": "IC 23 08:20"
+   },
+   {
+    "start": "08:56",
+    "end": "10:54",
+    "ride": "IC 93 09:00"
+   },
+   {
+    "start": "09:16",
+    "end": "10:59",
+    "ride": "IC 43 09:20"
+   },
+   {
+    "start": "09:56",
+    "end": "11:54",
+    "ride": "IC 143 10:00"
+   },
+   {
+    "start": "10:16",
+    "end": "11:59",
+    "ride": "S 33 10:20"
+   },
+   {
+    "start": "10:56",
+    "end": "12:54",
+    "ride": "IC 45 11:00"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Helsinki%3A%3A60.171356%2C24.941444/Tampere%3A%3A61.498236%2C23.773454?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:16",
+    "end": "09:59",
+    "ride": "IC 23 08:20"
+   },
+   {
+    "start": "08:56",
+    "end": "10:54",
+    "ride": "IC 93 09:00"
+   },
+   {
+    "start": "09:16",
+    "end": "10:59",
+    "ride": "IC 43 09:20"
+   },
+   {
+    "start": "09:56",
+    "end": "11:54",
+    "ride": "IC 143 10:00"
+   },
+   {
+    "start": "10:16",
+    "end": "11:59",
+    "ride": "S 33 10:20"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Tampere",
+  "to": "Turku",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "rail or coach",
+  "fromLabel": "Tampere, Tulli, Tampere",
+  "toLabel": "Turku, Pohjola, Turku",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "09:08",
+    "end": "10:54",
+    "ride": "IC 910 09:10"
+   },
+   {
+    "start": "10:34",
+    "end": "13:01",
+    "ride": "R 10:35"
+   },
+   {
+    "start": "10:33",
+    "end": "13:01",
+    "ride": "OB91 10:45"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Tampere%3A%3A61.498236%2C23.773454/Turku%3A%3A60.456488%2C22.260867?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "09:08",
+    "end": "10:54",
+    "ride": "IC 910 09:10"
+   },
+   {
+    "start": "10:34",
+    "end": "13:01",
+    "ride": "R 10:35"
+   },
+   {
+    "start": "10:33",
+    "end": "13:01",
+    "ride": "OB91 10:45"
+   },
+   {
+    "start": "12:08",
+    "end": "13:54",
+    "ride": "IC 916 12:10"
+   },
+   {
+    "start": "12:53",
+    "end": "15:15",
+    "ride": "OB9 13:05"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Helsinki",
+  "to": "Oulu",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "long-distance rail",
+  "fromLabel": "Helsinki, Kluuvi, Helsinki",
+  "toLabel": "Oulu, Vaara, Oulu",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:16",
+    "end": "14:25",
+    "ride": "IC 23 08:20"
+   },
+   {
+    "start": "10:16",
+    "end": "15:48",
+    "ride": "S 33 10:20"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Helsinki%3A%3A60.171356%2C24.941444/Oulu%3A%3A65.012409%2C25.486121?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:16",
+    "end": "14:25",
+    "ride": "IC 23 08:20"
+   },
+   {
+    "start": "10:16",
+    "end": "15:48",
+    "ride": "S 33 10:20"
+   },
+   {
+    "start": "12:16",
+    "end": "17:51",
+    "ride": "IC 25 12:20"
+   },
+   {
+    "start": "13:16",
+    "end": "19:44",
+    "ride": "IC 37 13:20"
+   },
+   {
+    "start": "14:16",
+    "end": "20:15",
+    "ride": "IC 27 14:20"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Turku",
+  "to": "Helsinki",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "rail or coach",
+  "fromLabel": "Turku, Pohjola, Turku",
+  "toLabel": "Helsinki, Kluuvi, Helsinki",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:18",
+    "end": "10:36",
+    "ride": "3000B 08:30"
+   },
+   {
+    "start": "08:18",
+    "end": "10:37",
+    "ride": "3000B 08:30"
+   },
+   {
+    "start": "08:33",
+    "end": "10:43",
+    "ride": "IC 948 08:34"
+   },
+   {
+    "start": "09:23",
+    "end": "11:42",
+    "ride": "3000 09:35"
+   },
+   {
+    "start": "09:29",
+    "end": "11:44",
+    "ride": "IC 950 09:34"
+   },
+   {
+    "start": "10:02",
+    "end": "12:36",
+    "ride": "OB11 10:15"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Turku%3A%3A60.456488%2C22.260867/Helsinki%3A%3A60.171356%2C24.941444?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:18",
+    "end": "10:36",
+    "ride": "3000B 08:30"
+   },
+   {
+    "start": "08:18",
+    "end": "10:37",
+    "ride": "3000B 08:30"
+   },
+   {
+    "start": "08:33",
+    "end": "10:43",
+    "ride": "IC 948 08:34"
+   },
+   {
+    "start": "09:23",
+    "end": "11:42",
+    "ride": "3000 09:35"
+   },
+   {
+    "start": "09:29",
+    "end": "11:44",
+    "ride": "IC 950 09:34"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Tampereen rautatieasema",
+  "to": "Hervanta",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "Tampere tram",
+  "fromLabel": "Tampereen rautatieasema, Rautatienkatu 25, Tampere",
+  "toLabel": "Hervanta, Tampere",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:02",
+    "end": "08:24",
+    "ride": "3 08:04"
+   },
+   {
+    "start": "08:08",
+    "end": "08:30",
+    "ride": "3 08:10"
+   },
+   {
+    "start": "08:14",
+    "end": "08:36",
+    "ride": "3 08:16"
+   },
+   {
+    "start": "08:20",
+    "end": "08:42",
+    "ride": "3 08:22"
+   },
+   {
+    "start": "08:26",
+    "end": "08:48",
+    "ride": "3 08:28"
+   },
+   {
+    "start": "08:32",
+    "end": "08:54",
+    "ride": "3 08:34"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Tampereen%20rautatieasema%3A%3A61.498549%2C23.772781/Hervanta%3A%3A61.4552%2C23.849002?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:02",
+    "end": "08:24",
+    "ride": "3 08:04"
+   },
+   {
+    "start": "08:08",
+    "end": "08:30",
+    "ride": "3 08:10"
+   },
+   {
+    "start": "08:14",
+    "end": "08:36",
+    "ride": "3 08:16"
+   },
+   {
+    "start": "08:20",
+    "end": "08:42",
+    "ride": "3 08:22"
+   },
+   {
+    "start": "08:26",
+    "end": "08:48",
+    "ride": "3 08:28"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Oulun rautatieasema",
+  "to": "Oulun lentoasema",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "Oulu bus",
+  "fromLabel": "Oulun rautatieasema, Rautatienkatu 11a, Oulu",
+  "toLabel": "Oulun lentoasema, Lentokentäntie 720, Oulu",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:03",
+    "end": "08:37",
+    "ride": "63 08:06"
+   },
+   {
+    "start": "08:05",
+    "end": "08:37",
+    "ride": "8 08:12"
+   },
+   {
+    "start": "08:06",
+    "end": "08:55",
+    "ride": "A 08:08"
+   },
+   {
+    "start": "08:35",
+    "end": "09:06",
+    "ride": "8 08:42"
+   },
+   {
+    "start": "09:03",
+    "end": "09:34",
+    "ride": "63 09:06"
+   },
+   {
+    "start": "09:03",
+    "end": "09:34",
+    "ride": "8 09:10"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Oulun%20rautatieasema%3A%3A65.011421%2C25.483734/Oulun%20lentoasema%3A%3A64.929026%2C25.372428?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:03",
+    "end": "08:37",
+    "ride": "63 08:06"
+   },
+   {
+    "start": "08:05",
+    "end": "08:37",
+    "ride": "8 08:12"
+   },
+   {
+    "start": "08:06",
+    "end": "08:55",
+    "ride": "A 08:08"
+   },
+   {
+    "start": "08:35",
+    "end": "09:06",
+    "ride": "8 08:42"
+   },
+   {
+    "start": "09:03",
+    "end": "09:34",
+    "ride": "63 09:06"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Jyväskylä",
+  "to": "Kuopio",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "regional",
+  "fromLabel": "Jyväskylä",
+  "toLabel": "Kuopio, Maljalahti, Kuopio",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "09:56",
+    "end": "11:58",
+    "ride": "3004 10:00"
+   },
+   {
+    "start": "10:37",
+    "end": "12:29",
+    "ride": "IC 155 10:41"
+   },
+   {
+    "start": "10:36",
+    "end": "12:41",
+    "ride": "OB91 10:40"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Jyv%C3%A4skyl%C3%A4%3A%3A62.241455%2C25.754984/Kuopio%3A%3A62.897218%2C27.679581?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "09:56",
+    "end": "11:58",
+    "ride": "3004 10:00"
+   },
+   {
+    "start": "10:37",
+    "end": "12:29",
+    "ride": "IC 155 10:41"
+   },
+   {
+    "start": "10:36",
+    "end": "12:41",
+    "ride": "OB91 10:40"
+   },
+   {
+    "start": "11:41",
+    "end": "13:57",
+    "ride": "IC 83 11:45"
+   },
+   {
+    "start": "12:51",
+    "end": "15:01",
+    "ride": "OB9 12:55"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Helsinki",
+  "to": "Rovaniemi",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "long-distance",
+  "fromLabel": "Helsinki, Kluuvi, Helsinki",
+  "toLabel": "Rovaniemi",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:16",
+    "end": "16:49",
+    "ride": "IC 23 08:20"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Helsinki%3A%3A60.171356%2C24.941444/Rovaniemi%3A%3A66.497675%2C25.705329?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:16",
+    "end": "16:49",
+    "ride": "IC 23 08:20"
+   },
+   {
+    "start": "12:16",
+    "end": "20:26",
+    "ride": "IC 25 12:20"
+   },
+   {
+    "start": "14:16",
+    "end": "22:52",
+    "ride": "IC 27 14:20"
+   },
+   {
+    "start": "20:16",
+    "end": "07:27",
+    "ride": "S 53 20:20"
+   },
+   {
+    "start": "19:25",
+    "end": "07:27",
+    "ride": "PYO 265 19:29"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Lahti",
+  "to": "Porvoo",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "coach",
+  "fromLabel": "Lahti",
+  "toLabel": "Porvoo",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:48",
+    "end": "10:58",
+    "ride": "IC 62 08:50"
+   },
+   {
+    "start": "08:48",
+    "end": "11:04",
+    "ride": "IC 62 08:50"
+   },
+   {
+    "start": "08:48",
+    "end": "11:05",
+    "ride": "IC 62 08:50"
+   },
+   {
+    "start": "09:05",
+    "end": "11:22",
+    "ride": "Z 09:09"
+   },
+   {
+    "start": "09:05",
+    "end": "11:25",
+    "ride": "Z 09:09"
+   },
+   {
+    "start": "09:48",
+    "end": "11:42",
+    "ride": "IC 4 09:50"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Lahti%3A%3A60.97647%2C25.657397/Porvoo%3A%3A60.395372%2C25.66656?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:48",
+    "end": "10:58",
+    "ride": "IC 62 08:50"
+   },
+   {
+    "start": "08:48",
+    "end": "11:04",
+    "ride": "IC 62 08:50"
+   },
+   {
+    "start": "08:48",
+    "end": "11:05",
+    "ride": "IC 62 08:50"
+   },
+   {
+    "start": "09:05",
+    "end": "11:22",
+    "ride": "Z 09:09"
+   },
+   {
+    "start": "09:05",
+    "end": "11:25",
+    "ride": "Z 09:09"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Helsinki",
+  "to": "Hanko",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "rail with change",
+  "fromLabel": "Helsinki, Kluuvi, Helsinki",
+  "toLabel": "Hanko",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:31",
+    "end": "10:30",
+    "ride": "IC 945 08:35"
+   },
+   {
+    "start": "10:02",
+    "end": "12:07",
+    "ride": "H 10:07"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Helsinki%3A%3A60.171356%2C24.941444/Hanko%3A%3A59.826865%2C22.968291?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:31",
+    "end": "10:30",
+    "ride": "IC 945 08:35"
+   },
+   {
+    "start": "10:02",
+    "end": "12:07",
+    "ride": "H 10:07"
+   },
+   {
+    "start": "13:31",
+    "end": "15:30",
+    "ride": "S 955 13:35"
+   },
+   {
+    "start": "14:31",
+    "end": "16:46",
+    "ride": "S 957 14:35"
+   },
+   {
+    "start": "15:31",
+    "end": "17:30",
+    "ride": "IC 959 15:35"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Vaasa",
+  "to": "Seinäjoki",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "regional rail",
+  "fromLabel": "Vaasa",
+  "toLabel": "Seinäjoki",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:18",
+    "end": "09:16",
+    "ride": "S 440 08:20"
+   },
+   {
+    "start": "10:33",
+    "end": "11:26",
+    "ride": "S 46 10:35"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Vaasa%3A%3A63.097786%2C21.621824/Sein%C3%A4joki%3A%3A62.792016%2C22.844217?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:18",
+    "end": "09:16",
+    "ride": "S 440 08:20"
+   },
+   {
+    "start": "10:33",
+    "end": "11:26",
+    "ride": "S 46 10:35"
+   },
+   {
+    "start": "12:43",
+    "end": "13:43",
+    "ride": "IC 48 12:45"
+   },
+   {
+    "start": "14:43",
+    "end": "15:36",
+    "ride": "IC 50 14:45"
+   },
+   {
+    "start": "16:23",
+    "end": "17:14",
+    "ride": "IC 54 16:25"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Joensuu",
+  "to": "Savonlinna",
+  "at": "2026-12-04T08:00",
+  "planner": "matka",
+  "note": "coach",
+  "fromLabel": "Joensuu",
+  "toLabel": "Savonlinna",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "08:56",
+    "end": "11:19",
+    "ride": "IC 6 09:00"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Joensuu%3A%3A62.599536%2C29.777033/Savonlinna%3A%3A61.8689%2C28.888266?time=1796364000&arriveBy=false",
+  "official": [
+   {
+    "start": "08:56",
+    "end": "11:19",
+    "ride": "IC 6 09:00"
+   },
+   {
+    "start": "12:06",
+    "end": "14:30",
+    "ride": "IC 8 12:10"
+   },
+   {
+    "start": "15:06",
+    "end": "17:30",
+    "ride": "IC 10 15:10"
+   },
+   {
+    "start": "18:06",
+    "end": "20:35",
+    "ride": "IC 12 18:10"
+   },
+   {
+    "start": "05:56",
+    "end": "08:23",
+    "ride": "IC 4 06:00"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Tikkurila rautatieasema",
+  "to": "Helsingin päärautatieasema",
+  "at": "2026-12-05T00:30",
+  "planner": "hsl",
+  "note": "after midnight",
+  "fromLabel": "Tikkurilan rautatieasema, Jokiniemi, Vantaa",
+  "toLabel": "Helsingin päärautatieasema, Kaivokatu 1, Helsinki",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "00:33",
+    "end": "00:50",
+    "ride": "R 00:35"
+   },
+   {
+    "start": "00:46",
+    "end": "01:12",
+    "ride": "K 00:49"
+   },
+   {
+    "start": "00:58",
+    "end": "01:24",
+    "ride": "P 01:01"
+   },
+   {
+    "start": "01:13",
+    "end": "01:30",
+    "ride": "Z 01:15"
+   },
+   {
+    "start": "01:16",
+    "end": "01:42",
+    "ride": "K 01:19"
+   },
+   {
+    "start": "01:28",
+    "end": "01:54",
+    "ride": "P 01:31"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Tikkurilan%20rautatieasema%3A%3A60.292895%2C25.044487/Helsingin%20p%C3%A4%C3%A4rautatieasema%3A%3A60.170747%2C24.941445?time=1796423400&arriveBy=false",
+  "official": [
+   {
+    "start": "00:33",
+    "end": "00:49",
+    "ride": "R 00:35"
+   },
+   {
+    "start": "00:46",
+    "end": "01:12",
+    "ride": "K 00:49"
+   },
+   {
+    "start": "00:58",
+    "end": "01:24",
+    "ride": "P 01:01"
+   },
+   {
+    "start": "01:13",
+    "end": "01:29",
+    "ride": "Z 01:15"
+   },
+   {
+    "start": "01:16",
+    "end": "01:42",
+    "ride": "K 01:19"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Helsinki",
+  "to": "Tampere",
+  "at": "2026-12-06T23:00",
+  "planner": "matka",
+  "note": "Sunday night, arrives after midnight",
+  "fromLabel": "Helsinki, Kluuvi, Helsinki",
+  "toLabel": "Tampere, Tulli, Tampere",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "23:36",
+    "end": "01:55",
+    "ride": "R 23:40"
+   },
+   {
+    "start": "23:09",
+    "end": "01:55",
+    "ride": "PYO 273 23:13"
+   },
+   {
+    "start": "00:45",
+    "end": "03:46",
+    "ride": "436N 00:48"
+   },
+   {
+    "start": "00:41",
+    "end": "03:46",
+    "ride": "V130 00:50"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Helsinki%3A%3A60.171356%2C24.941444/Tampere%3A%3A61.498236%2C23.773454?time=1796590800&arriveBy=false",
+  "official": [
+   {
+    "start": "23:36",
+    "end": "01:55",
+    "ride": "R 23:40"
+   },
+   {
+    "start": "23:09",
+    "end": "01:55",
+    "ride": "PYO 273 23:13"
+   },
+   {
+    "start": "00:45",
+    "end": "03:46",
+    "ride": "436N 00:48"
+   },
+   {
+    "start": "00:41",
+    "end": "03:46",
+    "ride": "V130 00:50"
+   },
+   {
+    "start": "04:16",
+    "end": "06:39",
+    "ride": "R 04:20"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Helsinki",
+  "to": "Turku",
+  "at": "2026-12-24T12:00",
+  "planner": "matka",
+  "note": "Christmas Eve",
+  "fromLabel": "Helsinki, Kluuvi, Helsinki",
+  "toLabel": "Turku, Pohjola, Turku",
+  "viaRouter": "finland",
+  "via": [
+   {
+    "start": "12:06",
+    "end": "14:26",
+    "ride": "OB1 12:15"
+   },
+   {
+    "start": "13:15",
+    "end": "15:34",
+    "ride": "5T 13:18"
+   },
+   {
+    "start": "13:15",
+    "end": "15:34",
+    "ride": "3000 13:25"
+   },
+   {
+    "start": "13:34",
+    "end": "15:39",
+    "ride": "S 955 13:35"
+   },
+   {
+    "start": "13:36",
+    "end": "16:11",
+    "ride": "OB11 13:45"
+   },
+   {
+    "start": "14:06",
+    "end": "16:26",
+    "ride": "OB1 14:15"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://opas.matka.fi/reitti/Helsinki%3A%3A60.171356%2C24.941444/Turku%3A%3A60.456488%2C22.260867?time=1798106400&arriveBy=false",
+  "official": [
+   {
+    "start": "12:06",
+    "end": "14:26",
+    "ride": "OB1 12:15"
+   },
+   {
+    "start": "13:15",
+    "end": "15:34",
+    "ride": "5T 13:18"
+   },
+   {
+    "start": "13:15",
+    "end": "15:34",
+    "ride": "3000 13:25"
+   },
+   {
+    "start": "13:34",
+    "end": "15:39",
+    "ride": "S 955 13:35"
+   },
+   {
+    "start": "13:36",
+    "end": "16:11",
+    "ride": "OB11 13:45"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ },
+ {
+  "from": "Kamppi",
+  "to": "Itäkeskus",
+  "at": "2026-12-25T10:00",
+  "planner": "hsl",
+  "note": "Christmas Day",
+  "fromLabel": "Kamppi, Helsinki",
+  "toLabel": "Itäkeskus, Puotinharju, Helsinki",
+  "viaRouter": "hsl",
+  "via": [
+   {
+    "start": "11:18",
+    "end": "11:40",
+    "ride": "M2 11:20"
+   },
+   {
+    "start": "11:28",
+    "end": "11:50",
+    "ride": "M2 11:30"
+   }
+  ],
+  "viaIssues": [],
+  "officialUrl": "https://reittiopas.hsl.fi/reitti/Kamppi%3A%3A60.169018%2C24.932362/It%C3%A4keskus%3A%3A60.209595%2C25.074508?time=1798185600&arriveBy=false",
+  "official": [
+   {
+    "start": "11:19",
+    "end": "11:40",
+    "ride": "M2 11:20"
+   },
+   {
+    "start": "11:29",
+    "end": "11:50",
+    "ride": "M2 11:30"
+   },
+   {
+    "start": "11:34",
+    "end": "11:55",
+    "ride": "M1 11:35"
+   },
+   {
+    "start": "11:39",
+    "end": "12:00",
+    "ride": "M2 11:40"
+   },
+   {
+    "start": "11:44",
+    "end": "12:05",
+    "ride": "M1 11:45"
+   }
+  ],
+  "match": true,
+  "sameFirst": true
+ }
+]

@@ -1,4 +1,5 @@
 import type { VariablesOf } from 'gql.tada';
+import { dedupeItineraries } from '@/domain/dedupe';
 import type { BikeStation, Departure, DeparturesResult, Itinerary, LatLon, Locale, PlanResult, RouterId, RoutingIssue, ServiceAlert } from '@/domain/types';
 import { dedupeDepartures, upcoming } from '@/domain/departures';
 import { AppError } from '@/server/errors';
@@ -12,7 +13,8 @@ import { BikeStationsQuery, LegQuery, NearbyQuery, PlanQuery, StopQuery } from '
 import { RawBikesResponse, RawLegResponse, RawNearbyResponse, RawStopResponse, RawPlanResponse, type RawStop } from './raw';
 import { ROUTER_NAMES, covered, routerOrder } from './routers';
 
-const WALK_SPEED = { slow: 0.9, normal: 1.25, fast: 1.6 } as const;
+// "normal" matches the official Digitransit planners (1.2 m/s), so walks agree with theirs.
+const WALK_SPEED = { slow: 0.9, normal: 1.2, fast: 1.6 } as const;
 
 export function planVariables(req: PlanRequest): VariablesOf<typeof PlanQuery> {
   const { prefs } = req;
@@ -60,7 +62,7 @@ async function plan(req: PlanRequest): Promise<PlanResult> {
       const res = await query(router, PlanQuery, vars, RawPlanResponse, { signal: req.signal });
       const conn = res.data?.planConnection;
       if (!conn) throw new AppError('INVALID_UPSTREAM_DATA', 'Digitransit returned no plan.');
-      const itineraries = (conn.edges ?? []).flatMap(e => (e?.node ? [toItinerary(e.node)] : [])).filter((x): x is Itinerary => x !== null);
+      const itineraries = dedupeItineraries((conn.edges ?? []).flatMap(e => (e?.node ? [toItinerary(e.node)] : [])).filter((x): x is Itinerary => x !== null), { lessWalking: req.prefs.lessWalking });
       const issues = conn.routingErrors.map(e => e.code as RoutingIssue);
       const result: PlanResult = {
         itineraries,

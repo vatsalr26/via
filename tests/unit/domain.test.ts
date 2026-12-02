@@ -108,3 +108,31 @@ describe('departures', () => {
     expect(upcoming([d(5_000_000), d(1_000_000), d(4_000_000)], 2_000_000).map(x => x.at)).toEqual([4_000_000, 5_000_000]);
   });
 });
+
+import { aliasQuery } from '@/domain/geocode-rank';
+describe('aliasQuery', () => {
+  it('maps English names missing from the data', () => {
+    expect(aliasQuery('Senate Square')).toBe('Senaatintori');
+    expect(aliasQuery('Helsinki Central Library Oodi')).toBe('Oodi');
+    expect(aliasQuery('Kamppi')).toBe('Kamppi');
+  });
+});
+
+import { dedupeItineraries } from '@/domain/dedupe';
+describe('dedupeItineraries', () => {
+  const T = (hm: string) => `2026-12-04T${hm}:00+02:00`;
+  const train = leg({ at: T('08:12'), min: 32, mode: 'RAIL', route: { shortName: 'P', id: 'HSL:3002P' }, from: { name: 'Lentoasema', lat: 60.3, lon: 24.9, stopId: 'HSL:1' } });
+  const walkEnd = (min: number) => itin([walk(T('08:03'), 9), train, walk(T('08:44'), min)]);
+  const metroEnd = itin([walk(T('08:03'), 9), train, walk(T('08:44'), 5), leg({ at: T('08:51'), min: 1, mode: 'SUBWAY', route: { shortName: 'M2' } }), walk(T('08:52'), 1)]);
+  it('keeps the option with fewer changes when arrivals are within 2 min', () => {
+    const out = dedupeItineraries([metroEnd, walkEnd(10)]);
+    expect(out).toHaveLength(1);
+    expect(out[0]!.transfers).toBe(0);
+  });
+  it('prefers less walking when asked', () => {
+    expect(dedupeItineraries([metroEnd, walkEnd(10)], { lessWalking: true })[0]!.transfers).toBe(1);
+  });
+  it('keeps both when one is clearly faster', () => {
+    expect(dedupeItineraries([metroEnd, walkEnd(21)])).toHaveLength(2);
+  });
+});

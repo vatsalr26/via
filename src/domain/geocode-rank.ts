@@ -130,3 +130,14 @@ export function gtfsIdFromPelias(id: string | undefined): string | undefined {
   const m = id && /^GTFS:([^#]+)/.exec(id);
   return m ? m[1] : undefined;
 }
+
+/**
+ * English names that the geocoding data lacks, mapped to the names it has. Checked against
+ * the live geocoder on 2026-12-03; most landmarks (Market Square, Rock Church, Olympic
+ * Stadium) already have English names and are not listed.
+ */
+const ALIASES: [RegExp, string][] = [
+  [/\bsenate square\b/i, 'Senaatintori'],
+  [/\b(helsinki )?central library( oodi)?\b/i, 'Oodi'],
+];
+export const aliasQuery = (text: string) => ALIASES.reduce((t, [re, to]) => t.replace(re, to), text);
