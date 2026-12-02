@@ -1,0 +1,181 @@
+{
+ "data": {
+  "stopsByRadius": {
+   "edges": [
+    {
+     "node": {
+      "distance": 55,
+      "stop": {
+       "gtfsId": "HSL:1020453",
+       "name": "Päärautatieasema",
+       "code": "H0301",
+       "platformCode": "41",
+       "lat": 60.170347,
+       "lon": 24.941008,
+       "vehicleMode": "TRAM",
+       "wheelchairBoarding": "POSSIBLE",
+       "alerts": [],
+       "stoptimesWithoutPatterns": [
+        {
+         "serviceDay": 1796162400,
+         "scheduledDeparture": 87960,
+         "realtimeDeparture": 87923,
+         "departureDelay": -37,
+         "realtime": true,
+         "realtimeState": "UPDATED",
+         "headsign": "Ilmala via Kallio",
+         "pickupType": "SCHEDULED",
+         "trip": {
+          "gtfsId": "HSL:1009_20261201_Ke_1_2413",
+          "wheelchairAccessible": "POSSIBLE",
+          "route": {
+           "gtfsId": "HSL:1009",
+           "shortName": "9",
+           "mode": "TRAM",
+           "alerts": []
+          }
+         }
+        },
+        {
+         "serviceDay": 1796162400,
+         "scheduledDeparture": 88500,
+         "realtimeDeparture": 88500,
+         "departureDelay": 0,
+         "realtime": true,
+         "realtimeState": "UPDATED",
+         "headsign": "Kuusitie via Kallio",
+         "pickupType": "SCHEDULED",
+         "trip": {
+          "gtfsId": "HSL:1003_20261201_Ke_1_2423",
+          "wheelchairAccessible": "POSSIBLE",
+          "route": {
+           "gtfsId": "HSL:1003",
+           "shortName": "3",
+           "mode": "TRAM",
+           "alerts": []
+          }
+         }
+        },
+        {
+         "serviceDay": 1796162400,
+         "scheduledDeparture": 88560,
+         "realtimeDeparture": 88560,
+         "departureDelay": 0,
+         "realtime": true,
+         "realtimeState": "UPDATED",
+         "headsign": "Meilahden sairaala via Kruununhaka",
+         "pickupType": "SCHEDULED",
+         "trip": {
+          "gtfsId": "HSL:1007_20261201_Ke_1_2426",
+          "wheelchairAccessible": "POSSIBLE",
+          "route": {
+           "gtfsId": "HSL:1007",
+           "shortName": "7",
+           "mode": "TRAM",
+           "alerts": []
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "node": {
+      "distance": 70,
+      "stop": {
+       "gtfsId": "HSL:1020551",
+       "name": "Helsinki",
+       "code": "H0063",
+       "platformCode": null,
+       "lat": 60.1713,
+       "lon": 24.941401,
+       "vehicleMode": "RAIL",
+       "wheelchairBoarding": "POSSIBLE",
+       "alerts": [],
+       "stoptimesWithoutPatterns": []
+      }
+     }
+    },
+    {
+     "node": {
+      "distance": 77,
+      "stop": {
+       "gtfsId": "HSL:1020454",
+       "name": "Päärautatieasema",
+       "code": "H0302",
+       "platformCode": "42",
+       "lat": 60.170445,
+       "lon": 24.940834,
+       "vehicleMode": "TRAM",
+       "wheelchairBoarding": "POSSIBLE",
+       "alerts": [],
+       "stoptimesWithoutPatterns": [
+        {
+         "serviceDay": 1796162400,
+         "scheduledDeparture": 88200,
+         "realtimeDeparture": 88186,
+         "departureDelay": -14,
+         "realtime": true,
+         "realtimeState": "UPDATED",
+         "headsign": "Länsisatama",
+         "pickupType": "SCHEDULED",
+         "trip": {
+          "gtfsId": "HSL:1007_20261201_Ke_2_2359",
+          "wheelchairAccessible": "POSSIBLE",
+          "route": {
+           "gtfsId": "HSL:1007",
+           "shortName": "7",
+           "mode": "TRAM",
+           "alerts": []
+          }
+         }
+        },
+        {
+         "serviceDay": 1796162400,
+         "scheduledDeparture": 88260,
+         "realtimeDeparture": 88241,
+         "departureDelay": -19,
+         "realtime": true,
+         "realtimeState": "UPDATED",
+         "headsign": "Olympiaterm. via Eira",
+         "pickupType": "SCHEDULED",
+         "trip": {
+          "gtfsId": "HSL:1003_20261201_Ke_2_2410",
+          "wheelchairAccessible": "POSSIBLE",
+          "route": {
+           "gtfsId": "HSL:1003",
+           "shortName": "3",
+           "mode": "TRAM",
+           "alerts": []
+          }
+         }
+        },
+        {
+         "serviceDay": 1796162400,
+         "scheduledDeparture": 88740,
+         "realtimeDeparture": 88748,
+         "departureDelay": 8,
+         "realtime": true,
+         "realtimeState": "UPDATED",
+         "headsign": "Länsisatama via Jätkäsaari",
+         "pickupType": "SCHEDULED",
+         "trip": {
+          "gtfsId": "HSL:1009_20261201_Ke_2_2415",
+          "wheelchairAccessible": "POSSIBLE",
+          "route": {
+           "gtfsId": "HSL:1009",
+           "shortName": "9",
+           "mode": "TRAM",
+           "alerts": []
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

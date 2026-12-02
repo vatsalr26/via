@@ -1,0 +1,970 @@
+{
+ "data": {
+  "stop": null,
+  "station": {
+   "gtfsId": "HSL:1000003",
+   "name": "Järnvägstorget",
+   "lat": 60.171283,
+   "lon": 24.942572,
+   "stops": [
+    {
+     "gtfsId": "HSL:1020120",
+     "name": "Järnvägstorget",
+     "code": "H2048",
+     "platformCode": "8",
+     "lat": 60.17132,
+     "lon": 24.94302,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 87960,
+       "realtimeDeparture": 87960,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Kontulankaari via Roihuvuori",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1094N_20261201_Ke_1_2426",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1094N",
+         "shortName": "94N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88500,
+       "realtimeDeparture": 88500,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Kotikonnuntie via Mellunmäki",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1097N_20261201_Ke_1_2435",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1097N",
+         "shortName": "97N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89100,
+       "realtimeDeparture": 89100,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Kontula Keinutie via Myllypuro",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1092N_20261201_Ke_1_2445",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1092N",
+         "shortName": "92N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89400,
+       "realtimeDeparture": 89400,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Mellunmäki via Roihuvuori",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1095N_20261201_Ke_1_2450",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1095N",
+         "shortName": "95N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020123",
+     "name": "Järnvägstorget",
+     "code": "H2051",
+     "platformCode": "11",
+     "lat": 60.17134,
+     "lon": 24.94329,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88620,
+       "realtimeDeparture": 88620,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Kruunuvuorenranta via Yliskylä",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1087N_20261201_Ke_1_2437",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1087N",
+         "shortName": "87N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89040,
+       "realtimeDeparture": 89040,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Töyrynummi via Pukinmäki as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1061N_20261201_Ke_1_2444",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1061N",
+         "shortName": "61N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89460,
+       "realtimeDeparture": 89460,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Jollas via Hertton.ranta",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1085N_20261201_Ke_1_2451",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1085N",
+         "shortName": "85N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 90540,
+       "realtimeDeparture": 90540,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Kruunuvuorenranta via Yliskylä",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1087N_20261201_Ke_1_2509",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1087N",
+         "shortName": "87N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020122",
+     "name": "Järnvägstorget",
+     "code": "H2050",
+     "platformCode": "10",
+     "lat": 60.17085,
+     "lon": 24.94333,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 87780,
+       "realtimeDeparture": 87780,
+       "departureDelay": 0,
+       "realtime": true,
+       "realtimeState": "UPDATED",
+       "headsign": "Veräjälaakso via Sofianlehto",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1065_20261201_Ke_1_2423",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1065",
+         "shortName": "65",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88140,
+       "realtimeDeparture": 88140,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Vuosaari via L.-Herttoniemi",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1090N_20261201_Ke_1_2429",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1090N",
+         "shortName": "90N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88500,
+       "realtimeDeparture": 88500,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Torpparinmäki via Maunula",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1067_20261201_Ke_1_2435",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1067",
+         "shortName": "67",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88740,
+       "realtimeDeparture": 88740,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Vuosaari via Rastila",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1096N_20261201_Ke_1_2439",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1096N",
+         "shortName": "96N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020113",
+     "name": "Järnvägstorget",
+     "code": "H2041",
+     "platformCode": "1",
+     "lat": 60.17072,
+     "lon": 24.94324,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88620,
+       "realtimeDeparture": 88620,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Latokartano via Arabia - Viikki",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1078N_20261201_Ke_1_2437",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1078N",
+         "shortName": "78N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89520,
+       "realtimeDeparture": 89520,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Jakomäki via Arabia - Malmi",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1077N_20261201_Ke_1_2452",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1077N",
+         "shortName": "77N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 90420,
+       "realtimeDeparture": 90420,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Latokartano via Arabia - Viikki",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1078N_20261201_Ke_1_2507",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1078N",
+         "shortName": "78N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 91320,
+       "realtimeDeparture": 91320,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Jakomäki via Arabia - Malmi",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1077N_20261201_Ke_1_2522",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1077N",
+         "shortName": "77N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020201",
+     "name": "Järnvägstorget",
+     "code": "H2139",
+     "platformCode": null,
+     "lat": 60.17192,
+     "lon": 24.94376,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": []
+    },
+    {
+     "gtfsId": "HSL:1020116",
+     "name": "Järnvägstorget",
+     "code": "H2044",
+     "platformCode": "4",
+     "lat": 60.17108,
+     "lon": 24.94283,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89040,
+       "realtimeDeparture": 89040,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Pirkkola via Pasila as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1023_20261201_Ke_1_2444",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1023",
+         "shortName": "23",
+         "mode": "BUS",
+         "alerts": [
+          {
+           "id": "QWxlcnQ6SFNMOjMzNzgwMw",
+           "alertHeaderText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll.",
+           "alertDescriptionText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll. Hållplatsarna Castrensgatan och Wallinsgatan återgår i bruk och hållplatser till sina ordinarie platser.",
+           "alertUrl": "https://www.hsl.fi/sv/hrt/nyheter/liikennetiedotteet/2026/11/bussarna-23-och-502-pa-undantagsrutt-i-berghall-fran-19.11",
+           "alertSeverityLevel": "INFO",
+           "alertEffect": "OTHER_EFFECT",
+           "activityPeriods": [
+            {
+             "start": "2026-11-26T12:13:00+02:00",
+             "end": "2026-12-04T23:59:00+02:00"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 90600,
+       "realtimeDeparture": 90600,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Pirkkola via Pasila as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1023_20261201_Ke_1_2510",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1023",
+         "shortName": "23",
+         "mode": "BUS",
+         "alerts": [
+          {
+           "id": "QWxlcnQ6SFNMOjMzNzgwMw",
+           "alertHeaderText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll.",
+           "alertDescriptionText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll. Hållplatsarna Castrensgatan och Wallinsgatan återgår i bruk och hållplatser till sina ordinarie platser.",
+           "alertUrl": "https://www.hsl.fi/sv/hrt/nyheter/liikennetiedotteet/2026/11/bussarna-23-och-502-pa-undantagsrutt-i-berghall-fran-19.11",
+           "alertSeverityLevel": "INFO",
+           "alertEffect": "OTHER_EFFECT",
+           "activityPeriods": [
+            {
+             "start": "2026-11-26T12:13:00+02:00",
+             "end": "2026-12-04T23:59:00+02:00"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 92400,
+       "realtimeDeparture": 92400,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Pirkkola via Pasila as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1023_20261201_Ke_1_2540",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1023",
+         "shortName": "23",
+         "mode": "BUS",
+         "alerts": [
+          {
+           "id": "QWxlcnQ6SFNMOjMzNzgwMw",
+           "alertHeaderText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll.",
+           "alertDescriptionText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll. Hållplatsarna Castrensgatan och Wallinsgatan återgår i bruk och hållplatser till sina ordinarie platser.",
+           "alertUrl": "https://www.hsl.fi/sv/hrt/nyheter/liikennetiedotteet/2026/11/bussarna-23-och-502-pa-undantagsrutt-i-berghall-fran-19.11",
+           "alertSeverityLevel": "INFO",
+           "alertEffect": "OTHER_EFFECT",
+           "activityPeriods": [
+            {
+             "start": "2026-11-26T12:13:00+02:00",
+             "end": "2026-12-04T23:59:00+02:00"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "serviceDay": 1796248800,
+       "scheduledDeparture": 18420,
+       "realtimeDeparture": 18420,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Pirkkola via Pasila as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1023_20261201_To_1_0507",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1023",
+         "shortName": "23",
+         "mode": "BUS",
+         "alerts": [
+          {
+           "id": "QWxlcnQ6SFNMOjMzNzgwMw",
+           "alertHeaderText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll.",
+           "alertDescriptionText": "Bussarna 23 och 502 återgår till sin ordinarie rutten den 28.11 i Berghäll. Hållplatsarna Castrensgatan och Wallinsgatan återgår i bruk och hållplatser till sina ordinarie platser.",
+           "alertUrl": "https://www.hsl.fi/sv/hrt/nyheter/liikennetiedotteet/2026/11/bussarna-23-och-502-pa-undantagsrutt-i-berghall-fran-19.11",
+           "alertSeverityLevel": "INFO",
+           "alertEffect": "OTHER_EFFECT",
+           "activityPeriods": [
+            {
+             "start": "2026-11-26T12:13:00+02:00",
+             "end": "2026-12-04T23:59:00+02:00"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020204",
+     "name": "Järnvägstorget",
+     "code": "H2052",
+     "platformCode": "12",
+     "lat": 60.17165,
+     "lon": 24.94327,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796248800,
+       "scheduledDeparture": 87060,
+       "realtimeDeparture": 87060,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Kerava as via Korso as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:9633N_20261201_To_1_2411",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:9633N",
+         "shortName": "633N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020115",
+     "name": "Järnvägstorget",
+     "code": "H2043",
+     "platformCode": "3",
+     "lat": 60.17141,
+     "lon": 24.94266,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89760,
+       "realtimeDeparture": 89760,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Korso as. via Nikinmäki",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4739_20261201_Ke_1_2456",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4739",
+         "shortName": "739",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 91020,
+       "realtimeDeparture": 91020,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Kulomäki via Korso as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4731N_20261201_Ke_1_2517",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4731N",
+         "shortName": "731N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 91140,
+       "realtimeDeparture": 91140,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Koivukylä as.",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4721N_20261201_Ke_1_2519",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4721N",
+         "shortName": "721N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796248800,
+       "scheduledDeparture": 18240,
+       "realtimeDeparture": 18240,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Korso as. via Nikinmäki",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4739_20261201_To_1_0504",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4739",
+         "shortName": "739",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020117",
+     "name": "Järnvägstorget",
+     "code": "H2045",
+     "platformCode": "5",
+     "lat": 60.17133,
+     "lon": 24.94277,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88200,
+       "realtimeDeparture": 88200,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Puistola as. via Viikki - Malmi",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1079N_20261201_Ke_1_2430",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1079N",
+         "shortName": "79N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88800,
+       "realtimeDeparture": 88800,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Heikinlaakso via Viikki - Malmi",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1074N_20261201_Ke_1_2440",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1074N",
+         "shortName": "74N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88920,
+       "realtimeDeparture": 88920,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Nissas via Hakunila",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4717N_20261201_Ke_1_2442",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4717N",
+         "shortName": "717N",
+         "mode": "BUS",
+         "alerts": [
+          {
+           "id": "QWxlcnQ6SFNMOjMzODI0MQ",
+           "alertHeaderText": "Hållplats Håkansböle är ut bruk natten 1.-2.12 och 2.-3.2 kl. 00-04 på grund av spårarbeten.",
+           "alertDescriptionText": "Hållplats Håkansböle är ut bruk natten 1.-2.12 och 2.-3.2 kl. 00-04 på grund av spårarbeten. Närmaste hållplatserna i bruk är Hästhagsstigen, Sporrgränden och Langisvägen.",
+           "alertUrl": "https://www.hsl.fi/sv/hrt/nyheter/liikennetiedotteet/2026/11/hallplats-hakansbole-ur-bruk-nattetid-13.12",
+           "alertSeverityLevel": "WARNING",
+           "alertEffect": "DETOUR",
+           "activityPeriods": [
+            {
+             "start": "2026-12-02T23:30:00+02:00",
+             "end": "2026-12-03T04:15:00+02:00"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 89400,
+       "realtimeDeparture": 89400,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Ala-Tikkurila via Viikki - Malmi",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1073N_20261201_Ke_1_2450",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1073N",
+         "shortName": "73N",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020119",
+     "name": "Järnvägstorget",
+     "code": "H2047",
+     "platformCode": "7",
+     "lat": 60.17095,
+     "lon": 24.94308,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 88740,
+       "realtimeDeparture": 88740,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Lentoasema via Pakkala",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4600_20261201_Ke_1_2439",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4600",
+         "shortName": "600",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 90000,
+       "realtimeDeparture": 90000,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Lentoasema via Pakkala",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4600_20261201_Ke_1_2500",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4600",
+         "shortName": "600",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 91200,
+       "realtimeDeparture": 91200,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Lentoasema via Pakkala",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4600_20261201_Ke_1_2520",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4600",
+         "shortName": "600",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796162400,
+       "scheduledDeparture": 92340,
+       "realtimeDeparture": 92340,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Lentoasema via Pakkala",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:4600_20261201_Ke_1_2539",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:4600",
+         "shortName": "600",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "gtfsId": "HSL:1020182",
+     "name": "Järnvägstorget",
+     "code": "H2042",
+     "platformCode": "2",
+     "lat": 60.17098,
+     "lon": 24.9427,
+     "vehicleMode": "BUS",
+     "wheelchairBoarding": "NO_INFORMATION",
+     "alerts": [],
+     "stoptimesWithoutPatterns": [
+      {
+       "serviceDay": 1796248800,
+       "scheduledDeparture": 20940,
+       "realtimeDeparture": 20940,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Koskela via Kalasatama(M)",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1055_20261201_To_1_0549",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1055",
+         "shortName": "55",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796248800,
+       "scheduledDeparture": 22140,
+       "realtimeDeparture": 22140,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Koskela via Kalasatama(M)",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1055_20261201_To_1_0609",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1055",
+         "shortName": "55",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796248800,
+       "scheduledDeparture": 23220,
+       "realtimeDeparture": 23220,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Koskela via Kalasatama(M)",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1055_20261201_To_1_0627",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1055",
+         "shortName": "55",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      },
+      {
+       "serviceDay": 1796248800,
+       "scheduledDeparture": 24120,
+       "realtimeDeparture": 24120,
+       "departureDelay": 0,
+       "realtime": false,
+       "realtimeState": "SCHEDULED",
+       "headsign": "Koskela via Kalasatama(M)",
+       "pickupType": "SCHEDULED",
+       "trip": {
+        "gtfsId": "HSL:1055_20261201_To_1_0642",
+        "wheelchairAccessible": "POSSIBLE",
+        "route": {
+         "gtfsId": "HSL:1055",
+         "shortName": "55",
+         "mode": "BUS",
+         "alerts": []
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

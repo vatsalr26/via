@@ -1,0 +1,940 @@
+{
+ "data": {
+  "planConnection": {
+   "searchDateTime": "2026-12-03T09:00:00+02:00",
+   "routingErrors": [],
+   "pageInfo": {
+    "startCursor": "MnxQUkVWSU9VU19QQUdFfDIwMjYtMTItMDNUMDY6MDA6MDBafHwxaHxTVFJFRVRfQU5EX0FSUklWQUxfVElNRXxmYWxzZXwyMDI2LTEyLTAzVDA3OjAxOjQ0WnwyMDI2LTEyLTAzVDA3OjI4OjE3WnwxfDIyNTB8fA==",
+    "endCursor": "MnxORVhUX1BBR0V8MjAyNi0xMi0wM1QwNzowMzoyN1p8fDFofFNUUkVFVF9BTkRfQVJSSVZBTF9USU1FfGZhbHNlfDIwMjYtMTItMDNUMDc6MDE6NDRafDIwMjYtMTItMDNUMDc6Mjg6MTdafDF8MjI1MHx8",
+    "hasNextPage": true,
+    "hasPreviousPage": true
+   },
+   "edges": [
+    {
+     "node": {
+      "start": "2026-12-03T09:01:44+02:00",
+      "end": "2026-12-03T09:27:48+02:00",
+      "duration": 1564,
+      "walkDistance": 769.28,
+      "walkTime": 724,
+      "numberOfTransfers": 0,
+      "accessibilityScore": null,
+      "emissionsPerPerson": {
+       "co2": 0
+      },
+      "legs": [
+       {
+        "id": null,
+        "mode": "WALK",
+        "transitLeg": false,
+        "duration": 196,
+        "distance": 174.04,
+        "headsign": null,
+        "interlineWithPreviousLeg": false,
+        "rentedBike": false,
+        "serviceDate": null,
+        "start": {
+         "scheduledTime": "2026-12-03T09:01:44+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:05:00+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Origin",
+         "lat": 60.2922,
+         "lon": 25.0441,
+         "stop": null
+        },
+        "to": {
+         "name": "Tikkurila",
+         "lat": 60.292677,
+         "lon": 25.044178,
+         "stop": {
+          "gtfsId": "HSL:4610553",
+          "code": "V0618",
+          "platformCode": "1",
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "tripOnServiceDate": null,
+        "legGeometry": {
+         "points": "gy~nJqlzwC}AaAk@QECADQEG`AKEk@SAIe@["
+        },
+        "steps": [
+         {
+          "distance": 56.12,
+          "relativeDirection": "DEPART",
+          "streetName": "Tikkurila, laituri 3",
+          "bogusName": false
+         },
+         {
+          "distance": 24.25,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 4.16,
+          "relativeDirection": "CONTINUE",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 12.68,
+          "relativeDirection": "LEFT",
+          "streetName": "footbridge",
+          "bogusName": true
+         },
+         {
+          "distance": 19.02,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 6.67,
+          "relativeDirection": "RIGHT",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 25.68,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 2.98,
+          "relativeDirection": "RIGHT",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 22.47,
+          "relativeDirection": "LEFT",
+          "streetName": "Tikkurila, laituri 1",
+          "bogusName": false
+         }
+        ],
+        "stopCalls": [],
+        "alerts": [],
+        "fareProducts": []
+       },
+       {
+        "id": "rO0ABXdoABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAHEhTTDozMDAxUl8yMDI2MTIwMV9Ub18yXzA4MjUACjIwMjYtMTItMDMAAAAHAAAACQALSFNMOjQ2MTA1NTMAC0hTTDoxMDIwNTUxAAA=",
+        "mode": "RAIL",
+        "transitLeg": true,
+        "duration": 840,
+        "distance": 15750,
+        "headsign": "Helsinki",
+        "interlineWithPreviousLeg": false,
+        "rentedBike": null,
+        "serviceDate": "2026-12-03",
+        "start": {
+         "scheduledTime": "2026-12-03T09:05:00+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:19:00+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Tikkurila",
+         "lat": 60.292677,
+         "lon": 25.044178,
+         "stop": {
+          "gtfsId": "HSL:4610553",
+          "code": "V0618",
+          "platformCode": "1",
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "to": {
+         "name": "Helsinki",
+         "lat": 60.1713,
+         "lon": 24.941401,
+         "stop": {
+          "gtfsId": "HSL:1020551",
+          "code": "H0063",
+          "platformCode": null,
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "route": {
+         "gtfsId": "HSL:3001R",
+         "shortName": "R",
+         "longName": "Helsinki-Riihimäki",
+         "color": null
+        },
+        "agency": {
+         "gtfsId": "HSL:HSL",
+         "name": "Helsingin seudun liikenne",
+         "url": "http://www.hsl.fi/",
+         "fareUrl": "http://www.hsl.fi/liput"
+        },
+        "trip": {
+         "gtfsId": "HSL:3001R_20261201_To_2_0825",
+         "wheelchairAccessible": "POSSIBLE",
+         "bikesAllowed": "ALLOWED"
+        },
+        "tripOnServiceDate": {
+         "realTimeTripState": {
+          "canceled": false,
+          "added": false,
+          "updated": false
+         }
+        },
+        "legGeometry": {
+         "points": "e|~nJ_mzwCzyAti@hLbBj[pN~ThHfLdGhEnC|MzLhBdChg@|}@nNnWxKpRhRbf@|a@vaA`Ujo@fL`WlM|XxZbr@|IlThYfw@xKdf@tHhYzCrHfBdGzGdPzDzHdCvDtHdIrEtCpCvAhNrFxPhJdNtEfH`A`HgA|MuEpMeClG?jH`AbFTpLgBdK}DhHgDdi@}PvOgGzLqDb\\cC"
+        },
+        "steps": [],
+        "stopCalls": [
+         {
+          "stopLocation": {
+           "name": "Tikkurila",
+           "code": "V0618"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:05:00+02:00",
+            "departure": "2026-12-03T09:05:00+02:00"
+           }
+          },
+          "realTime": null
+         },
+         {
+          "stopLocation": {
+           "name": "Pasila",
+           "code": "H0089"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:14:00+02:00",
+            "departure": "2026-12-03T09:14:00+02:00"
+           }
+          },
+          "realTime": null
+         },
+         {
+          "stopLocation": {
+           "name": "Helsinki",
+           "code": "H0063"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:19:00+02:00",
+            "departure": "2026-12-03T09:19:00+02:00"
+           }
+          },
+          "realTime": null
+         }
+        ],
+        "alerts": [
+         {
+          "id": "QWxlcnQ6SFNMOjMxODQwNQ",
+          "alertHeaderText": "Changes to R and T train services Järvenpää-Jokela from 16 Aug to 18 Dec",
+          "alertDescriptionText": "Changes to R and T train services at night from 16 Aug to 18 Dec. from 0.25am to 4.10am. Replacement bus 969X Järvenpää-Jokela. Reason: track work. See the Journey Planner.",
+          "alertUrl": "https://www.hsl.fi/en/hsl/news/service-updates/2026/08/changes-to-r-and-t-train-services-at-night-sunfri-from-16-august-to-27-november--rail-replacement-bus-runs-between-jarvenpaa-and-jokela",
+          "alertSeverityLevel": "INFO",
+          "alertEffect": "OTHER_EFFECT",
+          "activityPeriods": [
+           {
+            "start": "2026-11-29T18:00:00+02:00",
+            "end": "2026-12-04T23:00:00+02:00"
+           }
+          ]
+         }
+        ],
+        "fareProducts": [
+         {
+          "id": "696ad38c-3fb0-3ba3-a292-5976c4c423f0",
+          "product": {
+           "id": "HSL:ABC",
+           "name": "regular",
+           "medium": null,
+           "riderCategory": null,
+           "price": {
+            "amount": 4.5,
+            "currency": {
+             "code": "EUR"
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": null,
+        "mode": "WALK",
+        "transitLeg": false,
+        "duration": 528,
+        "distance": 595.24,
+        "headsign": null,
+        "interlineWithPreviousLeg": false,
+        "rentedBike": false,
+        "serviceDate": null,
+        "start": {
+         "scheduledTime": "2026-12-03T09:19:00+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:27:48+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Helsinki",
+         "lat": 60.1713,
+         "lon": 24.941401,
+         "stop": {
+          "gtfsId": "HSL:1020551",
+          "code": "H0063",
+          "platformCode": null,
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 60.1696,
+         "lon": 24.9334,
+         "stop": null
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "tripOnServiceDate": null,
+        "legGeometry": {
+         "points": "segnJwjfwC??Bd@TPDA@tA@|@RF`ATB?@?VABAD?R??bABxCPf@PV?JFRx@`@?T@hADPCDDL@DDLABCl@BHDJ@D\\nG}@hJBF@FRv@@FDIBLDPDNDRDN"
+        },
+        "steps": [
+         {
+          "distance": 10.08,
+          "relativeDirection": "DEPART",
+          "streetName": "open area",
+          "bogusName": false
+         },
+         {
+          "distance": 58.12,
+          "relativeDirection": "LEFT",
+          "streetName": "open area",
+          "bogusName": true
+         },
+         {
+          "distance": 48.9,
+          "relativeDirection": "LEFT",
+          "streetName": "Asema-aukio",
+          "bogusName": false
+         },
+         {
+          "distance": 2.59,
+          "relativeDirection": "CONTINUE",
+          "streetName": "station entrance",
+          "bogusName": true
+         },
+         {
+          "distance": 13.69,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 197.63,
+          "relativeDirection": "CONTINUE",
+          "streetName": "corridor",
+          "bogusName": true
+         },
+         {
+          "distance": 13.01,
+          "relativeDirection": "CONTINUE",
+          "streetName": "station entrance",
+          "bogusName": true
+         },
+         {
+          "distance": 9.43,
+          "relativeDirection": "LEFT",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 77.41,
+          "relativeDirection": "SLIGHTLY_RIGHT",
+          "streetName": "Lasipalatsinaukio",
+          "bogusName": false
+         },
+         {
+          "distance": 105.76,
+          "relativeDirection": "SLIGHTLY_RIGHT",
+          "streetName": "Narinkkatori",
+          "bogusName": false
+         },
+         {
+          "distance": 5.76,
+          "relativeDirection": "LEFT",
+          "streetName": "corridor",
+          "bogusName": true
+         },
+         {
+          "distance": 18.56,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 34.33,
+          "relativeDirection": "CONTINUE",
+          "streetName": "corridor",
+          "bogusName": true
+         }
+        ],
+        "stopCalls": [],
+        "alerts": [],
+        "fareProducts": []
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "start": "2026-12-03T09:01:44+02:00",
+      "end": "2026-12-03T09:28:17+02:00",
+      "duration": 1593,
+      "walkDistance": 522.23,
+      "walkTime": 518,
+      "numberOfTransfers": 1,
+      "accessibilityScore": null,
+      "emissionsPerPerson": {
+       "co2": 0
+      },
+      "legs": [
+       {
+        "id": null,
+        "mode": "WALK",
+        "transitLeg": false,
+        "duration": 196,
+        "distance": 174.04,
+        "headsign": null,
+        "interlineWithPreviousLeg": false,
+        "rentedBike": false,
+        "serviceDate": null,
+        "start": {
+         "scheduledTime": "2026-12-03T09:01:44+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:05:00+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Origin",
+         "lat": 60.2922,
+         "lon": 25.0441,
+         "stop": null
+        },
+        "to": {
+         "name": "Tikkurila",
+         "lat": 60.292677,
+         "lon": 25.044178,
+         "stop": {
+          "gtfsId": "HSL:4610553",
+          "code": "V0618",
+          "platformCode": "1",
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "tripOnServiceDate": null,
+        "legGeometry": {
+         "points": "gy~nJqlzwC}AaAk@QECADQEG`AKEk@SAIe@["
+        },
+        "steps": [
+         {
+          "distance": 56.12,
+          "relativeDirection": "DEPART",
+          "streetName": "Tikkurila, laituri 3",
+          "bogusName": false
+         },
+         {
+          "distance": 24.25,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 4.16,
+          "relativeDirection": "CONTINUE",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 12.68,
+          "relativeDirection": "LEFT",
+          "streetName": "footbridge",
+          "bogusName": true
+         },
+         {
+          "distance": 19.02,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 6.67,
+          "relativeDirection": "RIGHT",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 25.68,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 2.98,
+          "relativeDirection": "RIGHT",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 22.47,
+          "relativeDirection": "LEFT",
+          "streetName": "Tikkurila, laituri 1",
+          "bogusName": false
+         }
+        ],
+        "stopCalls": [],
+        "alerts": [],
+        "fareProducts": []
+       },
+       {
+        "id": "rO0ABXdoABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAHEhTTDozMDAxUl8yMDI2MTIwMV9Ub18yXzA4MjUACjIwMjYtMTItMDMAAAAHAAAACQALSFNMOjQ2MTA1NTMAC0hTTDoxMDIwNTUxAAA=",
+        "mode": "RAIL",
+        "transitLeg": true,
+        "duration": 840,
+        "distance": 15750,
+        "headsign": "Helsinki",
+        "interlineWithPreviousLeg": false,
+        "rentedBike": null,
+        "serviceDate": "2026-12-03",
+        "start": {
+         "scheduledTime": "2026-12-03T09:05:00+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:19:00+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Tikkurila",
+         "lat": 60.292677,
+         "lon": 25.044178,
+         "stop": {
+          "gtfsId": "HSL:4610553",
+          "code": "V0618",
+          "platformCode": "1",
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "to": {
+         "name": "Helsinki",
+         "lat": 60.1713,
+         "lon": 24.941401,
+         "stop": {
+          "gtfsId": "HSL:1020551",
+          "code": "H0063",
+          "platformCode": null,
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "route": {
+         "gtfsId": "HSL:3001R",
+         "shortName": "R",
+         "longName": "Helsinki-Riihimäki",
+         "color": null
+        },
+        "agency": {
+         "gtfsId": "HSL:HSL",
+         "name": "Helsingin seudun liikenne",
+         "url": "http://www.hsl.fi/",
+         "fareUrl": "http://www.hsl.fi/liput"
+        },
+        "trip": {
+         "gtfsId": "HSL:3001R_20261201_To_2_0825",
+         "wheelchairAccessible": "POSSIBLE",
+         "bikesAllowed": "ALLOWED"
+        },
+        "tripOnServiceDate": {
+         "realTimeTripState": {
+          "canceled": false,
+          "added": false,
+          "updated": false
+         }
+        },
+        "legGeometry": {
+         "points": "e|~nJ_mzwCzyAti@hLbBj[pN~ThHfLdGhEnC|MzLhBdChg@|}@nNnWxKpRhRbf@|a@vaA`Ujo@fL`WlM|XxZbr@|IlThYfw@xKdf@tHhYzCrHfBdGzGdPzDzHdCvDtHdIrEtCpCvAhNrFxPhJdNtEfH`A`HgA|MuEpMeClG?jH`AbFTpLgBdK}DhHgDdi@}PvOgGzLqDb\\cC"
+        },
+        "steps": [],
+        "stopCalls": [
+         {
+          "stopLocation": {
+           "name": "Tikkurila",
+           "code": "V0618"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:05:00+02:00",
+            "departure": "2026-12-03T09:05:00+02:00"
+           }
+          },
+          "realTime": null
+         },
+         {
+          "stopLocation": {
+           "name": "Pasila",
+           "code": "H0089"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:14:00+02:00",
+            "departure": "2026-12-03T09:14:00+02:00"
+           }
+          },
+          "realTime": null
+         },
+         {
+          "stopLocation": {
+           "name": "Helsinki",
+           "code": "H0063"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:19:00+02:00",
+            "departure": "2026-12-03T09:19:00+02:00"
+           }
+          },
+          "realTime": null
+         }
+        ],
+        "alerts": [
+         {
+          "id": "QWxlcnQ6SFNMOjMxODQwNQ",
+          "alertHeaderText": "Changes to R and T train services Järvenpää-Jokela from 16 Aug to 18 Dec",
+          "alertDescriptionText": "Changes to R and T train services at night from 16 Aug to 18 Dec. from 0.25am to 4.10am. Replacement bus 969X Järvenpää-Jokela. Reason: track work. See the Journey Planner.",
+          "alertUrl": "https://www.hsl.fi/en/hsl/news/service-updates/2026/08/changes-to-r-and-t-train-services-at-night-sunfri-from-16-august-to-27-november--rail-replacement-bus-runs-between-jarvenpaa-and-jokela",
+          "alertSeverityLevel": "INFO",
+          "alertEffect": "OTHER_EFFECT",
+          "activityPeriods": [
+           {
+            "start": "2026-11-29T18:00:00+02:00",
+            "end": "2026-12-04T23:00:00+02:00"
+           }
+          ]
+         }
+        ],
+        "fareProducts": [
+         {
+          "id": "696ad38c-3fb0-3ba3-a292-5976c4c423f0",
+          "product": {
+           "id": "HSL:ABC",
+           "name": "regular",
+           "medium": null,
+           "riderCategory": null,
+           "price": {
+            "amount": 4.5,
+            "currency": {
+             "code": "EUR"
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": null,
+        "mode": "WALK",
+        "transitLeg": false,
+        "duration": 125,
+        "distance": 146.13,
+        "headsign": null,
+        "interlineWithPreviousLeg": false,
+        "rentedBike": false,
+        "serviceDate": null,
+        "start": {
+         "scheduledTime": "2026-12-03T09:19:00+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:21:05+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Helsinki",
+         "lat": 60.1713,
+         "lon": 24.941401,
+         "stop": {
+          "gtfsId": "HSL:1020551",
+          "code": "H0063",
+          "platformCode": null,
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "to": {
+         "name": "Päärautatieasema",
+         "lat": 60.170445,
+         "lon": 24.940834,
+         "stop": {
+          "gtfsId": "HSL:1020454",
+          "code": "H0302",
+          "platformCode": "42",
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "tripOnServiceDate": null,
+        "legGeometry": {
+         "points": "segnJwjfwC??VMF?|@E?LPA^M@?L?HA?NBxC"
+        },
+        "steps": [
+         {
+          "distance": 13.42,
+          "relativeDirection": "DEPART",
+          "streetName": "open area",
+          "bogusName": false
+         },
+         {
+          "distance": 38.87,
+          "relativeDirection": "CONTINUE",
+          "streetName": "corridor",
+          "bogusName": true
+         },
+         {
+          "distance": 13.61,
+          "relativeDirection": "CONTINUE",
+          "streetName": "station entrance",
+          "bogusName": true
+         },
+         {
+          "distance": 18.55,
+          "relativeDirection": "CONTINUE",
+          "streetName": "Asema-aukio",
+          "bogusName": false
+         },
+         {
+          "distance": 61.69,
+          "relativeDirection": "CONTINUE",
+          "streetName": "path",
+          "bogusName": true
+         }
+        ],
+        "stopCalls": [],
+        "alerts": [],
+        "fareProducts": []
+       },
+       {
+        "id": "rO0ABXdnABhTQ0hFRFVMRURfVFJBTlNJVF9MRUdfVjMAG0hTTDoxMDA5XzIwMjYxMjAxX1RvXzJfMDg1MgAKMjAyNi0xMi0wMwAAABEAAAASAAtIU0w6MTAyMDQ1NAALSFNMOjEwNDA0MTEAAA==",
+        "mode": "TRAM",
+        "transitLeg": true,
+        "duration": 60,
+        "distance": 358,
+        "headsign": "Länsisatama via Jätkäsaari",
+        "interlineWithPreviousLeg": false,
+        "rentedBike": null,
+        "serviceDate": "2026-12-03",
+        "start": {
+         "scheduledTime": "2026-12-03T09:24:00+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:25:00+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Päärautatieasema",
+         "lat": 60.170445,
+         "lon": 24.940834,
+         "stop": {
+          "gtfsId": "HSL:1020454",
+          "code": "H0302",
+          "platformCode": "42",
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "to": {
+         "name": "Simonkatu",
+         "lat": 60.168737,
+         "lon": 24.935247,
+         "stop": {
+          "gtfsId": "HSL:1040411",
+          "code": "H0231",
+          "platformCode": null,
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "route": {
+         "gtfsId": "HSL:1009",
+         "shortName": "9",
+         "longName": "Länsisatama - Päärautatieas. - Kallio - Pasila as. - Ilmala",
+         "color": null
+        },
+        "agency": {
+         "gtfsId": "HSL:HSL",
+         "name": "Helsingin seudun liikenne",
+         "url": "http://www.hsl.fi/",
+         "fareUrl": "http://www.hsl.fi/liput"
+        },
+        "trip": {
+         "gtfsId": "HSL:1009_20261201_To_2_0852",
+         "wheelchairAccessible": "POSSIBLE",
+         "bikesAllowed": "NOT_ALLOWED"
+        },
+        "tripOnServiceDate": {
+         "realTimeTripState": {
+          "canceled": false,
+          "added": false,
+          "updated": false
+         }
+        },
+        "legGeometry": {
+         "points": "_`gnJwefwCB`CBb@Jj@~H|Y"
+        },
+        "steps": [],
+        "stopCalls": [
+         {
+          "stopLocation": {
+           "name": "Päärautatieasema",
+           "code": "H0302"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:24:00+02:00",
+            "departure": "2026-12-03T09:24:00+02:00"
+           }
+          },
+          "realTime": null
+         },
+         {
+          "stopLocation": {
+           "name": "Simonkatu",
+           "code": "H0231"
+          },
+          "schedule": {
+           "time": {
+            "arrival": "2026-12-03T09:25:00+02:00",
+            "departure": "2026-12-03T09:25:00+02:00"
+           }
+          },
+          "realTime": null
+         }
+        ],
+        "alerts": [],
+        "fareProducts": [
+         {
+          "id": "696ad38c-3fb0-3ba3-a292-5976c4c423f0",
+          "product": {
+           "id": "HSL:ABC",
+           "name": "regular",
+           "medium": null,
+           "riderCategory": null,
+           "price": {
+            "amount": 4.5,
+            "currency": {
+             "code": "EUR"
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": null,
+        "mode": "WALK",
+        "transitLeg": false,
+        "duration": 197,
+        "distance": 202.06,
+        "headsign": null,
+        "interlineWithPreviousLeg": false,
+        "rentedBike": false,
+        "serviceDate": null,
+        "start": {
+         "scheduledTime": "2026-12-03T09:25:00+02:00",
+         "estimated": null
+        },
+        "end": {
+         "scheduledTime": "2026-12-03T09:28:17+02:00",
+         "estimated": null
+        },
+        "from": {
+         "name": "Simonkatu",
+         "lat": 60.168737,
+         "lon": 24.935247,
+         "stop": {
+          "gtfsId": "HSL:1040411",
+          "code": "H0231",
+          "platformCode": null,
+          "wheelchairBoarding": "POSSIBLE"
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 60.1696,
+         "lon": 24.9334,
+         "stop": null
+        },
+        "route": null,
+        "agency": null,
+        "trip": null,
+        "tripOnServiceDate": null,
+        "legGeometry": {
+         "points": "qufnJidewCLd@CDA@Hr@??@FAHAF]l@c@p@KNCJAJCFKPELYb@ABAPGHG?AECj@Q\\AGMg@AEFGAA?A"
+        },
+        "steps": [
+         {
+          "distance": 13.08,
+          "relativeDirection": "DEPART",
+          "streetName": "platform",
+          "bogusName": true
+         },
+         {
+          "distance": 91.33,
+          "relativeDirection": "RIGHT",
+          "streetName": "path",
+          "bogusName": true
+         },
+         {
+          "distance": 76.78,
+          "relativeDirection": "CONTINUE",
+          "streetName": "station entrance",
+          "bogusName": true
+         },
+         {
+          "distance": 13.17,
+          "relativeDirection": "CONTINUE",
+          "streetName": "escalator",
+          "bogusName": false
+         },
+         {
+          "distance": 7.69,
+          "relativeDirection": "CONTINUE",
+          "streetName": "corridor",
+          "bogusName": true
+         }
+        ],
+        "stopCalls": [],
+        "alerts": [],
+        "fareProducts": []
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
