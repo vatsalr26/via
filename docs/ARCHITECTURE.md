@@ -1,0 +1,97 @@
+# VIA architecture
+
+VIA is a Next.js 16 app (App Router, React 19, TypeScript strict). It plans public transport
+journeys across Finland from open Digitransit data. It sells nothing and works fully signed out.
+
+## Layers
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI["UI (src/ui, src/app pages)<br/>React client components"]
+    Map["Map (src/ui/map)<br/>MapLibre, loaded lazily"]
+    Store["Device storage (src/lib/storage)<br/>saved trips, places, stops"]
+    SW["Service worker (public/sw.js)<br/>offline shell, never caches /api"]
+  end
+  subgraph Server["VIA server (Next.js route handlers)"]
+    API["API (src/app/api/*)<br/>Zod input, rate limit, logs"]
+    Domain["Domain (src/domain)<br/>pure: time, fares, ranking, realtime"]
+    Prov["Providers (src/providers)<br/>TransitProvider interface"]
+  end
+  DT["Digitransit<br/>routing v2 GraphQL + geocoding"]
+  Foli["Föli SIRI VM"]
+  HSL["HSL MQTT (HFP v2)"]
+  OFM["OpenFreeMap tiles"]
+  SB["Supabase (optional)<br/>accounts + RLS"]
+
+  UI -->|fetch /api| API
+  API --> Prov
+  Prov -->|key in header| DT
+  Prov --> Foli
+  API --> Domain
+  UI --> Domain
+  UI --> Store
+  Map --> OFM
+  Map -->|wss, read only| HSL
+  UI -.->|only when signed in| SB
+```
+
+Rules the code follows:
+
+- **Providers** turn external data into domain types (`src/domain/types.ts`). Every external
+  response is checked with Zod (`raw.ts`); GraphQL documents are typed from the schema with
+  gql.tada, and compile-time checks fail the build if the schema and the Zod shapes drift apart.
+  A new data source implements `TransitProvider` (`src/providers/types.ts`) and is registered in
+  `src/providers/index.ts`.
+- **Domain** code is pure and has no I/O: Helsinki time and DST, fare summaries, labels with
+  reasons, realtime freshness and connection risks, share links and calendar export.
+- **API** route handlers go through one wrapper (`src/server/route.ts`): rate limit (salted IP
+  hash, forgotten within a minute), Zod validation, a fixed error shape
+  `{ error: { code, message }, requestId }`, cache headers per data type and JSON logs with the
+  key redacted. The Digitransit key never leaves the server.
+- **UI** is client components. The URL holds the search, so links are shareable and the back
+  button works. Requests are cancelled when superseded; nothing older than 90 s is labelled live.
+
+## Requests and caching
+
+| Data | Route | Server cache | CDN cache |
+|---|---|---|---|
+| Place search | `GET /api/geocode` | 24 h in memory | `s-maxage=86400` |
+| Plan | `POST /api/plan` | none | `no-store` |
+| Live leg refresh | `GET /api/leg` | none | `no-store` |
+| Departures | `GET /api/departures`, `/api/stops/[id]` | none | `no-store` |
+| City bikes | `GET /api/bikes` | 30 s | `s-maxage=30` |
+| Föli vehicles | `GET /api/vehicles` | 3 s (Föli's minimum poll) | `s-maxage=3` |
+
+Upstream calls time out after 10 s (6 s for Föli) and retry once on network errors, timeouts and
+5xx. The browser client times out after 15 s and retries once.
+
+## Routers
+
+`routerOrder` picks Digitransit routers by area: HSL area → `hsl`, then `finland`; Turku →
+`waltti`, `varely`, `finland`; Southwest Finland → `varely`, `finland`; elsewhere `finland`.
+A router that answers "outside bounds", "location not found", "no stops in range" or "outside
+service period" hands over to the next one.
+
+## Security
+
+- Nonce-based Content-Security-Policy per request (`src/proxy.ts`), `strict-dynamic`, no inline
+  scripts; API responses get `default-src 'none'`.
+- HSTS, `X-Frame-Options: DENY`, `nosniff`, a strict Referrer-Policy and a Permissions-Policy
+  that allows only geolocation on this origin (`next.config.ts`).
+- Text from feeds is never put into HTML: map markers use `textContent`.
+- Supabase tables have row-level security: owners only for saved items; shared trips are
+  readable by anyone with the id until they expire (`supabase/migrations`).
+
+## Accounts
+
+Optional. When `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set, the
+Account page offers email sign-in links and syncs saved items. Supabase loads only on that page.
+
+## Tests
+
+- `npm test`: unit tests (domain, share links, colour contrast) and API tests against recorded
+  real Digitransit responses (`tests/fixtures`).
+- `npm run test:live`: the same paths against the live API (needs the key).
+- `node scripts/screens.mjs`: real-browser flows at 390 px and 1440 px with screenshots.
+- `npm run verify:links`: every ticket and source link the app shows.
