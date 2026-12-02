@@ -8,9 +8,9 @@ interface Page { title: string; intro: string; sections: Section[] }
 export const PRIVACY: Record<Locale, Page> = {
   en: {
     title: 'Privacy',
-    intro: 'VIA works without an account, without tracking and without ads. This page lists everything that leaves your device and why.',
+    intro: 'VIA has no accounts, no tracking and no ads. This page lists everything that leaves your device and why.',
     sections: [
-      { h: 'Stored on your device', p: ['Recent places, saved trips, saved places, favourite stops, your options and your language choice. Saved items live in your browser’s storage; the language choice is a cookie named via-lang. None of this is sent anywhere unless you sign in and sync. You can remove it on the Saved page or by clearing this site’s data.'] },
+      { h: 'Stored on your device', p: ['Recent places, saved trips, saved places, favourite stops, your options and your language choice. Saved items live in your browser’s storage; the language choice is a cookie named via-lang. None of this is sent anywhere. You can remove it on the Saved page or by clearing this site’s data.'] },
       { h: 'Sent to VIA’s server to answer you', list: [
         'What you type in a place field, to suggest places.',
         'The coordinates of the places you choose, the time and your options, to plan a journey.',
@@ -21,15 +21,14 @@ export const PRIVACY: Record<Locale, Page> = {
         'HSL’s live vehicle feed (mqtt.hsl.fi), only while live vehicles are shown on the map for a Helsinki-region route.',
         'Operator websites, only when you open a ticket or alert link.',
       ] },
-      { h: 'Accounts (optional)', p: ['If you sign in, your email address and the items you choose to sync are stored with Supabase, protected so that only you can read them. You can delete synced data on the Account page at any time; items on this device stay until you remove them.'] },
       { h: 'No tracking', p: ['VIA has no analytics, no advertising and no tracking cookies, so it asks for no consent. If measurement is ever added, it will stay off until you agree to it.'] },
     ],
   },
   fi: {
     title: 'Tietosuoja',
-    intro: 'VIA toimii ilman tiliä, ilman seurantaa ja ilman mainoksia. Tällä sivulla kerrotaan kaikki, mikä lähtee laitteeltasi, ja miksi.',
+    intro: 'VIAssa ei ole tilejä, seurantaa eikä mainoksia. Tällä sivulla kerrotaan kaikki, mikä lähtee laitteeltasi, ja miksi.',
     sections: [
-      { h: 'Tallennetaan laitteellesi', p: ['Viimeisimmät paikat, tallennetut matkat, tallennetut paikat, suosikkipysäkit, asetuksesi ja kielivalintasi. Tallennetut kohteet ovat selaimesi tallennustilassa; kielivalinta on eväste nimeltä via-lang. Mitään näistä ei lähetetä minnekään, ellet kirjaudu ja synkronoi. Voit poistaa ne Tallennetut-sivulla tai tyhjentämällä tämän sivuston tiedot.'] },
+      { h: 'Tallennetaan laitteellesi', p: ['Viimeisimmät paikat, tallennetut matkat, tallennetut paikat, suosikkipysäkit, asetuksesi ja kielivalintasi. Tallennetut kohteet ovat selaimesi tallennustilassa; kielivalinta on eväste nimeltä via-lang. Mitään näistä ei lähetetä minnekään. Voit poistaa ne Tallennetut-sivulla tai tyhjentämällä tämän sivuston tiedot.'] },
       { h: 'Lähetetään VIAn palvelimelle vastausta varten', list: [
         'Paikkakenttään kirjoittamasi teksti, jotta voimme ehdottaa paikkoja.',
         'Valitsemiesi paikkojen koordinaatit, aika ja asetuksesi reitin hakemiseksi.',
@@ -40,15 +39,14 @@ export const PRIVACY: Record<Locale, Page> = {
         'HSL:n ajoneuvojen sijaintipalvelu (mqtt.hsl.fi) vain, kun kartalla näytetään pääkaupunkiseudun reitin ajoneuvoja.',
         'Liikennöitsijöiden sivustot vain, kun avaat lippu- tai häiriölinkin.',
       ] },
-      { h: 'Tili (vapaaehtoinen)', p: ['Jos kirjaudut, sähköpostiosoitteesi ja synkronoitavaksi valitsemasi kohteet tallennetaan Supabaseen niin, että vain sinä voit lukea ne. Voit poistaa synkronoidut tiedot Tili-sivulla milloin tahansa; tämän laitteen kohteet säilyvät, kunnes poistat ne.'] },
       { h: 'Ei seurantaa', p: ['VIAssa ei ole analytiikkaa, mainontaa eikä seurantaevästeitä, joten se ei pyydä suostumusta. Jos mittausta joskus lisätään, se on pois päältä, kunnes hyväksyt sen.'] },
     ],
   },
   sv: {
     title: 'Integritet',
-    intro: 'VIA fungerar utan konto, utan spårning och utan annonser. Här står allt som lämnar din enhet och varför.',
+    intro: 'VIA har inga konton, ingen spårning och inga annonser. Här står allt som lämnar din enhet och varför.',
     sections: [
-      { h: 'Sparas på din enhet', p: ['Senaste platser, sparade resor, sparade platser, favorithållplatser, dina inställningar och ditt språkval. Sparade objekt finns i webbläsarens lagring; språkvalet är en kaka som heter via-lang. Inget av detta skickas någonstans om du inte loggar in och synkroniserar. Du kan ta bort det på sidan Sparat eller genom att rensa webbplatsens data.'] },
+      { h: 'Sparas på din enhet', p: ['Senaste platser, sparade resor, sparade platser, favorithållplatser, dina inställningar och ditt språkval. Sparade objekt finns i webbläsarens lagring; språkvalet är en kaka som heter via-lang. Inget av detta skickas någonstans. Du kan ta bort det på sidan Sparat eller genom att rensa webbplatsens data.'] },
       { h: 'Skickas till VIAs server för att ge dig svar', list: [
         'Det du skriver i ett platsfält, för att föreslå platser.',
         'Koordinaterna för de platser du väljer, tiden och dina inställningar, för att planera en resa.',
@@ -59,7 +57,6 @@ export const PRIVACY: Record<Locale, Page> = {
         'HSL:s fordonspositioner (mqtt.hsl.fi), bara när fordon visas på kartan för en rutt i huvudstadsregionen.',
         'Trafikföretagens webbplatser, bara när du öppnar en biljett- eller störningslänk.',
       ] },
-      { h: 'Konto (frivilligt)', p: ['Om du loggar in sparas din e-postadress och de objekt du väljer att synkronisera hos Supabase, skyddade så att bara du kan läsa dem. Du kan radera synkroniserade data på sidan Konto när som helst; objekt på den här enheten finns kvar tills du tar bort dem.'] },
       { h: 'Ingen spårning', p: ['VIA har ingen analys, ingen reklam och inga spårningskakor, och ber därför inte om samtycke. Om mätning någon gång läggs till är den avstängd tills du godkänner den.'] },
     ],
   },

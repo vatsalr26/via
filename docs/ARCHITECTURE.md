@@ -1,7 +1,7 @@
 # VIA architecture
 
 VIA is a Next.js 16 app (App Router, React 19, TypeScript strict). It plans public transport
-journeys across Finland from open Digitransit data. It sells nothing and works fully signed out.
+journeys across Finland from open Digitransit data. It sells nothing and has no accounts.
 
 ## Layers
 
@@ -22,7 +22,6 @@ flowchart LR
   Foli["Föli SIRI VM"]
   HSL["HSL MQTT (HFP v2)"]
   OFM["OpenFreeMap tiles"]
-  SB["Supabase (optional)<br/>accounts + RLS"]
 
   UI -->|fetch /api| API
   API --> Prov
@@ -33,7 +32,6 @@ flowchart LR
   UI --> Store
   Map --> OFM
   Map -->|wss, read only| HSL
-  UI -.->|only when signed in| SB
 ```
 
 Rules the code follows:
@@ -80,13 +78,14 @@ service period" hands over to the next one.
 - HSTS, `X-Frame-Options: DENY`, `nosniff`, a strict Referrer-Policy and a Permissions-Policy
   that allows only geolocation on this origin (`next.config.ts`).
 - Text from feeds is never put into HTML: map markers use `textContent`.
-- Supabase tables have row-level security: owners only for saved items; shared trips are
-  readable by anyone with the id until they expire (`supabase/migrations`).
 
-## Accounts
+## Saved items and sharing
 
-Optional. When `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set, the
-Account page offers email sign-in links and syncs saved items. Supabase loads only on that page.
+There are no accounts and no database. Recent places, saved places, saved trips, favourite
+stops and options live in the browser's localStorage (`src/lib/storage.ts`), so they work
+offline and never leave the device. Sharing works through the URL: a journey link carries the
+search (places, time, options), so whoever opens it gets fresh live times; a multi-city link
+carries the whole plan, base64url-encoded in `?t=` (`src/domain/share.ts`).
 
 ## Tests
 

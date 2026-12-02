@@ -4,7 +4,7 @@ import type { Itinerary, Place } from '@/domain/types';
 import type { MultiTrip, Prefs, SearchState } from '@/domain/share';
 
 // Everything a signed-out person saves lives on their device, in localStorage.
-// Nothing here is sent anywhere unless they sign in and sync (see lib/sync.ts).
+// Nothing here is sent anywhere. Trips are shared by link: the URL carries the trip itself.
 
 export interface SavedTrip {
   id: string;

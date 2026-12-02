@@ -4,7 +4,6 @@ import { NextResponse, type NextRequest } from 'next/server';
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const dev = process.env.NODE_ENV === 'development';
-  const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
@@ -12,7 +11,7 @@ export function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",
-    `connect-src 'self' https://tiles.openfreemap.org wss://mqtt.hsl.fi${supabase ? ` ${supabase} ${supabase.replace('https://', 'wss://')}` : ''}`,
+    "connect-src 'self' https://tiles.openfreemap.org wss://mqtt.hsl.fi",
     "worker-src 'self' blob:",
     "child-src blob:",
     "manifest-src 'self'",

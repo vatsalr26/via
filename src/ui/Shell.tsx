@@ -15,8 +15,10 @@ const MapView = dynamic(() => import('./map/MapView'), { ssr: false, loading: ()
 const SNAP_PX = (s: Snap, vh: number) => (s === 'peek' ? 148 : s === 'half' ? Math.round(vh * 0.58) : Math.round(vh * 0.92));
 
 /**
- * Loads the map only when something needs it: a route or stops to draw, or the person
- * touching the page. MapLibre is the biggest script by far, so the first screen never waits for it.
+ * Loads the map only when it is wanted. MapLibre is the biggest script by far and costs
+ * seconds of main-thread time on a slow phone, so on phones it waits for the person to touch,
+ * scroll or press a key (or tap "Show map"); the list they came for is never held up.
+ * Desktops load it after the page is idle, or at once when there is something to draw.
  */
 function useMapWanted() {
   const scene = useScene();
@@ -24,14 +26,26 @@ function useMapWanted() {
   const [touched, setTouched] = useState(false);
   useEffect(() => {
     if (touched) return;
-    const on = () => setTouched(true);
+    // Mount the map after the interaction has painted, so the tap itself stays fast (INP).
+    let handle: number | undefined;
+    const on = () => {
+      if (handle !== undefined) return;
+      handle = typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(() => setTouched(true), { timeout: 1000 })
+        : (setTimeout(() => setTouched(true), 200) as unknown as number);
+    };
     const opts = { once: true, passive: true } as const;
     const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
     events.forEach(e => window.addEventListener(e, on, opts));
     const idle = desktop ? setTimeout(on, 2500) : undefined;
-    return () => { events.forEach(e => window.removeEventListener(e, on)); clearTimeout(idle); };
+    return () => {
+      events.forEach(e => window.removeEventListener(e, on));
+      clearTimeout(idle);
+      if (handle !== undefined) { if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(handle); clearTimeout(handle); }
+    };
   }, [touched, desktop]);
-  return touched || scene.lines.length > 0 || scene.stops.length > 0 || !!scene.you;
+  const hasContent = scene.lines.length > 0 || scene.stops.length > 0 || !!scene.you;
+  return { wanted: touched || (desktop && hasContent), hasContent, show: () => setTouched(true) };
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -41,7 +55,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const panel = useRef<HTMLDivElement>(null);
   const drag = useRef<{ y: number; h: number } | null>(null);
   const [dragging, setDragging] = useState(false);
-  const mapWanted = useMapWanted();
+  const mapState = useMapWanted();
 
   useEffect(() => {
     if (desktop || !panel.current) return;
@@ -77,7 +91,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="app">
       <a href="#main" className="skip">{t.app.skip}</a>
       <div className="map-area" aria-hidden={!desktop && snap === 'full' ? true : undefined}>
-        {mapWanted && <MapView />}
+        {mapState.wanted ? <MapView /> : mapState.hasContent && (
+          <button type="button" className="map-show btn btn-secondary btn-small" onClick={mapState.show}><Icon.map size={18} />{t.map.show}</button>
+        )}
       </div>
       <div ref={panel} className={`panel${dragging ? ' dragging' : ''}`} data-snap={snap}>
         <button
@@ -138,7 +154,6 @@ function Footer() {
       <nav aria-label={t.nav.about}>
         <Link href="/about">{t.nav.about}</Link>
         <Link href="/privacy">{t.nav.privacy}</Link>
-        <Link href="/account">{t.nav.account}</Link>
       </nav>
     </footer>
   );

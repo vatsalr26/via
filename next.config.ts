@@ -15,6 +15,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: true,
+  // The page CSS is small (about 6 KB compressed): inlining it removes a render-blocking request.
+  experimental: { inlineCss: true },
   async headers() {
     return [
       { source: '/(.*)', headers: security },

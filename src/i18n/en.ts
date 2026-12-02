@@ -9,7 +9,7 @@ const en = {
     skip: 'Skip to journey planner',
     country: 'Finland',
   },
-  nav: { plan: 'Plan', departures: 'Departures', trips: 'Multi-city', saved: 'Saved', menu: 'Menu', about: 'About and data', privacy: 'Privacy', account: 'Account' },
+  nav: { plan: 'Plan', departures: 'Departures', trips: 'Multi-city', saved: 'Saved', menu: 'Menu', about: 'About and data', privacy: 'Privacy' },
   home: {
     title: 'Where to?',
     whatYouCanDo: 'Plan a journey, see departures near you, or plan a trip across several cities.',
@@ -232,6 +232,7 @@ const en = {
     refresh: 'Refresh',
   },
   map: {
+    show: 'Show map',
     label: 'Map',
     loading: 'Loading map…',
     failed: 'The map could not load. Directions are listed below.',
@@ -287,21 +288,7 @@ const en = {
     work: 'Work',
     addPlace: 'Save this place',
     clearRecent: 'Clear recent places',
-    syncOn: 'Synced with your account',
     deviceOnly: 'Stored on this device only.',
-  },
-  account: {
-    title: 'Account',
-    why: 'An account is optional. It keeps your saved trips and places in sync between devices. Everything else works without one.',
-    notConfigured: 'Accounts are not available on this server yet. Your saved items stay on this device.',
-    email: 'Email',
-    send: 'Email me a sign-in link',
-    sent: 'Check your email for a sign-in link.',
-    signedIn: (e: string) => `Signed in as ${e}`,
-    signOut: 'Sign out',
-    deleteData: 'Delete my synced data',
-    deleted: 'Your synced data was deleted.',
-    sync: 'Sync saved items now',
   },
   footer: {
     data: 'Routes and times © Digitransit (CC BY 4.0). Map © OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.',

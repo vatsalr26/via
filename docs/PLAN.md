@@ -18,7 +18,7 @@ Known gaps: deprecated GraphQL fields (`Leg.realtimeState`), no TypeScript, no v
 | OpenFreeMap vector tiles | Base map with a V4 style | No key, commercial use allowed, attribution required |
 | HSL HFP MQTT (`wss://mqtt.hsl.fi:443`) | Live HSL vehicles on the map | Open, browser connects directly |
 | Föli SIRI VM (`http://data.foli.fi/siri/vm`) | Live Turku buses | Open, CC BY 4.0, proxied (large, plain HTTP) |
-| Supabase | Optional accounts and synced saved trips | Not provisioned; migrations only |
+| Supabase | — | Not used (paused by the owner 2026-12-03); saved items stay in the browser, sharing by URL |
 
 The Digitransit GraphQL schema is fetched by introspection (`scripts/fetch-schema.mjs`) and types are generated from it with gql.tada.
 
@@ -28,7 +28,7 @@ The Digitransit GraphQL schema is fetched by introspection (`scripts/fetch-schem
 - Layers: `src/providers` (external data, one `TransitProvider` interface, Digitransit implementation, Föli vehicles), `src/domain` (pure logic: time, fares, ranking, realtime state, departures, geocode ranking, tickets, sharing), `src/server` (env, fetch with timeout and one retry, cache, rate limit, logging, route wrapper), `src/app/api` (thin routes), `src/ui` and `src/app` (components and pages), `src/i18n`.
 - Zod on every API route input and every external response the providers read.
 - Security: key stays server-side, CSP and other headers in `next.config.ts`, per-IP rate limit (in-memory per instance; a shared store such as Upstash would cost money, so it is noted, not added), JSON logs with request IDs.
-- Supabase: SQL migrations with RLS for profiles, saved places, saved trips and favourite stops. The client is loaded only when `NEXT_PUBLIC_SUPABASE_URL` is set. Signed-out use stores everything on the device. Shared trips use the URL, so they need no database.
+- Supabase: not used for now (owner's decision). Saved items live in localStorage; trips are shared through the URL.
 - `docs/ARCHITECTURE.md` with a diagram. GitHub Actions CI: type check, lint, unit and integration tests, build, Playwright with recorded fixtures (no key in CI).
 
 ## Phase 2: Accuracy
@@ -71,5 +71,5 @@ Commit after each working step. After each phase: `npm run check` (types, lint, 
 ## Risks
 
 - The machine's disk is nearly full (about 1 GB free), so builds and screenshots are kept small.
-- No Supabase project or Vercel deployment yet. Both need the owner's login or decision.
+- No Supabase and no Vercel for now (owner's decision, 2026-12-03). Work stays local.
 - Digitransit publishes no numeric rate limits, so the 20-trip comparison and the 50-query test run slowly on purpose.

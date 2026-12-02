@@ -9,7 +9,7 @@ const sv: Dict = {
     skip: 'Gå till reseplaneraren',
     country: 'Finland',
   },
-  nav: { plan: 'Planera', departures: 'Avgångar', trips: 'Resa via flera städer', saved: 'Sparat', menu: 'Meny', about: 'Om VIA och data', privacy: 'Integritet', account: 'Konto' },
+  nav: { plan: 'Planera', departures: 'Avgångar', trips: 'Resa via flera städer', saved: 'Sparat', menu: 'Meny', about: 'Om VIA och data', privacy: 'Integritet' },
   home: {
     title: 'Vart ska du?',
     whatYouCanDo: 'Planera en resa, se avgångar nära dig eller planera en resa via flera städer.',
@@ -225,6 +225,7 @@ const sv: Dict = {
     refresh: 'Uppdatera',
   },
   map: {
+    show: 'Visa kartan',
     label: 'Karta',
     loading: 'Laddar kartan…',
     failed: 'Kartan kunde inte laddas. Vägbeskrivningen finns nedan.',
@@ -280,21 +281,7 @@ const sv: Dict = {
     work: 'Arbete',
     addPlace: 'Spara platsen',
     clearRecent: 'Rensa senaste platser',
-    syncOn: 'Synkroniserat med ditt konto',
     deviceOnly: 'Sparat bara på den här enheten.',
-  },
-  account: {
-    title: 'Konto',
-    why: 'Ett konto är frivilligt. Det håller dina sparade resor och platser synkade mellan enheter. Allt annat fungerar utan konto.',
-    notConfigured: 'Konton är inte tillgängliga på den här servern ännu. Det du sparar stannar på den här enheten.',
-    email: 'E-post',
-    send: 'Skicka en inloggningslänk',
-    sent: 'Kolla din e-post för en inloggningslänk.',
-    signedIn: (e: string) => `Inloggad som ${e}`,
-    signOut: 'Logga ut',
-    deleteData: 'Radera mina synkade data',
-    deleted: 'Dina synkade data raderades.',
-    sync: 'Synkronisera sparat nu',
   },
   footer: {
     data: 'Rutter och tider © Digitransit (CC BY 4.0). Karta © OpenFreeMap, © OpenMapTiles, data © OpenStreetMaps bidragsgivare.',

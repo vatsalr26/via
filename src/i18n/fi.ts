@@ -9,7 +9,7 @@ const fi: Dict = {
     skip: 'Siirry reittihakuun',
     country: 'Suomi',
   },
-  nav: { plan: 'Reitit', departures: 'Lähdöt', trips: 'Monen kaupungin matka', saved: 'Tallennetut', menu: 'Valikko', about: 'Tietoa ja aineistot', privacy: 'Tietosuoja', account: 'Tili' },
+  nav: { plan: 'Reitit', departures: 'Lähdöt', trips: 'Monen kaupungin matka', saved: 'Tallennetut', menu: 'Valikko', about: 'Tietoa ja aineistot', privacy: 'Tietosuoja' },
   home: {
     title: 'Minne mennään?',
     whatYouCanDo: 'Hae reitti, katso lähdöt lähelläsi tai suunnittele matka usean kaupungin kautta.',
@@ -225,6 +225,7 @@ const fi: Dict = {
     refresh: 'Päivitä',
   },
   map: {
+    show: 'Näytä kartta',
     label: 'Kartta',
     loading: 'Ladataan karttaa…',
     failed: 'Kartta ei latautunut. Reittiohjeet ovat alla.',
@@ -280,21 +281,7 @@ const fi: Dict = {
     work: 'Työ',
     addPlace: 'Tallenna paikka',
     clearRecent: 'Tyhjennä viimeksi haetut',
-    syncOn: 'Synkronoitu tiliisi',
     deviceOnly: 'Tallennettu vain tälle laitteelle.',
-  },
-  account: {
-    title: 'Tili',
-    why: 'Tili on vapaaehtoinen. Sen avulla tallennetut matkat ja paikat pysyvät samoina eri laitteilla. Kaikki muu toimii ilman tiliä.',
-    notConfigured: 'Tilit eivät ole vielä käytössä tällä palvelimella. Tallennetut kohteet pysyvät tällä laitteella.',
-    email: 'Sähköposti',
-    send: 'Lähetä kirjautumislinkki',
-    sent: 'Kirjautumislinkki on lähetetty sähköpostiisi.',
-    signedIn: (e: string) => `Kirjautuneena: ${e}`,
-    signOut: 'Kirjaudu ulos',
-    deleteData: 'Poista synkronoidut tietoni',
-    deleted: 'Synkronoidut tietosi poistettiin.',
-    sync: 'Synkronoi tallennetut nyt',
   },
   footer: {
     data: 'Reitit ja ajat © Digitransit (CC BY 4.0). Kartta © OpenFreeMap, © OpenMapTiles, aineisto © OpenStreetMapin tekijät.',

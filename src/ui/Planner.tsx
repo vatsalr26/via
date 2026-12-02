@@ -184,8 +184,9 @@ export function Planner() {
       )}
       {!online && <Notice tone="alert" actions={<Link href="/saved" className="btn btn-secondary btn-small">{t.states.offlineAction}</Link>}><p>{t.states.offline}</p></Notice>}
       {hasSearch && !editing ? (
-        <button type="button" className="field-box" style={{ width: '100%', textAlign: 'left', marginBottom: 8 }} onClick={() => setEditing(true)} aria-label={`${t.common.edit}: ${submitted.from!.name} → ${submitted.to!.name}`}>
+        <button type="button" className="field-box" style={{ width: '100%', textAlign: 'left', marginBottom: 8 }} onClick={() => setEditing(true)}>
           <span className="field-text">
+            <span className="sr-only">{t.common.edit}: </span>
             <span className="strong" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{submitted.from!.name} → {submitted.to!.name}</span>
             <span className="caption">{submitted.when.type === 'now' ? t.when.now : `${submitted.when.type === 'depart' ? t.when.depart : t.when.arrive} ${submitted.when.at.slice(11)} · ${submitted.when.at.slice(8, 10)}.${submitted.when.at.slice(5, 7)}.`}</span>
           </span>

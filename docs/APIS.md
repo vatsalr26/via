@@ -33,4 +33,4 @@ Checked 2026-12-03 from the providers' own pages. Recheck before launch; Digitra
 
 ## Supabase
 
-Optional. Not provisioned. See `supabase/migrations/`.
+Not used. The owner paused Supabase on 2026-12-03; saved items stay in the browser.
