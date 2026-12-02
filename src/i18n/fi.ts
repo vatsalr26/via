@@ -95,6 +95,8 @@ const fi: Dict = {
     accessibilityUnknown: 'Esteettömyyttä ei ole vahvistettu',
     dataFrom: (src: string) => `Tiedot: Digitransit · ${src}`,
     updated: (t: string) => `Päivitetty ${t}`,
+    stale: (t: string) => `Ajat tarkistettu klo ${t}. Päivitä nähdäksesi reaaliaikaiset ajat.`,
+    refresh: 'Päivitä',
     nextDay: 'seuraavana päivänä',
   },
   states: {
@@ -119,6 +121,8 @@ const fi: Dict = {
     locationDenied: 'Sijainti on estetty tältä sivustolta. Kirjoita paikka tai salli sijainti selaimen asetuksista.',
     locationUnavailable: 'Sijaintisi ei ole juuri nyt saatavilla. Kirjoita paikka.',
     loading: 'Ladataan…',
+    notFound: 'Sivua ei löytynyt',
+    notFoundHint: 'Linkki voi olla vanha. Aloita uusi haku.',
   },
   journey: {
     title: 'Matka',
@@ -290,6 +294,7 @@ const fi: Dict = {
     signOut: 'Kirjaudu ulos',
     deleteData: 'Poista synkronoidut tietoni',
     deleted: 'Synkronoidut tietosi poistettiin.',
+    sync: 'Synkronoi tallennetut nyt',
   },
   footer: {
     data: 'Reitit ja ajat © Digitransit (CC BY 4.0). Kartta © OpenFreeMap, © OpenMapTiles, aineisto © OpenStreetMapin tekijät.',
@@ -301,6 +306,7 @@ const fi: Dict = {
     sources: 'Aineistot',
     accuracy: 'Tarkkuus',
     accuracyBody: 'Ajat tulevat liikennöitsijöiden aikatauluista ja reaaliaikaisista tiedoista Digitransitin kautta. Reaaliaikaiset ajat on merkitty; muut ovat aikataulun mukaisia. Jos jokin näyttää väärältä, tarkista liikennöitsijän omasta palvelusta.',
+    linksChecked: (d: string) => `Lippulinkit tarkistettu viimeksi ${d}.`,
   },
   privacy: { title: 'Tietosuoja' },
   pwa: { offlineSaved: 'Tallennettu kopio: näytetään offline-tilassa', install: 'Asenna VIA' },

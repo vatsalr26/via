@@ -95,6 +95,8 @@ const sv: Dict = {
     accessibilityUnknown: 'Tillgänglighet inte bekräftad',
     dataFrom: (src: string) => `Data: Digitransit · ${src}`,
     updated: (t: string) => `Uppdaterad ${t}`,
+    stale: (t: string) => `Tiderna kontrollerades ${t}. Uppdatera för realtid.`,
+    refresh: 'Uppdatera',
     nextDay: 'nästa dag',
   },
   states: {
@@ -119,6 +121,8 @@ const sv: Dict = {
     locationDenied: 'Positionen är blockerad för den här webbplatsen. Skriv en plats eller tillåt position i webbläsarens inställningar.',
     locationUnavailable: 'Din position är inte tillgänglig just nu. Skriv en plats.',
     loading: 'Laddar…',
+    notFound: 'Sidan hittades inte',
+    notFoundHint: 'Länken kan vara gammal. Gör en ny sökning.',
   },
   journey: {
     title: 'Resa',
@@ -290,6 +294,7 @@ const sv: Dict = {
     signOut: 'Logga ut',
     deleteData: 'Radera mina synkade data',
     deleted: 'Dina synkade data raderades.',
+    sync: 'Synkronisera sparat nu',
   },
   footer: {
     data: 'Rutter och tider © Digitransit (CC BY 4.0). Karta © OpenFreeMap, © OpenMapTiles, data © OpenStreetMaps bidragsgivare.',
@@ -301,6 +306,7 @@ const sv: Dict = {
     sources: 'Datakällor',
     accuracy: 'Noggrannhet',
     accuracyBody: 'Tiderna kommer från trafikföretagens tidtabeller och realtidsdata via Digitransit. Realtidstider är märkta; övriga är tidtabellstider. Om något ser fel ut, kontrollera trafikföretagets egen tjänst.',
+    linksChecked: (d: string) => `Biljettlänkarna kontrollerades senast ${d}.`,
   },
   privacy: { title: 'Integritet' },
   pwa: { offlineSaved: 'Sparad kopia: visas offline', install: 'Installera VIA' },

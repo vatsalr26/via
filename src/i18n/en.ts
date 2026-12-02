@@ -102,6 +102,8 @@ const en = {
     accessibilityUnknown: 'Accessibility not confirmed',
     dataFrom: (src: string) => `Data: Digitransit · ${src}`,
     updated: (t: string) => `Updated ${t}`,
+    stale: (t: string) => `Times checked at ${t}. Refresh for live times.`,
+    refresh: 'Refresh',
     nextDay: 'next day',
   },
   states: {
@@ -126,6 +128,8 @@ const en = {
     locationDenied: 'Location is off for this site. Type a place instead, or allow location in your browser settings.',
     locationUnavailable: 'Your location is not available right now. Type a place instead.',
     loading: 'Loading…',
+    notFound: 'Page not found',
+    notFoundHint: 'The link may be old. Start a new search instead.',
   },
   journey: {
     title: 'Journey',
@@ -297,6 +301,7 @@ const en = {
     signOut: 'Sign out',
     deleteData: 'Delete my synced data',
     deleted: 'Your synced data was deleted.',
+    sync: 'Sync saved items now',
   },
   footer: {
     data: 'Routes and times © Digitransit (CC BY 4.0). Map © OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.',
@@ -308,6 +313,7 @@ const en = {
     sources: 'Data sources',
     accuracy: 'Accuracy',
     accuracyBody: 'Times come from operators’ timetables and live data through Digitransit. Live times are marked Live; other times are timetable times. If something looks wrong, check the operator’s own service.',
+    linksChecked: (d: string) => `Ticket links last checked ${d}.`,
   },
   privacy: { title: 'Privacy' },
   pwa: { offlineSaved: 'Saved copy: shown offline', install: 'Install VIA' },
