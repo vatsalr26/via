@@ -52,16 +52,19 @@ export function PlaceField({ label, placeholder, value, onChange, near, allowLoc
   const wrap = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
+  // "My location" comes first in the list, so Enter after typing must skip it.
+  const firstSuggestion = allowLocation && !stopsOnly ? 1 : 0;
+
   useEffect(() => {
     if (query.length < 2) return;
     const ctrl = new AbortController();
     const q = new URLSearchParams({ q: query, lang: locale });
     if (near) { q.set('lat', near.lat.toFixed(4)); q.set('lon', near.lon.toFixed(4)); }
     api<{ places: Place[] }>(`/api/geocode?${q}`, { signal: ctrl.signal })
-      .then(r => { const places = stopsOnly ? r.places.filter(p => p.stopId) : r.places; setRes({ q: query, places }); setActive(places.length ? 0 : -1); })
+      .then(r => { const places = stopsOnly ? r.places.filter(p => p.stopId) : r.places; setRes({ q: query, places }); setActive(places.length ? firstSuggestion : -1); })
       .catch(e => { if (!isAbort(e)) setRes({ q: query, places: [], error: true }); });
     return () => ctrl.abort();
-  }, [query, locale, near, stopsOnly]);
+  }, [query, locale, near, stopsOnly, firstSuggestion]);
 
   // Keep showing the last suggestions while the next ones load, so the list does not jump.
   const state: 'idle' | 'loading' | 'error' | 'done' = query.length < 2 ? 'idle' : res?.q !== query ? 'loading' : res.error ? 'error' : 'done';

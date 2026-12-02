@@ -183,6 +183,7 @@ export function Planner() {
         </header>
       )}
       {!online && <Notice tone="alert" actions={<Link href="/saved" className="btn btn-secondary btn-small">{t.states.offlineAction}</Link>}><p>{t.states.offline}</p></Notice>}
+      {hasSearch && <h1 className="sr-only">{submitted.from!.name} → {submitted.to!.name}</h1>}
       {hasSearch && !editing ? (
         <button type="button" className="field-box" style={{ width: '100%', textAlign: 'left', marginBottom: 8 }} onClick={() => setEditing(true)}>
           <span className="field-text">
