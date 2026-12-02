@@ -53,8 +53,8 @@ in the walk at either end; the rides are identical.
   official planner shows one. VIA now keeps one of each such pair (same first ride, arrivals
   within 2 minutes): the one with fewer changes, or less walking if the person chose that
   option. This rule was added after this run, so the airport row above shows the metro
-  variant; VIA now shows the walk variant (08:54) and the I train as the next option, like the
-  official planner's list.
+  variant; Checked again after the change: VIA now lists P 08:12 arriving 08:54 (walk at the end),
+  then the I train at 08:14, like the official planner's list.
 
 ## Special cases
 
@@ -64,8 +64,8 @@ in the walk at either end; the rides are identical.
 | Daylight saving time | Local times are converted with the Helsinki offset of that date; the spring gap moves forward and the autumn overlap uses the first occurrence. | Unit tests (`src/domain/time.test.ts`). |
 | Holidays | Holiday timetables come from the operators' data. Christmas Eve and Christmas Day searches match the official planners. When a date is beyond the published timetables, VIA says so ("There is no timetable data for this date yet"). | Trips 26 and 27. |
 | Duplicates | Itineraries: near-duplicate rule above. Departures: the same trip from the scheduled and the live copy is merged. | Unit tests. |
-| Walk-only | When walking beats transit the router says so; VIA shows the walk and says "Walking is quicker than public transport here." | Live test of a short city trip. |
-| Outside coverage | Places outside Finland and Estonia get "VIA covers Finland, and connections to Estonia." | Router fallback tests. |
+| Walk-only | When walking beats transit the router says so; VIA shows the walk and says "Walking is quicker than public transport here." | Checked live: Kamppi → Narinkka (250 m) returns one walk with the router's "walking is better" flag. |
+| Outside coverage | Places outside Finland and Estonia get "VIA covers Finland, and connections to Estonia." | Checked live: Stockholm → Helsinki returns OUTSIDE_COVERAGE, which the UI shows as this message. |
 
 ## Fares
 
