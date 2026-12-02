@@ -51,3 +51,15 @@ describe('language choice', () => {
     expect(pickLocale('xx', 'de')).toBe('en');
   });
 });
+
+describe('retag (saved place labels)', async () => {
+  const { retag } = await import('@/lib/storage');
+  const p = (name: string, tag?: 'home' | 'work') => ({ lat: 60, lon: 24, kind: 'address' as const, name, label: name, ...(tag ? { tag } : {}) });
+  it('moves a label to the chosen place and keeps the order', () => {
+    const out = retag([p('A', 'home'), p('B'), p('C', 'work')], 1, 'home');
+    expect(out.map(x => [x.name, x.tag])).toEqual([['A', undefined], ['B', 'home'], ['C', 'work']]);
+  });
+  it('clears a label', () => {
+    expect(retag([p('A', 'work')], 0, '')[0]).not.toHaveProperty('tag');
+  });
+});

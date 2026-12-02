@@ -85,6 +85,16 @@ export function saveTrip(t: Omit<SavedTrip, 'id' | 'savedAt'>): SavedTrip {
 
 export function removeTrip(id: string) { write('trips', read('trips').filter(t => t.id !== id)); }
 
+/** Sets or clears the Home/Work label on one place, keeping order. Only one place holds each label. */
+export function retag(list: SavedPlace[], index: number, tag: '' | 'home' | 'work'): SavedPlace[] {
+  return list.map((x, k) => {
+    if (k !== index && (!tag || x.tag !== tag)) return x;
+    const { tag: _old, ...rest } = x;
+    void _old;
+    return k === index && tag ? { ...rest, tag } : rest;
+  });
+}
+
 export function savePlace(p: SavedPlace) {
   const list = read('places').filter(x => !same(x, p) && (!p.tag || x.tag !== p.tag));
   write('places', [p, ...list].slice(0, 30));

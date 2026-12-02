@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMemo } from 'react';
-import { encodeTrip, searchToParams } from '@/domain/share';
+import { DEFAULT_PREFS, encodeTrip, searchToParams } from '@/domain/share';
 import { formatClock, formatDay } from '@/domain/time';
-import { removeTrip, toggleFavStop, useStored, write } from '@/lib/storage';
+import { removeTrip, retag, savePlace, toggleFavStop, useStored, write } from '@/lib/storage';
 import { LegChain, Notice } from './common';
 import { Icon } from './icons';
 import { useI18n } from './i18n';
@@ -89,8 +89,18 @@ export function Saved() {
       {places.length > 0 && <>
         <h2 className="section">{t.saved.places}</h2>
         <ul className="rows">{places.map((p, i) => (
-          <li key={i} className="route-line" style={{ padding: '8px 0' }}>
-            <span><span className="strong">{p.tag ? (p.tag === 'home' ? t.saved.home : t.saved.work) : p.name}</span><span className="caption" style={{ display: 'block' }}>{p.label}</span></span>
+          <li key={i} className="route-line" style={{ padding: '8px 0', gap: 8 }}>
+            <Link href={`/?${searchToParams({ from: null, to: p, when: { type: 'now' }, prefs: DEFAULT_PREFS })}` as never} style={{ color: 'inherit', flex: 1, minWidth: 0 }}>
+              <span className="sr-only">{t.saved.goHere}: </span><span className="strong">{p.tag ? (p.tag === 'home' ? t.saved.home : t.saved.work) : p.name}</span><span className="caption" style={{ display: 'block' }}>{p.label}</span>
+            </Link>
+            <select
+              className="tag-select" value={p.tag ?? ''} aria-label={`${t.saved.label}: ${p.name}`}
+              onChange={e => write('places', retag(places, i, e.target.value as '' | 'home' | 'work'))}
+            >
+              <option value="">{t.saved.noLabel}</option>
+              <option value="home">{t.saved.home}</option>
+              <option value="work">{t.saved.work}</option>
+            </select>
             <button type="button" className="btn-icon" aria-label={`${t.saved.remove}: ${p.name}`} onClick={() => write('places', places.filter((_, k) => k !== i))}><Icon.close size={18} /></button>
           </li>
         ))}</ul>
@@ -101,7 +111,7 @@ export function Saved() {
         <ul className="rows">{recent.map((p, i) => (
           <li key={i} className="route-line" style={{ padding: '8px 0' }}>
             <span><span className="strong">{p.name}</span>{p.area && <span className="caption" style={{ display: 'block' }}>{p.area}</span>}</span>
-            <button type="button" className="btn-text btn-small" onClick={() => write('places', [{ ...p }, ...places].slice(0, 30))}>{t.saved.addPlace}</button>
+            <button type="button" className="btn-text btn-small" onClick={() => savePlace({ ...p })}>{t.saved.addPlace}</button>
           </li>
         ))}</ul>
         <button type="button" className="btn btn-text" style={{ paddingLeft: 0 }} onClick={() => write('recent', [])}>{t.saved.clearRecent}</button>
