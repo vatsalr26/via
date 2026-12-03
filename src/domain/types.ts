@@ -145,7 +145,9 @@ export type RoutingIssue =
   | 'LOCATION_NOT_FOUND'
   | 'NO_STOPS_IN_RANGE'
   | 'WALKING_BETTER_THAN_TRANSIT'
-  | 'NO_DIRECT_MODE_CONNECTION';
+  | 'NO_DIRECT_MODE_CONNECTION'
+  /** VIA's own: these routes start or end with a car or taxi ride to the nearest stop. */
+  | 'NEEDS_RIDE';
 
 export interface PlanResult {
   itineraries: Itinerary[];

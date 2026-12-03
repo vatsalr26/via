@@ -55,14 +55,16 @@ Rules the code follows:
 | Data | Route | Server cache | CDN cache |
 |---|---|---|---|
 | Place search | `GET /api/geocode` | 24 h in memory | `s-maxage=86400` |
-| Plan | `POST /api/plan` | none | `no-store` |
+| Plan | `POST /api/plan` | 20 s, identical requests share one upstream call | `no-store` |
 | Live leg refresh | `GET /api/leg` | none | `no-store` |
 | Departures | `GET /api/departures`, `/api/stops/[id]` | none | `no-store` |
 | City bikes | `GET /api/bikes` | 30 s | `s-maxage=30` |
 | Föli vehicles | `GET /api/vehicles` | 3 s (Föli's minimum poll) | `s-maxage=3` |
 
-Upstream calls time out after 10 s (6 s for Föli) and retry once on network errors, timeouts and
-5xx. The browser client times out after 15 s and retries once.
+Upstream calls time out after 10 s (6 s for Föli; 12 s for routing) and retry once on network
+errors, timeouts and 5xx. A plan request has an overall budget of 22 s across all routers and
+fallbacks. The browser client times out after 15 s (26 s for plans) and retries once, except on
+504, where the server has already waited.
 
 ## Routers
 
@@ -70,6 +72,14 @@ Upstream calls time out after 10 s (6 s for Föli) and retry once on network err
 `waltti`, `varely`, `finland`; Southwest Finland → `varely`, `finland`; elsewhere `finland`.
 A router that answers "outside bounds", "location not found", "no stops in range" or "outside
 service period" hands over to the next one.
+
+When a router finds nothing in its default search window (a few hours), or answers empty with no
+reason, the same search runs again over 24 h: long-distance and rural services may run only a few
+times a day. If there is still no public transport option, a last search allows a car or taxi ride
+to the first stop and from the last one (`CAR_DROP_OFF` / `CAR_PICKUP`, 12 h window). Rides shorter
+than 1.5 km are dropped, the result carries the `NEEDS_RIDE` issue so the UI explains it, and its
+paging cursors are prefixed `ride:` so earlier/later keep the same modes. When a search returns
+fewer than three routes, the planner loads the next page in the background.
 
 ## Security
 

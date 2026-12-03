@@ -31,16 +31,24 @@ export function TimeShown({ tp, strong }: { tp: TimePoint; strong?: boolean }) {
 
 const dist = (m: number, t: ReturnType<typeof useI18n>['t']) => (m >= 1000 ? t.common.km((m / 1000).toFixed(1)) : t.common.m(Math.round(m / 10) * 10));
 
-function WalkItem({ leg, last }: { leg: Leg; last: boolean }) {
+/** Where a leg really takes you: a car or taxi leg ends at a road point, so name the stop it leads to. */
+export function legTarget(legs: Leg[], i: number, destination: string) {
+  const leg = legs[i]!;
+  if (leg.mode !== 'TAXI') return leg.to.name;
+  const next = legs.slice(i + 1).find(l => l.transit);
+  return next ? next.from.name : destination;
+}
+
+function WalkItem({ leg, last, target }: { leg: Leg; last: boolean; target: string }) {
   const { t } = useI18n();
   const mins = Math.max(1, Math.round(leg.duration / 60));
   const bike = leg.mode === 'BICYCLE';
   return (
     <li className={`tl-item walk${last ? ' last' : ''}`}>
       <span className="tl-dot small" aria-hidden="true" />
-      <div className="tl-row"><TimeShown tp={leg.start} strong /><span>{bike ? t.journey.cycleTo(leg.to.name) : t.journey.walkTo(leg.to.name)}</span></div>
-      <p className="tl-sub">{t.journey.walkDetails(mins, dist(leg.distance, t))}{leg.rentedBike ? ` · ${t.prefs.bikeCity}` : ''}</p>
-      {leg.steps.length > 1 && (
+      <div className="tl-row"><TimeShown tp={leg.start} strong /><span>{bike ? t.journey.cycleTo(target) : leg.mode === 'TAXI' ? t.journey.rideTo(target) : t.journey.walkTo(target)}</span></div>
+      <p className="tl-sub">{leg.mode === 'TAXI' ? `${t.modes.TAXI} · ` : ''}{t.journey.walkDetails(mins, dist(leg.distance, t))}{leg.rentedBike ? ` · ${t.prefs.bikeCity}` : ''}</p>
+      {leg.steps.length > 1 && leg.mode !== 'TAXI' && (
         <details className="disclosure">
           <summary style={{ minHeight: 40, fontSize: 14 }}><span>{t.journey.steps} · {t.journey.stepsCount(leg.steps.length)}</span><Icon.chevronDown size={16} /></summary>
           <ol className="tl-steps">
@@ -101,7 +109,7 @@ export function Timeline({ it, destination }: { it: Itinerary; destination: stri
   const { t } = useI18n();
   return (
     <ol className="timeline" aria-label={t.journey.title}>
-      {it.legs.map((l, i) => (l.transit ? <RideItem key={i} leg={l} /> : <WalkItem key={i} leg={l} last={false} />))}
+      {it.legs.map((l, i) => (l.transit ? <RideItem key={i} leg={l} /> : <WalkItem key={i} leg={l} last={false} target={legTarget(it.legs, i, destination)} />))}
       <li className="tl-item last">
         <span className="tl-dot" style={{ background: 'var(--ink)' }} aria-hidden="true"><Icon.map size={14} /></span>
         <div className="tl-row"><TimeShown tp={it.legs[it.legs.length - 1]!.end} strong /><span className="tl-place">{t.journey.arrive}: {destination}</span></div>

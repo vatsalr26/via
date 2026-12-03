@@ -119,7 +119,7 @@ function Next({ step, now }: { step: NonNullable<ReturnType<typeof stepAt>>; now
   return (
     <>
       <p className="caption">{t.live.next}</p>
-      {!leg.transit && <p className="strong">{t.live.walkNow(leg.to.name)}</p>}
+      {!leg.transit && <p className="strong">{leg.mode === 'TAXI' ? t.journey.rideTo(nextRide?.from.name ?? leg.to.name) : t.live.walkNow(leg.to.name)}</p>}
       {nextRide && <p className="title" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}><LineBadge mode={nextRide.mode} line={nextRide.route?.shortName} />{t.live.board(nextRide.route?.shortName ?? t.modes[nextRide.mode], nextRide.headsign ?? nextRide.to.name)}</p>}
       <p className="countdown">{t.live.in(m)}</p>
       <p>{formatClock(bestTime(target.start))} · {target.from.name}{target.from.platform ? ` · ${target.mode === 'RAIL' ? t.journey.track(target.from.platform) : t.journey.platform(target.from.platform)}` : ''}</p>

@@ -18,7 +18,9 @@ export function SearchForm({ value, onChange, onSubmit, onCancel, busy }: { valu
   const [loc, setLoc] = useState<'denied' | 'unavailable' | null>(null);
   const [tried, setTried] = useState(false);
   const set = (patch: Partial<SearchState>) => onChange({ ...value, ...patch });
-  const ready = !!value.from && !!value.to;
+  // Same spot (within about 30 m): nothing to plan.
+  const same = !!value.from && !!value.to && Math.abs(value.from.lat - value.to.lat) < 3e-4 && Math.abs(value.from.lon - value.to.lon) < 5e-4;
+  const ready = !!value.from && !!value.to && !same;
 
   return (
     <form
@@ -36,7 +38,7 @@ export function SearchForm({ value, onChange, onSubmit, onCancel, busy }: { valu
       {loc && <Notice tone="alert"><p>{loc === 'denied' ? t.states.locationDenied : t.states.locationUnavailable}</p></Notice>}
       <WhenPicker value={value.when} onChange={when => set({ when })} />
       <PrefsPanel value={value.prefs} onChange={prefs => { write('prefs', prefs); set({ prefs }); }} />
-      {tried && !ready && <p className="caption alert" role="alert" style={{ marginTop: 8 }}>{t.search.needBoth}</p>}
+      {tried && !ready && <p className="caption alert" role="alert" style={{ marginTop: 8 }}>{same ? t.search.samePlace : t.search.needBoth}</p>}
       <div className="actions">
         <button type="submit" className="btn btn-primary" aria-disabled={!ready} disabled={busy}>
           {busy ? t.search.searching : t.search.find}

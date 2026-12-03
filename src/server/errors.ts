@@ -10,6 +10,8 @@ export type ErrorCode =
   | 'INVALID_UPSTREAM_DATA'
   | 'NOT_FOUND'
   | 'OUTSIDE_COVERAGE'
+  /** A results page cursor that is empty, malformed or no longer valid. */
+  | 'STALE_PAGE'
   | 'INTERNAL';
 
 const status: Record<ErrorCode, number> = {
@@ -23,6 +25,7 @@ const status: Record<ErrorCode, number> = {
   INVALID_UPSTREAM_DATA: 502,
   NOT_FOUND: 404,
   OUTSIDE_COVERAGE: 422,
+  STALE_PAGE: 410,
   INTERNAL: 500,
 };
 

@@ -1,7 +1,7 @@
 /**
  * Small in-memory TTL cache, per server instance. Used only for data that is safe to
- * reuse for a while (place search, alerts, bike stations, vehicle positions). Plans and
- * departures are never cached here, so nothing stale can be shown as live.
+ * reuse for a while (place search, alerts, bike stations, vehicle positions). Plans are kept
+ * for 20 seconds only, to share identical upstream requests; departures are never cached.
  */
 export class TtlCache<V> {
   private map = new Map<string, { at: number; value: Promise<V> }>();

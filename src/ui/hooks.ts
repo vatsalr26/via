@@ -24,6 +24,9 @@ export function useMedia(query: string, server = false) {
     () => server,
   );
 }
+const noSub = () => () => {};
+/** False during the server render and hydration, true after. Use it to read device-only state without hydration mismatches. */
+export const useHydrated = () => useSyncExternalStore(noSub, () => true, () => false);
 export const useReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');
 export const useDesktop = () => useMedia('(min-width: 900px)');
 

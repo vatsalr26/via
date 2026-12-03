@@ -19,7 +19,7 @@ import { PlaceField } from './PlaceField';
 import { durationText } from './Results';
 import { sceneFor } from './Planner';
 
-type LegResult = { status: 'loading' } | { status: 'ok'; it: Itinerary; source: string } | { status: 'none'; note?: string } | { status: 'error'; message: string };
+type LegResult = { status: 'loading' } | { status: 'ok'; it: Itinerary; source: string; relaxed?: string; ride?: boolean } | { status: 'none'; note?: string } | { status: 'error'; message: string };
 type Stop = TripStop & { id: string };
 
 const today = () => toHelsinkiLocal(Date.now()).slice(0, 10);
@@ -27,7 +27,8 @@ const addDays = (d: string, n: number) => toHelsinkiLocal(Date.parse(`${d}T12:00
 const nightsBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000);
 let seq = 0;
 const newId = () => `s${Date.now().toString(36)}${(seq++).toString(36)}`;
-const withIds = (s: TripStop[]): Stop[] => s.map(x => ({ ...x, id: newId() }));
+// Initial ids must match between server and client render (hydration), so they are positional.
+const withIds = (s: TripStop[]): Stop[] => s.map((x, i) => ({ ...x, id: `i${i}` }));
 const legKey = (a: TripStop, b: TripStop) => `${a.place.lat},${a.place.lon}>${b.place.lat},${b.place.lon}@${a.day ?? today()}T${a.after ?? '09:00'}`;
 
 /** Animates a state change with the View Transitions API where the browser has it. */
@@ -74,6 +75,9 @@ export function Trips() {
   };
   const add = (p: Place | null) => {
     if (!p) return;
+    // The same place twice in a row would be a journey to nowhere.
+    const last = stops[stops.length - 1];
+    if (last && Math.abs(last.place.lat - p.lat) < 3e-4 && Math.abs(last.place.lon - p.lon) < 5e-4) { setAdding(null); flash(t.search.samePlace); return; }
     const list = stops.map((s, i) => (i === stops.length - 1 && !s.day ? { ...s, day: nextDay(stops), after: s.after ?? '09:00' } : s));
     setStops([...list, { place: p, id: newId() }]);
     setAdding(null);
@@ -121,11 +125,20 @@ export function Trips() {
         const [coords, at] = k.split('@') as [string, string];
         const [from, to] = coords.split('>').map(c => { const [lat, lon] = c.split(',').map(Number); return { lat: lat!, lon: lon! }; }) as [{ lat: number; lon: number }, { lat: number; lon: number }];
         let res: LegResult;
+        const plan = (p: typeof prefs) => api<PlanResult>('/api/plan', { timeoutMs: 26_000, method: 'POST', signal: ctrl.signal, body: JSON.stringify({ from: { ...from, name: 'A' }, to: { ...to, name: 'B' }, when: { type: 'depart', at }, prefs: p, lang: locale }) });
         try {
-          const r = await api<PlanResult>('/api/plan', { method: 'POST', signal: ctrl.signal, body: JSON.stringify({ from: { ...from, name: 'A' }, to: { ...to, name: 'B' }, when: { type: 'depart', at }, prefs, lang: locale }) });
+          let r = await plan(prefs);
+          // Options like "wheelchair accessible" can rule out every long-distance connection (operators'
+          // accessibility data is patchy). Rather than a dead end, find one without them and say so.
+          const strict = [prefs.wheelchair && t.prefs.wheelchair, prefs.fewerChanges && t.prefs.fewerChanges, prefs.lessWalking && t.prefs.lessWalking, prefs.modes.length > 0 && t.prefs.modes].filter(Boolean).join(', ');
+          let relaxed: string | undefined;
+          if (!r.itineraries.length && strict && !r.issues.includes('OUTSIDE_SERVICE_PERIOD')) {
+            r = await plan({ ...prefs, wheelchair: false, fewerChanges: false, lessWalking: false, modes: [] });
+            relaxed = strict;
+          }
           const labels = labelItineraries(r.itineraries);
           const best = r.itineraries.find(x => labels.get(x.key)?.some(l => l.kind === 'recommended')) ?? r.itineraries[0];
-          res = best ? { status: 'ok', it: best, source: r.source } : { status: 'none', note: r.issues.includes('OUTSIDE_SERVICE_PERIOD') ? t.trips.beyondTimetable : undefined };
+          res = best ? { status: 'ok', it: best, source: r.source, relaxed, ride: r.issues.includes('NEEDS_RIDE') } : { status: 'none', note: r.issues.includes('OUTSIDE_SERVICE_PERIOD') ? t.trips.beyondTimetable : undefined };
         } catch (e) {
           if (isAbort(e)) return;
           res = { status: 'error', message: errorMessage(e, t) };
@@ -143,9 +156,9 @@ export function Trips() {
   const busy = legs.some(l => l.status === 'loading');
 
   const scene = useMemo(() => {
-    const s = sceneFor(null, stops[0]?.place ?? null, stops[stops.length - 1]?.place ?? null);
+    // Numbered city pins only: separate start/end/you markers would stack on the same points.
     const lines = done.flatMap(l => sceneFor(l.it, null, null).lines);
-    return { ...s, lines, stops: stops.map((x, i) => ({ id: `t${i}`, lat: x.place.lat, lon: x.place.lon, mode: 'RAIL' as const, label: `${i + 1}. ${x.place.name}` })) };
+    return { lines, stops: stops.map((x, i) => ({ id: `t${i}`, lat: x.place.lat, lon: x.place.lon, mode: 'RAIL' as const, label: `${i + 1}. ${x.place.name}`, num: String(i + 1), ends: i === 0 || i === stops.length - 1 })) };
     // `done` is derived from `results` and `keys`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stops, results, keys]);
@@ -184,7 +197,7 @@ export function Trips() {
         <div className="trip-summary" aria-live="polite">
           <span className="trip-stat"><b>{stops.length}</b> {t.trips.cities}</span>
           {days > 0 && <span className="trip-stat"><b>{days}</b> {t.trips.days(days)}</span>}
-          {firstDay && lastDay && <span className="caption">{formatDay(Date.parse(`${firstDay}T12:00:00Z`), locale)} – {formatDay(Date.parse(`${lastDay}T12:00:00Z`), locale)}</span>}
+          {firstDay && lastDay && <span className="caption">{formatDay(Date.parse(`${firstDay}T12:00:00Z`), locale)}{lastDay !== firstDay && <> – {formatDay(Date.parse(`${lastDay}T12:00:00Z`), locale)}</>}</span>}
         </div>
       )}
 
@@ -228,7 +241,7 @@ export function Trips() {
                 {leg && (
                   <div className={`trip-hop hop-${leg.status}`}>
                     <div className="trip-when">
-                      <label><span className="caption">{t.trips.leaveOn(s.place.name)}</span>
+                      <label><span className="caption">{s.place.kind === 'my-location' ? t.trips.leaveOnDay : t.trips.leaveOn(s.place.name)}</span>
                         <input type="date" value={s.day ?? today()} min={prev?.day ?? today()} onChange={e => setDay(i, e.target.value)} /></label>
                       <label><span className="caption">{t.trips.leaveAfter}</span>
                         <input type="time" value={s.after ?? '09:00'} onChange={e => setAfter(i, e.target.value)} /></label>
@@ -271,13 +284,16 @@ function TripLeg({ r, from, to }: { r: LegResult; from: Place; to: Place }) {
   if (r.status === 'error') return <div className="trip-leg"><p className="alert">{r.message}</p></div>;
   if (r.status === 'none') return <div className="trip-leg"><p>{t.trips.noConnection}</p>{r.note && <p className="caption">{r.note}</p>}</div>;
   const it = r.it;
-  const q = searchToParams({ from, to, when: { type: 'depart', at: toHelsinkiLocal(it.start).slice(0, 16) }, prefs: getItem('prefs') ?? DEFAULT_PREFS });
+  const prefs = getItem('prefs') ?? DEFAULT_PREFS;
+  const q = searchToParams({ from, to, when: { type: 'depart', at: toHelsinkiLocal(it.start).slice(0, 16) }, prefs: r.relaxed ? { ...prefs, wheelchair: false, fewerChanges: false, lessWalking: false, modes: [] } : prefs });
   q.set('i', it.key);
   return (
     <Link href={`/?${q}` as never} className="trip-leg found">
       <span className="caption" style={{ display: 'block' }}>{formatDay(it.start, locale)}</span>
       <span className="times" style={{ fontSize: 22, lineHeight: '26px', display: 'block' }}>{formatClock(it.start)}–{formatClock(it.end)} <span className="strong" style={{ fontFamily: 'var(--font-text)', fontSize: 15 }}>{durationText(it.duration, t)}</span></span>
       <span style={{ display: 'block', margin: '6px 0' }}><LegChain legs={it.legs} /></span>
+      {r.ride && <span className="caption" style={{ display: 'block', marginBottom: 6 }}>{t.states.needsRide}</span>}
+      {r.relaxed && <span className="caption alert" style={{ display: 'block', marginBottom: 6 }}>{t.trips.relaxed(r.relaxed)}</span>}
       <span className="caption link-like">{t.trips.openLeg} →</span>
     </Link>
   );

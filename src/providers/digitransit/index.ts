@@ -16,6 +16,9 @@ import { ROUTER_NAMES, covered, routerOrder } from './routers';
 // "normal" matches the official Digitransit planners (1.2 m/s), so walks agree with theirs.
 const WALK_SPEED = { slow: 0.9, normal: 1.2, fast: 1.6 } as const;
 
+/** Now, to the minute: routers plan by the minute anyway, and identical searches can share a request. */
+const nowToMinute = () => new Date(Math.floor(Date.now() / 60_000) * 60_000).toISOString();
+
 export function planVariables(req: PlanRequest): VariablesOf<typeof PlanQuery> {
   const { prefs } = req;
   const modes: NonNullable<VariablesOf<typeof PlanQuery>['modes']> = {};
@@ -33,7 +36,7 @@ export function planVariables(req: PlanRequest): VariablesOf<typeof PlanQuery> {
   const vars: VariablesOf<typeof PlanQuery> = {
     from: { label: req.from.name, location: { coordinate: { latitude: req.from.lat, longitude: req.from.lon } } },
     to: { label: req.to.name, location: { coordinate: { latitude: req.to.lat, longitude: req.to.lon } } },
-    dateTime: req.arriveBy ? { latestArrival: req.at ?? new Date().toISOString() } : { earliestDeparture: req.at ?? new Date().toISOString() },
+    dateTime: req.arriveBy ? { latestArrival: req.at ?? nowToMinute() } : { earliestDeparture: req.at ?? nowToMinute() },
     modes: Object.keys(modes).length ? modes : undefined,
     prefs: {
       street: { walk },
@@ -50,32 +53,100 @@ export function planVariables(req: PlanRequest): VariablesOf<typeof PlanQuery> {
 }
 
 const FALLBACK_CODES = new Set(['OUTSIDE_BOUNDS', 'LOCATION_NOT_FOUND', 'NO_STOPS_IN_RANGE', 'OUTSIDE_SERVICE_PERIOD']);
+/** No transit found for these reasons may mean a stop is just beyond walking distance. */
+const RIDE_CODES = new Set(['NO_STOPS_IN_RANGE', 'NO_TRANSIT_CONNECTION', 'NO_TRANSIT_CONNECTION_IN_SEARCH_WINDOW']);
+/** Cursor prefix for pages of a "ride to the stop" search, so paging keeps the same modes. */
+const RIDE_CURSOR = 'ride:';
+/** Shorter car legs than this are walkable; such itineraries are dropped from ride results. */
+const MIN_RIDE_M = 1500;
+
+type Vars = VariablesOf<typeof PlanQuery>;
+
+// Identical searches within a few seconds (double submit, back/forward, multi-city reorders,
+// several people asking the same thing) share one upstream request. Realtime stays fresh
+// because entries live only briefly.
+const planCache = new TtlCache<RawPlanResponse>(20_000, 400);
+export const resetPlanCacheForTests = () => planCache.clear();
+function runPlan(router: RouterId, vars: Vars): Promise<RawPlanResponse> {
+  return planCache.get(`${router}|${JSON.stringify(vars)}`, () => query(router, PlanQuery, vars, RawPlanResponse));
+}
+
+/** Waits for a shared request, but lets this caller stop waiting when it is cancelled. */
+function abortable<T>(p: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return p;
+  if (signal.aborted) return Promise.reject(new AppError('UPSTREAM_TIMEOUT', 'Request was cancelled.'));
+  return new Promise((resolve, reject) => {
+    const stop = () => reject(new AppError('UPSTREAM_TIMEOUT', 'Request was cancelled.'));
+    signal.addEventListener('abort', stop, { once: true });
+    p.then(resolve, reject).finally(() => signal.removeEventListener('abort', stop));
+  });
+}
+
+const hasTransit = (i: Itinerary) => i.legs.some(l => l.transit);
+
+async function planOn(router: RouterId, vars: Vars, req: PlanRequest, ride: boolean): Promise<PlanResult> {
+  let res = await abortable(runPlan(router, vars), req.signal);
+  // Long-distance and rural routes may run only a few times a day, beyond the router's
+  // default window (a couple of hours). Look across a whole day before saying there is nothing.
+  // (The router sometimes answers with nothing and no reason at all: treat that the same.)
+  const errs = res.data?.planConnection?.routingErrors ?? [];
+  const missed = !errs.length || errs.some(e => e.code === 'NO_TRANSIT_CONNECTION_IN_SEARCH_WINDOW');
+  if (missed && !req.cursor && !req.arriveBy && !vars.searchWindow && !res.data?.planConnection?.edges?.length) {
+    res = await abortable(runPlan(router, { ...vars, searchWindow: 'PT24H' }), req.signal);
+  }
+  const conn = res.data?.planConnection;
+  if (!conn) throw new AppError('INVALID_UPSTREAM_DATA', 'Digitransit returned no plan.');
+  let itineraries = dedupeItineraries((conn.edges ?? []).flatMap(e => (e?.node ? [toItinerary(e.node)] : [])).filter((x): x is Itinerary => x !== null), { lessWalking: req.prefs.lessWalking });
+  const issues = conn.routingErrors.map(e => e.code as RoutingIssue);
+  if (ride) {
+    itineraries = itineraries.filter(i => hasTransit(i) && i.legs.every(l => l.mode !== 'TAXI' || l.distance >= MIN_RIDE_M));
+    if (itineraries.some(i => i.legs.some(l => l.mode === 'TAXI'))) issues.push('NEEDS_RIDE');
+  }
+  const cur = (c: string | null | undefined) => (c ? (ride ? RIDE_CURSOR + c : c) : undefined);
+  return {
+    itineraries,
+    issues,
+    router,
+    source: ROUTER_NAMES[router],
+    earlier: conn.pageInfo.hasPreviousPage ? cur(conn.pageInfo.startCursor) : undefined,
+    later: conn.pageInfo.hasNextPage ? cur(conn.pageInfo.endCursor) : undefined,
+    fetchedAt: new Date().toISOString(),
+    searchDateTime: conn.searchDateTime ?? undefined,
+  };
+}
+
+/** The same search, but the first or last stop may be reached by car or taxi (rural places). */
+function rideVars(vars: Vars): Vars {
+  const transit = { ...vars.modes?.transit, access: ['WALK', 'CAR_DROP_OFF'], egress: ['WALK', 'CAR_PICKUP'] } as NonNullable<NonNullable<Vars['modes']>['transit']>;
+  // Rural services are sparse: look across half a day (the router's default window is short).
+  return { ...vars, modes: { ...vars.modes, transit }, searchWindow: vars.after || vars.before ? undefined : 'PT12H' };
+}
 
 async function plan(req: PlanRequest): Promise<PlanResult> {
   if (!covered(req.from, req.to)) throw new AppError('OUTSIDE_COVERAGE', 'VIA plans journeys in Finland (and to Estonia).');
-  const routers = req.cursor ? [req.cursor.router] : routerOrder(req.from, req.to);
-  const vars = planVariables(req);
+  // Paging a ride search: keep its modes.
+  const rideCursor = req.cursor?.value.startsWith(RIDE_CURSOR);
+  const cleanReq: PlanRequest = rideCursor && req.cursor ? { ...req, cursor: { ...req.cursor, value: req.cursor.value.slice(RIDE_CURSOR.length) } } : req;
+  if (cleanReq.cursor && !cleanReq.cursor.value) throw new AppError('STALE_PAGE', 'This page of results is no longer available.');
+  const vars = planVariables(cleanReq);
+  if (req.cursor) {
+    try {
+      return await planOn(req.cursor.router, rideCursor ? rideVars(vars) : vars, cleanReq, !!rideCursor);
+    } catch (e) {
+      // The router rejects cursors it cannot read (tampered, or from an older timetable).
+      if (e instanceof AppError && e.code === 'UPSTREAM_ERROR' && e.message.startsWith('Digitransit:')) throw new AppError('STALE_PAGE', 'This page of results is no longer available.');
+      throw e;
+    }
+  }
+
+  const routers = routerOrder(req.from, req.to);
   let best: PlanResult | undefined;
   let failure: unknown;
   for (const router of routers) {
     try {
-      const res = await query(router, PlanQuery, vars, RawPlanResponse, { signal: req.signal });
-      const conn = res.data?.planConnection;
-      if (!conn) throw new AppError('INVALID_UPSTREAM_DATA', 'Digitransit returned no plan.');
-      const itineraries = dedupeItineraries((conn.edges ?? []).flatMap(e => (e?.node ? [toItinerary(e.node)] : [])).filter((x): x is Itinerary => x !== null), { lessWalking: req.prefs.lessWalking });
-      const issues = conn.routingErrors.map(e => e.code as RoutingIssue);
-      const result: PlanResult = {
-        itineraries,
-        issues,
-        router,
-        source: ROUTER_NAMES[router],
-        earlier: conn.pageInfo.hasPreviousPage ? conn.pageInfo.startCursor ?? undefined : undefined,
-        later: conn.pageInfo.hasNextPage ? conn.pageInfo.endCursor ?? undefined : undefined,
-        fetchedAt: new Date().toISOString(),
-        searchDateTime: conn.searchDateTime ?? undefined,
-      };
-      const hasTransit = itineraries.some(i => i.legs.some(l => l.transit));
-      const acceptable = hasTransit || req.prefs.bike !== 'none' || issues.includes('WALKING_BETTER_THAN_TRANSIT')
+      const result = await planOn(router, vars, req, false);
+      const { itineraries, issues } = result;
+      const acceptable = itineraries.some(hasTransit) || req.prefs.bike !== 'none' || issues.includes('WALKING_BETTER_THAN_TRANSIT')
         || (itineraries.length > 0 && !issues.some(c => FALLBACK_CODES.has(c)) && router === routers.at(-1));
       if (acceptable && itineraries.length) return result;
       // Keep the most useful answer in case no router does better.
@@ -83,8 +154,21 @@ async function plan(req: PlanRequest): Promise<PlanResult> {
       log('info', 'plan.fallback', { router, itineraries: itineraries.length, issues });
     } catch (e) {
       if (e instanceof AppError && (e.code === 'NO_KEY' || e.code === 'UPSTREAM_REJECTED_KEY')) throw e;
+      if (req.signal?.aborted) throw e;
       failure = e;
       log('warn', 'plan.router_failed', { router, error: e });
+    }
+  }
+  // Nothing by public transport alone. In the countryside the nearest stop is often a few
+  // kilometres away: offer routes that start or end with a car or taxi ride to that stop.
+  // Only when a router really answered: after upstream failures there is nothing to improve on.
+  if (best && !best.itineraries.some(hasTransit) && req.prefs.bike === 'none' && (!best.issues.length || best.issues.some(c => RIDE_CODES.has(c)))) {
+    try {
+      const ride = await planOn('finland', rideVars(vars), req, true);
+      if (ride.itineraries.length) { log('info', 'plan.ride_fallback', { itineraries: ride.itineraries.length }); return ride; }
+    } catch (e) {
+      if (req.signal?.aborted) throw e;
+      log('warn', 'plan.ride_failed', { error: e });
     }
   }
   if (best) return best;

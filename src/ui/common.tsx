@@ -63,6 +63,7 @@ export function errorMessage(e: unknown, t: Dict): string {
     case 'NO_KEY': return t.states.noKey;
     case 'UPSTREAM_TIMEOUT': return t.states.timeout;
     case 'OUTSIDE_COVERAGE': return t.states.outsideCoverage;
+    case 'STALE_PAGE': return t.states.stalePage;
     case 'UPSTREAM_ERROR': case 'UPSTREAM_REJECTED_KEY': case 'UPSTREAM_RATE_LIMITED': case 'INVALID_UPSTREAM_DATA': return t.states.upstream;
     default: return t.states.error;
   }

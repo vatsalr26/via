@@ -5,6 +5,8 @@ import type { RawAlert, RawLeg, RawPlanResponse } from './raw';
 const MODES: Record<string, Mode> = {
   WALK: 'WALK', BICYCLE: 'BICYCLE', BUS: 'BUS', COACH: 'COACH', TROLLEYBUS: 'BUS', TRAM: 'TRAM', SUBWAY: 'SUBWAY',
   RAIL: 'RAIL', MONORAIL: 'RAIL', FERRY: 'FERRY', AIRPLANE: 'AIRPLANE', TAXI: 'TAXI',
+  // A ride to or from a stop (rural fallback): shown as "Car or taxi".
+  CAR: 'TAXI',
 };
 export const toMode = (m: string | null | undefined): Mode => (m && MODES[m]) || 'OTHER';
 

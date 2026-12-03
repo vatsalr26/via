@@ -6,7 +6,8 @@ import type { LatLon, Mode } from '@/domain/types';
 // Keeping this outside React state means the panel never waits for the map.
 
 export interface SceneLine { id: string; mode: Mode; walk: boolean; coords: [number, number][]; dim?: boolean }
-export interface SceneStop extends LatLon { id: string; mode: Mode; label: string; href?: string }
+/** `num` draws a numbered city pin (multi-city) that sits above the point, leaving the map's place name readable. */
+export interface SceneStop extends LatLon { id: string; mode: Mode; label: string; href?: string; num?: string; ends?: boolean }
 export interface Scene {
   lines: SceneLine[];
   stops: SceneStop[];

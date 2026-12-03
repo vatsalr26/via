@@ -144,9 +144,12 @@ h2.section { font-size: 17px; line-height: 22px; font-weight: 600; margin: var(-
 .page .prose li { margin: var(--s1) 0; }
 
 /* ---------- search ---------- */
-.search-card { background: var(--bg); border-radius: var(--r-card); position: relative; }
+.search-card { background: var(--bg); border-radius: var(--r-card); position: relative; z-index: 20; }
 .fields { position: relative; display: grid; gap: var(--s2); }
 .field { position: relative; }
+/* An open suggestion list must sit above whatever follows the field (cards, animated rows). */
+.field:has(.combo-list) { z-index: 40; }
+.fields:has(.combo-list) .swap { visibility: hidden; }
 .field-box {
   display: flex; align-items: center; gap: var(--s2); min-height: 60px; padding: var(--s2) var(--s4); padding-right: 56px;
   background: var(--surface); border-radius: var(--r-row);
@@ -325,6 +328,11 @@ legend { font-size: 13px; color: var(--slate); margin-bottom: var(--s2); }
 .stop-pin { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgb(10 22 64 / 0.3); }
 .stop-pin svg { width: 16px; height: 16px; }
 .you-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--action); border: 3px solid #fff; box-shadow: 0 0 0 8px rgb(20 53 200 / 0.18); }
+.city-pin { position: relative; width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%; background: #fff; color: #0A1640; border: 2px solid #0A1640; display: grid; place-items: center; font-size: 13px; font-weight: 700; box-shadow: 0 1px 4px rgb(10 22 64 / 0.4); }
+.city-pin::after { content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #0A1640; }
+.city-pin.ends { background: #0A1640; color: #fff; border-color: #fff; }
+.city-pin.ends::after { border-top-color: #fff; }
+.origin-pin { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid #0A1640; box-shadow: 0 1px 4px rgb(10 22 64 / 0.4); }
 .dest-pin { width: 20px; height: 20px; border-radius: 6px; background: #0A1640; border: 3px solid #fff; box-shadow: 0 1px 4px rgb(10 22 64 / 0.4); }
 .vehicle { min-width: 26px; height: 22px; padding: 0 5px; border-radius: 11px; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
 .bike-pin { min-width: 22px; height: 22px; border-radius: 11px; background: var(--mode-bicycle); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; }
@@ -394,7 +402,7 @@ legend { font-size: 13px; color: var(--slate); margin-bottom: var(--s2); }
 .trip-leg.found { transition: transform var(--motion), box-shadow var(--motion); }
 .trip-leg.found:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .trip-leg .link-like { color: var(--action); font-weight: 600; }
-.trip-add { margin: var(--s3) 0; }
+.trip-add { margin: var(--s3) 0; position: relative; z-index: 20; }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .9, .25, 1.05); }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 

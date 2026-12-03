@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resetEnvForTests } from '@/server/env';
 import { resetRateLimitsForTests } from '@/server/rate-limit';
+import { resetPlanCacheForTests } from '@/providers/digitransit';
 
 // Integration tests for the API routes. fetch is replaced by recorded Digitransit responses
 // (tests/fixtures, captured from the live API on 2026-12-03). No network.
@@ -15,6 +16,7 @@ beforeEach(() => {
   vi.stubEnv('LOG_LEVEL', 'error');
   resetEnvForTests();
   resetRateLimitsForTests();
+  resetPlanCacheForTests();
   fetchMock = vi.fn();
   vi.stubGlobal('fetch', fetchMock);
 });
@@ -87,6 +89,47 @@ describe('POST /api/plan', async () => {
     const res = await POST(post(planBody));
     expect(res.status).toBe(503);
     expect((await res.json()).error.code).toBe('NO_KEY');
+  });
+
+  const empty = (code?: string) => ({ data: { planConnection: { searchDateTime: null, routingErrors: code ? [{ code, description: 'x' }] : [], pageInfo: { startCursor: null, endCursor: null, hasNextPage: false, hasPreviousPage: false }, edges: [] } } });
+  const ruralBody = { ...planBody, from: { name: 'Farm', lat: 61.05, lon: 25.95 }, to: { name: 'Lahti', lat: 60.984, lon: 25.656 } };
+
+  it('looks across a whole day, then offers a ride to the nearest stop, before giving up', async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(empty('NO_TRANSIT_CONNECTION_IN_SEARCH_WINDOW')))
+      .mockResolvedValueOnce(json(empty('NO_TRANSIT_CONNECTION_IN_SEARCH_WINDOW')))
+      .mockResolvedValueOnce(json(fixture('digitransit-plan-hsl.json')));
+    const body = await (await POST(post(ruralBody))).json();
+    const vars = fetchMock.mock.calls.map(c => JSON.parse(c[1].body).variables);
+    expect(vars[1].searchWindow).toBe('PT24H');
+    expect(vars[2].modes.transit).toMatchObject({ access: ['WALK', 'CAR_DROP_OFF'], egress: ['WALK', 'CAR_PICKUP'] });
+    expect(vars[2].searchWindow).toBe('PT12H');
+    expect(body.itineraries.length).toBeGreaterThan(0);
+    // Paging keeps the ride modes.
+    if (body.later) expect(body.later.startsWith('ride:')).toBe(true);
+  });
+
+  it('treats an empty answer without a reason like an empty search window', async () => {
+    fetchMock.mockResolvedValueOnce(json(empty())).mockResolvedValueOnce(json(fixture('digitransit-plan-hsl.json')));
+    const body = await (await POST(post(ruralBody))).json();
+    expect(JSON.parse(fetchMock.mock.calls[1]![1].body).variables.searchWindow).toBe('PT24H');
+    expect(body.itineraries.length).toBeGreaterThan(0);
+  });
+
+  it('answers STALE_PAGE for an empty or unreadable results cursor', async () => {
+    const empty1 = await POST(post({ ...planBody, cursor: { value: 'ride:', router: 'finland', direction: 'later' } }));
+    expect(empty1.status).toBe(410);
+    expect((await empty1.json()).error.code).toBe('STALE_PAGE');
+    fetchMock.mockResolvedValueOnce(json({ errors: [{ message: 'Invalid cursor' }] }));
+    const bad = await POST(post({ ...planBody, cursor: { value: 'zzzzzzzz', router: 'hsl', direction: 'later' } }));
+    expect(bad.status).toBe(410);
+    expect((await bad.json()).error.code).toBe('STALE_PAGE');
+  });
+
+  it('shares one upstream request between identical searches', async () => {
+    fetchMock.mockResolvedValue(json(fixture('digitransit-plan-hsl.json')));
+    await Promise.all([POST(post(planBody, '2.2.2.2')), POST(post(planBody, '3.3.3.3'))]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('retries a 5xx once, then reports the failure', async () => {

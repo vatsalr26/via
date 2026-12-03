@@ -144,12 +144,15 @@ export default function MapView() {
     };
     (m.getSource('route') as GeoJSONSource | undefined)?.setData(lastRoute.current);
     markers.current.forEach(mk => mk.remove());
-    const add = (node: HTMLElement, p: { lat: number; lon: number }) => markers.current.push(new maplibregl.Marker({ element: node }).setLngLat([p.lon, p.lat]).addTo(m));
+    const add = (node: HTMLElement, p: { lat: number; lon: number }, anchor: 'center' | 'bottom' = 'center') => markers.current.push(new maplibregl.Marker({ element: node, anchor }).setLngLat([p.lon, p.lat]).addTo(m));
     for (const s of scene.stops) {
+      if (s.num) { add(el(`city-pin${s.ends ? ' ends' : ''}`, '', {}, s.label, s.num), s, 'bottom'); continue; }
       const node = el('stop-pin', svg(s.mode), { background: MODE_COLOR[s.mode] }, s.label);
       if (s.href) { node.style.cursor = 'pointer'; node.addEventListener('click', () => { window.location.href = s.href!; }); }
       add(node, s);
     }
+    // The start gets its own ring, unless it is the person's live position (drawn below).
+    if (scene.from && !scene.you) add(el('origin-pin', '', {}, scene.from.label), scene.from);
     if (scene.to) add(el('dest-pin', '', {}, scene.to.label), scene.to);
     if (scene.you) add(el('you-dot', '', {}, t.map.you), scene.you);
     fit(scene);

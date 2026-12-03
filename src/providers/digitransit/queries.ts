@@ -68,11 +68,13 @@ export const PlanQuery = graphql(`
     $prefs: PlanPreferencesInput
     $locale: Locale
     $lang: String
+    $searchWindow: Duration
   ) {
     planConnection(
       origin: $from
       destination: $to
       dateTime: $dateTime
+      searchWindow: $searchWindow
       first: $first
       last: $last
       after: $after

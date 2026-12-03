@@ -118,7 +118,7 @@ export function NearbyDepartures() {
   return (
     <section aria-labelledby="dep-h">
       <h1 id="dep-h" className="display" style={{ fontSize: 34, lineHeight: '38px' }}>{t.departures.title}</h1>
-      <div style={{ marginTop: 16 }}>
+      <div style={{ marginTop: 16, position: 'relative', zIndex: 20 }}>
         <PlaceField label={t.departures.findStop} placeholder={t.departures.findStopHint} value={null} onChange={pickStop} allowLocation={false} stopsOnly />
       </div>
       <nav className="tabs" aria-label={t.departures.title}>

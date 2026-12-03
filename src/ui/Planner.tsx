@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { decodePolyline } from '@/domain/polyline';
 import { labelItineraries } from '@/domain/ranking';
 import { freshness } from '@/domain/realtime';
@@ -13,7 +13,7 @@ import { getItem } from '@/lib/storage';
 import { ErrorNotice, Notice, Skeleton } from './common';
 import { Icon, ModeIcon } from './icons';
 import { useI18n } from './i18n';
-import { useNow, useOnline } from './hooks';
+import { useHydrated, useNow, useOnline } from './hooks';
 import { JourneyActions, JourneyBody, LeaveHint } from './Journey';
 import { LiveTrip } from './LiveTrip';
 import { setSnap, usePublishScene, type Scene } from './map/store';
@@ -53,6 +53,7 @@ function issueText(issues: RoutingIssue[], t: ReturnType<typeof useI18n>['t']) {
   if (issues.includes('OUTSIDE_SERVICE_PERIOD')) return t.states.outsideService;
   if (issues.includes('LOCATION_NOT_FOUND')) return t.states.locationNotFound;
   if (issues.includes('NO_STOPS_IN_RANGE')) return t.states.noStopsInRange;
+  if (issues.includes('WALKING_BETTER_THAN_TRANSIT')) return t.states.walkingBetter;
   return t.states.noRouteNow;
 }
 
@@ -64,8 +65,10 @@ export function Planner() {
   const online = useOnline();
   const now = useNow(15_000);
 
-  const submitted = useMemo(() => paramsToSearch(new URLSearchParams(params.toString()), getItem('prefs') ?? DEFAULT_PREFS), [params]);
-  const key = searchKey(new URLSearchParams(params.toString()));
+  // Saved options live on the device: read them only after hydration so server and client HTML match.
+  const hydrated = useHydrated();
+  const submitted = useMemo(() => paramsToSearch(new URLSearchParams(params.toString()), (hydrated && getItem('prefs')) || DEFAULT_PREFS), [params, hydrated]);
+  const key = searchKey(new URLSearchParams(params.toString())) + (hydrated ? '' : '|ssr');
   const hasSearch = !!submitted.from && !!submitted.to;
   const selKey = params.get('i');
   const live = params.get('live') === '1';
@@ -91,15 +94,15 @@ export function Planner() {
   }), [locale]);
 
   useEffect(() => {
-    if (!hasSearch) return;
+    if (!hasSearch || !hydrated) return;
     const c = new AbortController();
-    api<PlanResult>('/api/plan', { method: 'POST', body: body(submitted), signal: c.signal })
+    api<PlanResult>('/api/plan', { timeoutMs: 26_000, method: 'POST', body: body(submitted), signal: c.signal })
       .then(r => setRes({ search, nonce, result: r }))
       .catch(e => { if (!isAbort(e) && !c.signal.aborted) setRes(prev => ({ search, nonce, error: e, result: prev?.search === search ? prev.result : undefined })); });
     return () => c.abort();
     // `search` covers the submitted search and language.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, nonce, hasSearch]);
+  }, [search, nonce, hasSearch, hydrated]);
 
   const plan = useCallback(() => setNonce(n => n + 1), []);
   const result = res?.search === search ? res.result ?? null : null;
@@ -107,19 +110,35 @@ export function Planner() {
   const error = !loading && res?.search === search ? res.error ?? pageError : pageError;
   const status: Status = loading ? { kind: 'loading' } : error ? { kind: 'error', error } : result ? { kind: 'ok' } : { kind: 'idle' };
 
-  const more = async (direction: 'earlier' | 'later') => {
+  const more = async (direction: 'earlier' | 'later', silent = false) => {
     const cursor = direction === 'earlier' ? result?.earlier : result?.later;
     if (!result || !cursor) return;
     setPaging(direction);
     setPageError(null);
     try {
-      const r = await api<PlanResult>('/api/plan', { method: 'POST', body: body(submitted, { value: cursor, router: result.router, direction }) });
-      const seen = new Set(result.itineraries.map(i => i.key));
-      const merged = [...result.itineraries, ...r.itineraries.filter(i => !seen.has(i.key))].sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
-      setRes({ search, nonce, result: { ...result, itineraries: merged, earlier: direction === 'earlier' ? r.earlier : result.earlier, later: direction === 'later' ? r.later : result.later, fetchedAt: r.fetchedAt } });
-    } catch (e) { setPageError(e); }
+      const r = await api<PlanResult>('/api/plan', { timeoutMs: 26_000, method: 'POST', body: body(submitted, { value: cursor, router: result.router, direction }) });
+      // Merge only into the search this page belongs to: a newer search may have started meanwhile.
+      setRes(prev => {
+        const cur = prev?.search === search && prev.nonce === nonce ? prev.result : undefined;
+        if (!cur) return prev;
+        const seen = new Set(cur.itineraries.map(i => i.key));
+        const merged = [...cur.itineraries, ...r.itineraries.filter(i => !seen.has(i.key))].sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+        return { search, nonce, result: { ...cur, itineraries: merged, earlier: direction === 'earlier' ? r.earlier : cur.earlier, later: direction === 'later' ? r.later : cur.later, fetchedAt: r.fetchedAt } };
+      });
+    } catch (e) { if (!silent) setPageError(e); }
     setPaging(null);
   };
+
+  // Long-distance and rural searches often find only one or two departures in the first
+  // window. Show them at once, then fetch the next page in the background (once per search).
+  const topped = useRef('');
+  useEffect(() => {
+    if (!result || paging || result.itineraries.length >= 3 || !result.later || topped.current === `${search}|${nonce}`) return;
+    topped.current = `${search}|${nonce}`;
+    void more('later', true);
+    // `more` reads the current result; re-running on it is guarded by `topped`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, paging, search, nonce]);
 
   const go = (s: SearchState, extra: Record<string, string> = {}) => {
     const q = searchToParams(s);
@@ -246,6 +265,7 @@ function ResultList({ result, labels, onOpen, onMore, paging, searchAt }: {
   return (
     <>
       {walkingBetter && <Notice><p>{t.states.walkingBetter}</p></Notice>}
+      {result.issues.includes('NEEDS_RIDE') && <Notice><p>{t.states.needsRide}</p></Notice>}
       <div className="pager">
         <button type="button" className="btn-text" disabled={!result.earlier || !!paging} onClick={() => onMore('earlier')}>{paging === 'earlier' ? t.results.loadingMore : <><Icon.up size={16} />{t.results.earlier}</>}</button>
       </div>
