@@ -92,8 +92,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="app">
       <a href="#main" className="skip">{t.app.skip}</a>
       <div className="map-area" aria-hidden={!desktop && snap === 'full' ? true : undefined}>
-        {mapState.wanted ? <MapView /> : mapState.hasContent && (
-          <button type="button" className="map-show btn btn-secondary btn-small" onClick={mapState.show}><Icon.map size={18} />{t.map.show}</button>
+        {mapState.wanted ? <MapView /> : (
+          <div className="map-placeholder">
+            <button type="button" className="map-show btn btn-secondary btn-small" onClick={mapState.show}><Icon.map size={18} />{t.map.show}</button>
+          </div>
         )}
       </div>
       <div ref={panel} className={`panel${dragging ? ' dragging' : ''}`} data-snap={snap}>

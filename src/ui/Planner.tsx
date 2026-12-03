@@ -299,15 +299,19 @@ function HomeSections({ onPick }: { onPick: (from: Place, to: Place) => void }) 
           ))}
         </ul>
       </section>
-      <section className="home-section" aria-labelledby="near-h">
-        <h2 id="near-h" className="section">{t.home.nearby}</h2>
-        <p className="muted">{t.home.nearbyHint}</p>
-        <Link href="/departures?near=1" className="btn btn-secondary btn-small" style={{ marginTop: 12 }}><Icon.locate size={18} />{t.home.showNearby}</Link>
-      </section>
-      <section className="home-section" aria-labelledby="multi-h">
-        <h2 id="multi-h" className="section">{t.home.multiCity}</h2>
-        <p className="muted">{t.home.multiCityHint}</p>
-        <Link href="/trips" className="btn btn-secondary btn-small" style={{ marginTop: 12 }}><Icon.map size={18} />{t.nav.trips}</Link>
+      <section className="home-section" aria-label={t.home.more}>
+        <div className="shortcuts">
+          <Link href="/departures?near=1" className="shortcut">
+            <span className="shortcut-icon" aria-hidden="true"><Icon.locate size={22} /></span>
+            <span className="strong">{t.home.nearby}</span>
+            <span className="caption">{t.home.nearbyShort}</span>
+          </Link>
+          <Link href="/trips" className="shortcut">
+            <span className="shortcut-icon" aria-hidden="true"><Icon.map size={22} /></span>
+            <span className="strong">{t.home.multiCity}</span>
+            <span className="caption">{t.home.multiCityHint}</span>
+          </Link>
+        </div>
       </section>
     </>
   );

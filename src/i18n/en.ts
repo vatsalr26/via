@@ -12,6 +12,8 @@ const en = {
   },
   nav: { plan: 'Plan', departures: 'Departures', trips: 'Multi-city', saved: 'Saved', menu: 'Menu', about: 'About and data', privacy: 'Privacy' },
   home: {
+    more: 'More ways to travel',
+    nearbyShort: 'Next buses, trams and trains around you.',
     title: 'Where to?',
     whatYouCanDo: 'Plan a journey, see departures near you, or plan a trip across several cities.',
     examples: 'Try a journey',
@@ -108,6 +110,7 @@ const en = {
     nextDay: 'next day',
   },
   states: {
+    errorHint: 'This part of VIA stopped working. Try again; your saved trips are still on this device.',
     noRouteNow: 'No route found for this time.',
     tryLater: 'Show later departures',
     tryTomorrow: 'Try tomorrow morning',

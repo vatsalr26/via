@@ -12,6 +12,8 @@ const fi: Dict = {
   },
   nav: { plan: 'Reitit', departures: 'Lähdöt', trips: 'Kiertomatka', saved: 'Tallennetut', menu: 'Valikko', about: 'Tietoa ja aineistot', privacy: 'Tietosuoja' },
   home: {
+    more: 'Lisää tapoja matkustaa',
+    nearbyShort: 'Seuraavat bussit, raitiovaunut ja junat lähelläsi.',
     title: 'Minne mennään?',
     whatYouCanDo: 'Hae reitti, katso lähdöt lähelläsi tai suunnittele matka usean kaupungin kautta.',
     examples: 'Kokeile reittiä',
@@ -101,6 +103,7 @@ const fi: Dict = {
     nextDay: 'seuraavana päivänä',
   },
   states: {
+    errorHint: 'Tämä VIAn osa lakkasi toimimasta. Yritä uudelleen; tallennetut matkasi ovat yhä tällä laitteella.',
     noRouteNow: 'Tälle ajalle ei löytynyt reittiä.',
     tryLater: 'Näytä myöhemmät lähdöt',
     tryTomorrow: 'Kokeile huomisaamua',

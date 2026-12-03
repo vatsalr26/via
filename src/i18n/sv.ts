@@ -12,6 +12,8 @@ const sv: Dict = {
   },
   nav: { plan: 'Planera', departures: 'Avgångar', trips: 'Rundresa', saved: 'Sparat', menu: 'Meny', about: 'Om VIA och data', privacy: 'Integritet' },
   home: {
+    more: 'Fler sätt att resa',
+    nearbyShort: 'Nästa bussar, spårvagnar och tåg nära dig.',
     title: 'Vart ska du?',
     whatYouCanDo: 'Planera en resa, se avgångar nära dig eller planera en resa via flera städer.',
     examples: 'Prova en resa',
@@ -101,6 +103,7 @@ const sv: Dict = {
     nextDay: 'nästa dag',
   },
   states: {
+    errorHint: 'Den här delen av VIA slutade fungera. Försök igen; dina sparade resor finns kvar på enheten.',
     noRouteNow: 'Ingen resa hittades för den här tiden.',
     tryLater: 'Visa senare avgångar',
     tryTomorrow: 'Prova i morgon bitti',

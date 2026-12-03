@@ -8,7 +8,10 @@ export default async function NotFound() {
     <section>
       <h1 className="display" style={{ fontSize: 34, lineHeight: '38px' }}>{t.states.notFound}</h1>
       <p style={{ margin: '12px 0' }}>{t.states.notFoundHint}</p>
-      <Link href="/" className="btn btn-primary">{t.nav.plan}</Link>
+      <div className="btn-row">
+        <Link href="/" className="btn btn-primary btn-small">{t.nav.plan}</Link>
+        <Link href="/departures" className="btn btn-secondary btn-small">{t.nav.departures}</Link>
+      </div>
     </section>
   );
 }
