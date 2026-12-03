@@ -2,6 +2,7 @@ import type { Dict } from './en';
 
 const sv: Dict = {
   lang: { en: 'English', fi: 'Suomi', sv: 'Svenska', label: 'Språk' },
+  theme: { label: 'Färgtema', auto: 'Automatiskt (följer enheten)', light: 'Ljust', dark: 'Mörkt', now: (n: string) => `Färgtema: ${n}. Byt` },
   app: {
     name: 'VIA',
     tagline: 'Resor i hela Finland',
@@ -9,7 +10,7 @@ const sv: Dict = {
     skip: 'Gå till reseplaneraren',
     country: 'Finland',
   },
-  nav: { plan: 'Planera', departures: 'Avgångar', trips: 'Resa via flera städer', saved: 'Sparat', menu: 'Meny', about: 'Om VIA och data', privacy: 'Integritet' },
+  nav: { plan: 'Planera', departures: 'Avgångar', trips: 'Rundresa', saved: 'Sparat', menu: 'Meny', about: 'Om VIA och data', privacy: 'Integritet' },
   home: {
     title: 'Vart ska du?',
     whatYouCanDo: 'Planera en resa, se avgångar nära dig eller planera en resa via flera städer.',

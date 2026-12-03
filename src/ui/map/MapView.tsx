@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { BikeStation, Mode, Vehicle } from '@/domain/types';
 import { api } from '@/lib/api';
 import { useI18n } from '../i18n';
-import { useDesktop, useMedia, useReducedMotion } from '../hooks';
+import { useDesktop, useReducedMotion } from '../hooks';
+import { useTheme } from '../theme';
 import { MODE_COLOR } from '../modes';
 import { Icon } from '../icons';
 import { getScene, useScene, useSnap, type Scene } from './store';
@@ -13,6 +14,7 @@ import { mapStyle } from './style';
 import { watchHslVehicles } from './hsl-mqtt';
 
 const HELSINKI: [number, number] = [24.94, 60.17];
+type RouteData = Extract<Parameters<GeoJSONSource['setData']>[0], { type: 'FeatureCollection' }>;
 
 // Small white glyphs for stop pins (same shapes as ui/icons, as strings for DOM markers).
 const GLYPH: Partial<Record<Mode, string>> = {
@@ -42,7 +44,7 @@ function webglOk() {
 
 export default function MapView() {
   const { t, locale } = useI18n();
-  const dark = useMedia('(prefers-color-scheme: dark)');
+  const { dark } = useTheme();
   const desktop = useDesktop();
   const reduced = useReducedMotion();
   const snap = useSnap();
@@ -53,11 +55,28 @@ export default function MapView() {
   const vehicleMarkers = useRef(new Map<string, Marker>());
   const bikeMarkers = useRef<Marker[]>([]);
   const [ready, setReady] = useState(false);
+  const styleKey = useRef('');
+  const themeDark = useRef(dark);
+  const lastRoute = useRef<RouteData>({ type: 'FeatureCollection', features: [] });
   // MapView only renders in the browser (loaded with ssr: false).
   const [failed, setFailed] = useState(() => !webglOk());
   const [showVehicles, setShowVehicles] = useState(true);
   const [showBikes, setShowBikes] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+
+  // Our route layers. Safe to call again: a theme or language change replaces the base style
+  // (and with it our layers), so this runs on every style load.
+  const addRouteLayers = (m: MlMap, isDark: boolean) => {
+    if (!m.getSource('route')) m.addSource('route', { type: 'geojson', data: lastRoute.current });
+    const layer = (spec: Parameters<MlMap['addLayer']>[0]) => { if (!m.getLayer(spec.id)) m.addLayer(spec); };
+    const solid: maplibregl.FilterSpecification = ['==', ['get', 'walk'], false];
+    // A soft glow under the line lifts the route off the base map.
+    layer({ id: 'route-glow', type: 'line', source: 'route', filter: solid, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 18, 'line-blur': 10, 'line-opacity': ['case', ['get', 'dim'], 0, isDark ? 0.55 : 0.28] } });
+    layer({ id: 'route-case', type: 'line', source: 'route', filter: solid, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': isDark ? '#0B1020' : '#FFFFFF', 'line-width': 10, 'line-opacity': ['case', ['get', 'dim'], 0.4, 1] } });
+    layer({ id: 'route-line', type: 'line', source: 'route', filter: ['all', solid, ['!=', ['get', 'mode'], 'FERRY']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 6, 'line-opacity': ['case', ['get', 'dim'], 0.35, 1] } });
+    layer({ id: 'route-ferry', type: 'line', source: 'route', filter: ['==', ['get', 'mode'], 'FERRY'], layout: { 'line-cap': 'round' }, paint: { 'line-color': MODE_COLOR.FERRY, 'line-width': 6, 'line-dasharray': [0.1, 1.6] } });
+    layer({ id: 'route-walk', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], true], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': isDark ? '#A9B2CC' : '#5B6480', 'line-width': 4, 'line-dasharray': [0.1, 1.8] } });
+  };
 
   // Create once.
   useEffect(() => {
@@ -66,7 +85,8 @@ export default function MapView() {
     try {
       m = new maplibregl.Map({
         container: box.current, style: mapStyle(dark, locale), center: HELSINKI, zoom: 11,
-        attributionControl: { compact: true }, fadeDuration: reduced ? 0 : 200, cooperativeGestures: false,
+        // Attribution is shown in the page footer (About and data), not over the map.
+        attributionControl: false, fadeDuration: reduced ? 0 : 200, cooperativeGestures: false,
       });
     } catch {
       // The browser refused a WebGL context: report it from the external system, once.
@@ -75,36 +95,22 @@ export default function MapView() {
       return;
     }
     map.current = m;
+    styleKey.current = `${dark}-${locale}`;
     m.on('error', e => { if (String(e.error?.message ?? '').includes('WebGL')) setFailed(true); });
-    m.on('load', () => {
-      m.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'route-case', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-width': 11, 'line-opacity': ['case', ['get', 'dim'], 0.4, 1] } });
-      m.addLayer({ id: 'route-line', type: 'line', source: 'route', filter: ['all', ['==', ['get', 'walk'], false], ['!=', ['get', 'mode'], 'FERRY']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 6, 'line-opacity': ['case', ['get', 'dim'], 0.35, 1] } });
-      m.addLayer({ id: 'route-ferry', type: 'line', source: 'route', filter: ['==', ['get', 'mode'], 'FERRY'], layout: { 'line-cap': 'round' }, paint: { 'line-color': MODE_COLOR.FERRY, 'line-width': 6, 'line-dasharray': [0.1, 1.6] } });
-      m.addLayer({ id: 'route-walk', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], true], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#A9B2CC' : '#5B6480', 'line-width': 4, 'line-dasharray': [0.1, 1.8] } });
-      setReady(true);
-    });
+    m.on('style.load', () => { addRouteLayers(m, themeDark.current); setReady(true); });
     return () => { m.remove(); map.current = null; };
-    // Style is chosen once; a theme or language change reloads the style below.
+    // Style is chosen once; a theme or language change swaps the style below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Theme or language change: swap style, keep our layers by re-adding them on load.
-  const firstStyle = useRef(true);
+  // Theme or language change: swap the base style. Our layers come back on 'style.load'.
   useEffect(() => {
-    if (firstStyle.current) { firstStyle.current = false; return; }
+    themeDark.current = dark;
     const m = map.current;
-    if (!m) return;
-    setReady(false);
-    m.setStyle(mapStyle(dark, locale), { diff: true });
-    m.once('styledata', () => {
-      if (!m.getSource('route')) {
-        // diff:true keeps added layers when possible; rebuild if they were dropped.
-        m.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        m.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': ['get', 'color'], 'line-width': 6 } });
-      }
-      setReady(true);
-    });
+    const key = `${dark}-${locale}`;
+    if (!m || styleKey.current === key) return;
+    styleKey.current = key;
+    m.setStyle(mapStyle(dark, locale), { diff: false });
   }, [dark, locale]);
 
   const padding = () => {
@@ -132,10 +138,11 @@ export default function MapView() {
   useEffect(() => {
     const m = map.current;
     if (!m || !ready) return;
-    (m.getSource('route') as GeoJSONSource | undefined)?.setData({
+    lastRoute.current = {
       type: 'FeatureCollection',
       features: scene.lines.map(l => ({ type: 'Feature', properties: { mode: l.mode, walk: l.walk, dim: !!l.dim, color: MODE_COLOR[l.mode] }, geometry: { type: 'LineString', coordinates: l.coords } })),
-    });
+    };
+    (m.getSource('route') as GeoJSONSource | undefined)?.setData(lastRoute.current);
     markers.current.forEach(mk => mk.remove());
     const add = (node: HTMLElement, p: { lat: number; lon: number }) => markers.current.push(new maplibregl.Marker({ element: node }).setLngLat([p.lon, p.lat]).addTo(m));
     for (const s of scene.stops) {

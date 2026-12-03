@@ -2,6 +2,7 @@
 
 const en = {
   lang: { en: 'English', fi: 'Suomi', sv: 'Svenska', label: 'Language' },
+  theme: { label: 'Colour theme', auto: 'Auto (follows your device)', light: 'Light', dark: 'Dark', now: (n: string) => `Colour theme: ${n}. Change` },
   app: {
     name: 'VIA',
     tagline: 'Journeys across Finland',

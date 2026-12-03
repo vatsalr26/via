@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { dictionary } from '@/i18n';
 import { I18nProvider } from '@/ui/i18n';
-import { pageLocale } from '@/ui/server-locale';
+import { pageLocale, pageTheme } from '@/ui/server-locale';
 import { Shell } from '@/ui/Shell';
 import { SwRegister } from '@/ui/SwRegister';
 import './globals.css';
@@ -41,8 +41,9 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const l = await locale();
+  const theme = await pageTheme();
   return (
-    <html lang={l} className={`${display.variable} ${text.variable}`}>
+    <html lang={l} data-theme={theme} className={`${display.variable} ${text.variable}`}>
       <body>
         <I18nProvider locale={l}>
           <Shell>{children}</Shell>

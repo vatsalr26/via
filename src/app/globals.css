@@ -28,7 +28,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #0B1020;
     --action: #8EA4FF;
     --on-action: #0B1020;
@@ -45,6 +45,23 @@
     color-scheme: dark;
   }
 }
+:root[data-theme='dark'] {
+    --bg: #0B1020;
+    --action: #8EA4FF;
+    --on-action: #0B1020;
+    --ink: #EEF1F8;
+    --slate: #A9B2CC;
+    --surface: #161D33;
+    --tint: #1F2A4D;
+    --line: #273152;
+    --ok: #5FD3A2;
+    --alert: #FF9B94;
+    --alert-bg: #3A1B1F;
+    --focus: #EEF1F8;
+    --shadow: 0 8px 28px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+}
+:root[data-theme='light'] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -79,7 +96,8 @@ h2.section { font-size: 17px; line-height: 22px; font-weight: 600; margin: var(-
 /* ---------- layout ---------- */
 .app { position: relative; height: 100dvh; overflow: hidden; }
 .map-area { position: absolute; inset: 0; background: #F1F4F9; }
-@media (prefers-color-scheme: dark) { .map-area { background: #121829; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .map-area { background: #121829; } }
+:root[data-theme='dark'] .map-area { background: #121829; }
 .panel {
   position: absolute; z-index: 10; background: var(--bg); display: flex; flex-direction: column;
 }
@@ -311,7 +329,6 @@ legend { font-size: 13px; color: var(--slate); margin-bottom: var(--s2); }
 .vehicle { min-width: 26px; height: 22px; padding: 0 5px; border-radius: 11px; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
 .bike-pin { min-width: 22px; height: 22px; border-radius: 11px; background: var(--mode-bicycle); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; }
 .bike-pin.off { background: var(--slate); }
-.maplibregl-ctrl-attrib { font: 11px/16px var(--font-text), system-ui, sans-serif !important; }
 
 /* ---------- footer ---------- */
 .foot { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); font-size: 12px; line-height: 17px; color: var(--slate); display: grid; gap: var(--s2); }
@@ -323,7 +340,7 @@ legend { font-size: 13px; color: var(--slate); margin-bottom: var(--s2); }
 }
 
 @media print {
-  .map-area, .sheet-handle, .actions, .btn, .btn-icon, .nav, .search-card, .map-tools, .skip { display: none !important; }
+  .map-area, .sheet-handle, .actions, .btn, .btn-icon, .nav, .tabnav, .top-tools, .search-card, .map-tools, .skip { display: none !important; }
   .app { height: auto; overflow: visible; }
   .panel { position: static; width: auto; height: auto; box-shadow: none; border: 0; }
   .panel-scroll { overflow: visible; padding: 0; }
@@ -420,3 +437,24 @@ main > *:nth-child(2) { animation-delay: 40ms; } main > *:nth-child(3) { animati
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .route:hover, .starter:hover, .example:hover, .trip-leg.found:hover { transform: none; }
 }
+
+/* Theme switch: the colours glide instead of snapping. */
+html.theme-anim, html.theme-anim * { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease !important; }
+.theme-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.theme-btn:hover { background: var(--surface); }
+.theme-btn svg { animation: spin-in .45s var(--spring) both; }
+@keyframes spin-in { from { transform: rotate(-90deg) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Header: logo and settings on top, sections as a labelled tab bar below. */
+.topbar { margin-bottom: var(--s1); }
+.top-tools { display: flex; align-items: center; gap: var(--s1); }
+.top-tools .lang { min-height: 44px; padding: 0 var(--s2); border-radius: var(--r-pill); color: var(--slate); font-size: 14px; font-weight: 600; }
+.top-tools .lang:hover { background: var(--surface); color: var(--ink); }
+.tabnav { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s1); padding: 4px; margin-bottom: var(--s4); border-radius: var(--r-row); background: var(--surface); position: relative; }
+.tabnav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 4px 2px; border-radius: 11px; color: var(--slate); text-decoration: none; font-size: 12px; line-height: 15px; font-weight: 600; text-align: center; transition: color var(--motion), background var(--motion), box-shadow var(--motion), transform 140ms var(--spring); }
+.tabnav a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.tabnav a:hover { color: var(--ink); }
+.tabnav a:active { transform: scale(.96); }
+.tabnav a[aria-current='page'] { color: var(--action); background: var(--bg); box-shadow: 0 1px 3px rgb(10 22 64 / .1), 0 4px 12px rgb(10 22 64 / .06); }
+.tabnav a[aria-current='page'] svg { animation: pop .35s var(--spring) both; }
+@media (min-width: 900px) { .tabnav a { flex-direction: row; gap: 6px; font-size: 13px; min-height: 44px; } }

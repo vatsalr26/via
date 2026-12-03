@@ -9,6 +9,7 @@ import { Icon } from './icons';
 import { useI18n } from './i18n';
 import { useDesktop } from './hooks';
 import { setSnap, useScene, useSnap, type Snap } from './map/store';
+import { setTheme, THEMES, useTheme } from './theme';
 
 const MapView = dynamic(() => import('./map/MapView'), { ssr: false, loading: () => null });
 
@@ -126,23 +127,46 @@ function TopBar() {
     router.refresh();
   };
   return (
-    <header className="topbar">
-      <Link href="/" className="logo" aria-label={`${t.app.name}, ${t.nav.plan}`}>VIA</Link>
-      <nav className="nav" aria-label={t.nav.menu}>
+    <>
+      <header className="topbar">
+        <Link href="/" className="logo" aria-label={`${t.app.name}, ${t.nav.plan}`}>VIA</Link>
+        <div className="top-tools">
+          <label className="sr-only" htmlFor="lang">{t.lang.label}</label>
+          <select id="lang" className="lang" value={locale} onChange={e => setLang(e.target.value as Locale)}>
+            {LOCALES.map(l => <option key={l} value={l} lang={l}>{l.toUpperCase()}</option>)}
+          </select>
+          <ThemeButton />
+        </div>
+      </header>
+      <nav className="tabnav" aria-label={t.nav.menu}>
         {items.map(({ href, label, icon }) => {
           const current = href === '/' ? path === '/' : path.startsWith(href);
           return (
-            <Link key={href} href={href} aria-current={current ? 'page' : undefined} title={label}>
-              {icon({ size: 18 })}<span className="nav-label">{label}</span>
+            <Link key={href} href={href} aria-current={current ? 'page' : undefined}>
+              {icon({ size: 20 })}<span>{label}</span>
             </Link>
           );
         })}
-        <label className="sr-only" htmlFor="lang">{t.lang.label}</label>
-        <select id="lang" className="lang" value={locale} onChange={e => setLang(e.target.value as Locale)}>
-          {LOCALES.map(l => <option key={l} value={l} lang={l}>{l.toUpperCase()}</option>)}
-        </select>
       </nav>
-    </header>
+    </>
+  );
+}
+
+function ThemeButton() {
+  const { t } = useI18n();
+  const { choice } = useTheme();
+  const next = THEMES[(THEMES.indexOf(choice) + 1) % THEMES.length]!;
+  const change = () => {
+    const root = document.documentElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) { root.classList.add('theme-anim'); setTimeout(() => root.classList.remove('theme-anim'), 400); }
+    setTheme(next);
+  };
+  const icon = choice === 'light' ? Icon.sun : choice === 'dark' ? Icon.moon : Icon.contrast;
+  return (
+    <button type="button" className="theme-btn" onClick={change} aria-label={t.theme.now(t.theme[choice])} title={t.theme.now(t.theme[choice])}>
+      <span key={choice} style={{ display: 'grid' }}>{icon({ size: 20 })}</span>
+    </button>
   );
 }
 

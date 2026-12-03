@@ -10,7 +10,7 @@ export const PRIVACY: Record<Locale, Page> = {
     title: 'Privacy',
     intro: 'VIA has no accounts, no tracking and no ads. This page lists everything that leaves your device and why.',
     sections: [
-      { h: 'Stored on your device', p: ['Recent places, saved trips, saved places, favourite stops, your options and your language choice. Saved items live in your browser’s storage; the language choice is a cookie named via-lang. None of this is sent anywhere. You can remove it on the Saved page or by clearing this site’s data.'] },
+      { h: 'Stored on your device', p: ['Recent places, saved trips, saved places, favourite stops, your options, your language and your colour theme. Saved items live in your browser’s storage; the language and theme are cookies named via-lang and via-theme. None of this is sent anywhere. You can remove it on the Saved page or by clearing this site’s data.'] },
       { h: 'Sent to VIA’s server to answer you', list: [
         'What you type in a place field, to suggest places.',
         'The coordinates of the places you choose, the time and your options, to plan a journey.',
@@ -28,7 +28,7 @@ export const PRIVACY: Record<Locale, Page> = {
     title: 'Tietosuoja',
     intro: 'VIAssa ei ole tilejä, seurantaa eikä mainoksia. Tällä sivulla kerrotaan kaikki, mikä lähtee laitteeltasi, ja miksi.',
     sections: [
-      { h: 'Tallennetaan laitteellesi', p: ['Viimeisimmät paikat, tallennetut matkat, tallennetut paikat, suosikkipysäkit, asetuksesi ja kielivalintasi. Tallennetut kohteet ovat selaimesi tallennustilassa; kielivalinta on eväste nimeltä via-lang. Mitään näistä ei lähetetä minnekään. Voit poistaa ne Tallennetut-sivulla tai tyhjentämällä tämän sivuston tiedot.'] },
+      { h: 'Tallennetaan laitteellesi', p: ['Viimeisimmät paikat, tallennetut matkat, tallennetut paikat, suosikkipysäkit, asetuksesi, kielesi ja väriteemasi. Tallennetut kohteet ovat selaimesi tallennustilassa; kieli ja teema ovat evästeitä nimeltä via-lang ja via-theme. Mitään näistä ei lähetetä minnekään. Voit poistaa ne Tallennetut-sivulla tai tyhjentämällä tämän sivuston tiedot.'] },
       { h: 'Lähetetään VIAn palvelimelle vastausta varten', list: [
         'Paikkakenttään kirjoittamasi teksti, jotta voimme ehdottaa paikkoja.',
         'Valitsemiesi paikkojen koordinaatit, aika ja asetuksesi reitin hakemiseksi.',
@@ -46,7 +46,7 @@ export const PRIVACY: Record<Locale, Page> = {
     title: 'Integritet',
     intro: 'VIA har inga konton, ingen spårning och inga annonser. Här står allt som lämnar din enhet och varför.',
     sections: [
-      { h: 'Sparas på din enhet', p: ['Senaste platser, sparade resor, sparade platser, favorithållplatser, dina inställningar och ditt språkval. Sparade objekt finns i webbläsarens lagring; språkvalet är en kaka som heter via-lang. Inget av detta skickas någonstans. Du kan ta bort det på sidan Sparat eller genom att rensa webbplatsens data.'] },
+      { h: 'Sparas på din enhet', p: ['Senaste platser, sparade resor, sparade platser, favorithållplatser, dina inställningar, ditt språk och ditt färgtema. Sparade objekt finns i webbläsarens lagring; språk och tema är kakor som heter via-lang och via-theme. Inget av detta skickas någonstans. Du kan ta bort det på sidan Sparat eller genom att rensa webbplatsens data.'] },
       { h: 'Skickas till VIAs server för att ge dig svar', list: [
         'Det du skriver i ett platsfält, för att föreslå platser.',
         'Koordinaterna för de platser du väljer, tiden och dina inställningar, för att planera en resa.',

@@ -14,6 +14,11 @@ from here.
 
 ## Deviations from V4
 
+- Map attribution: the owner asked to remove the (i) button from the map for now (2026-12-03). The
+  required credits (OpenFreeMap, OpenMapTiles, OpenStreetMap contributors) stay in the footer
+  under the map panel on every page and on the About page. Check this is enough before launch.
+- Colour theme: Auto, Light or Dark from the top bar (cookie `via-theme`), extending V4.
+
 - Map labels use Noto Sans Bold: OpenFreeMap's glyph server has no Hanken Grotesk.
 - Dark mode is an extension of V4 (V4 defines light only). Contrast is tested in both.
 - Extra mode colours (tram, metro, bike, plane) extend V4's bus/train/ferry with the same depth

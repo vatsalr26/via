@@ -2,6 +2,7 @@ import type { Dict } from './en';
 
 const fi: Dict = {
   lang: { en: 'English', fi: 'Suomi', sv: 'Svenska', label: 'Kieli' },
+  theme: { label: 'Väriteema', auto: 'Automaattinen (laitteen mukaan)', light: 'Vaalea', dark: 'Tumma', now: (n: string) => `Väriteema: ${n}. Vaihda` },
   app: {
     name: 'VIA',
     tagline: 'Matkat koko Suomessa',
@@ -9,7 +10,7 @@ const fi: Dict = {
     skip: 'Siirry reittihakuun',
     country: 'Suomi',
   },
-  nav: { plan: 'Reitit', departures: 'Lähdöt', trips: 'Monen kaupungin matka', saved: 'Tallennetut', menu: 'Valikko', about: 'Tietoa ja aineistot', privacy: 'Tietosuoja' },
+  nav: { plan: 'Reitit', departures: 'Lähdöt', trips: 'Kiertomatka', saved: 'Tallennetut', menu: 'Valikko', about: 'Tietoa ja aineistot', privacy: 'Tietosuoja' },
   home: {
     title: 'Minne mennään?',
     whatYouCanDo: 'Hae reitti, katso lähdöt lähelläsi tai suunnittele matka usean kaupungin kautta.',
