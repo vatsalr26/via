@@ -126,6 +126,8 @@ const fi: Dict = {
     notFoundHint: 'Linkki voi olla vanha. Aloita uusi haku.',
   },
   journey: {
+    details: 'Lisätiedot',
+    otherNotices: (n: number) => (n === 1 ? '1 tiedote muulle päivälle' : `${n} tiedotetta muille päiville`),
     title: 'Matka',
     back: 'Takaisin reitteihin',
     leaveAt: (t: string) => `Lähde klo ${t}`,
@@ -209,6 +211,7 @@ const fi: Dict = {
     keepOpen: 'Pidä sivu auki, niin ajat päivittyvät. VIA ei seuraa sinua taustalla.',
   },
   departures: {
+    findStopHint: 'Pysäkin nimi tai tunnus, esim. Kamppi tai H1234',
     title: 'Lähdöt',
     nearby: 'Lähelläsi',
     stop: 'Pysäkki',
@@ -279,6 +282,9 @@ const fi: Dict = {
     openLeg: 'Avaa tämä matka',
   },
   saved: {
+    past: 'Mennyt',
+    howTo: 'Tallenna matka sen sivulta, merkitse pysäkki tähdellä Lähdöt-sivulla tai tallenna paikka viimeisimmistä hauista. Tallennetut matkat aukeavat myös ilman verkkoa.',
+    planFirst: 'Hae reitti',
     title: 'Tallennetut',
     trips: 'Tallennetut matkat',
     places: 'Tallennetut paikat',

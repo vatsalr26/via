@@ -57,6 +57,19 @@ export function LiveTrip({ initial, router, destination, prefs, onEnd }: { initi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initial.key, router, locale]);
 
+  // Keep the screen on during a live trip (where the browser allows it); released on leave.
+  useEffect(() => {
+    type WakeLock = { release: () => Promise<void> };
+    const nav = navigator as Navigator & { wakeLock?: { request: (k: 'screen') => Promise<WakeLock> } };
+    if (!nav.wakeLock) return;
+    let lock: WakeLock | null = null;
+    let alive = true;
+    const take = () => { if (!document.hidden) nav.wakeLock!.request('screen').then(l => { if (alive) lock = l; else void l.release(); }).catch(() => {}); };
+    take();
+    document.addEventListener('visibilitychange', take);
+    return () => { alive = false; document.removeEventListener('visibilitychange', take); void lock?.release().catch(() => {}); };
+  }, []);
+
   const step = useMemo(() => stepAt(it.legs, now), [it, now]);
   const risks = useMemo(() => connectionRisks(it.legs).filter(r => Date.parse(bestTime(it.legs[r.to]!.start)) > now), [it, now]);
   const cancelled = it.legs.find(l => l.transit && l.realtime === 'cancelled' && Date.parse(bestTime(l.end)) > now);
@@ -109,7 +122,7 @@ function Next({ step, now }: { step: NonNullable<ReturnType<typeof stepAt>>; now
       {!leg.transit && <p className="strong">{t.live.walkNow(leg.to.name)}</p>}
       {nextRide && <p className="title" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}><LineBadge mode={nextRide.mode} line={nextRide.route?.shortName} />{t.live.board(nextRide.route?.shortName ?? t.modes[nextRide.mode], nextRide.headsign ?? nextRide.to.name)}</p>}
       <p className="countdown">{t.live.in(m)}</p>
-      <p>{formatClock(bestTime(target.start))} · {target.from.name}{target.from.platform ? ` · ${t.journey.platform(target.from.platform)}` : ''}</p>
+      <p>{formatClock(bestTime(target.start))} · {target.from.name}{target.from.platform ? ` · ${target.mode === 'RAIL' ? t.journey.track(target.from.platform) : t.journey.platform(target.from.platform)}` : ''}</p>
     </>
   );
 }

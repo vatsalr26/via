@@ -133,6 +133,8 @@ const en = {
     notFoundHint: 'The link may be old. Start a new search instead.',
   },
   journey: {
+    details: 'Details',
+    otherNotices: (n: number) => (n === 1 ? '1 notice for another day' : `${n} notices for other days`),
     title: 'Journey',
     back: 'Back to routes',
     leaveAt: (t: string) => `Leave at ${t}`,
@@ -216,6 +218,7 @@ const en = {
     keepOpen: 'Keep this page open for updates. VIA does not track you in the background.',
   },
   departures: {
+    findStopHint: 'Stop name or code, e.g. Kamppi or H1234',
     title: 'Departures',
     nearby: 'Near you',
     stop: 'Stop',
@@ -286,6 +289,9 @@ const en = {
     openLeg: 'Open this journey',
   },
   saved: {
+    past: 'Past',
+    howTo: 'Save a journey from its page, star a stop on Departures, or save a place from your recent searches. Saved trips open offline.',
+    planFirst: 'Plan a journey',
     title: 'Saved',
     trips: 'Saved trips',
     places: 'Saved places',

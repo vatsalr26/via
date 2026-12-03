@@ -7,7 +7,8 @@ import { formatClock, minutesUntil } from '@/domain/time';
 import type { Departure, DeparturesResult, LatLon, Place, ServiceAlert } from '@/domain/types';
 import { api, isAbort } from '@/lib/api';
 import { toggleFavStop, useStored } from '@/lib/storage';
-import { ErrorNotice, ExternalLink, LineBadge, Notice, Skeleton } from './common';
+import { Alerts } from './Alerts';
+import { ErrorNotice, LineBadge, Notice, Skeleton } from './common';
 import { Icon } from './icons';
 import { useI18n } from './i18n';
 import { requestLocation, useNow } from './hooks';
@@ -47,37 +48,28 @@ export function DepartureRow({ d, showStop, now }: { d: Departure; showStop?: bo
       <div style={{ minWidth: 0 }}>
         <p className={`dep-head${cancelled ? ' strike' : ''}`}>{d.headsign}</p>
         <p className="caption">
-          {showStop && d.stop.distance != null ? t.departures.from(d.stop.name, Math.round(d.stop.distance)) : d.stop.name}
-          {d.stop.platform ? ` · ${t.departures.platform(d.stop.platform)}` : ''}
+          {/* On a stop's own page the stop name is in the heading; only the platform helps. */}
+          {[showStop ? (d.stop.distance != null ? t.departures.from(d.stop.name, Math.round(d.stop.distance)) : d.stop.name) : null,
+            d.stop.platform ? (d.mode === 'RAIL' ? t.journey.track(d.stop.platform) : t.departures.platform(d.stop.platform)) : null].filter(Boolean).join(' · ')}
         </p>
       </div>
       <div className="dep-when">
-        <p className="min">{cancelled ? '—' : t.departures.minutes(m)}</p>
+        {/* Within the hour a countdown helps; further out, the clock time is what people plan by. */}
+        <p className="min">{cancelled ? '—' : m < 60 ? t.departures.minutes(m) : formatClock(d.at)}</p>
         <p className="caption">
           {cancelled ? <span className="alert">{t.journey.cancelled}</span>
-            : d.status === 'live' ? <span className={late ? 'alert' : 'ok'}>{formatClock(d.at)}{late ? ` +${Math.round(d.delaySec! / 60)}` : ''}</span>
-              : <span>{formatClock(d.at)}<span className="sr-only"> {t.journey.scheduled}</span></span>}
+            : d.status === 'live' ? <span className={late ? 'alert' : 'ok'}>{m < 60 ? formatClock(d.at) : t.journey.live}{late ? ` +${Math.round(d.delaySec! / 60)} min` : ''}</span>
+              : <span>{m < 60 ? formatClock(d.at) : ''}<span className={m < 60 ? 'sr-only' : undefined}> {t.journey.scheduled}</span></span>}
         </p>
       </div>
     </div>
   );
 }
 
-function AlertList({ alerts }: { alerts: ServiceAlert[] }) {
+/** Stop alerts: what applies in the next hour, short; other days folded away. */
+function AlertList({ alerts, now }: { alerts: ServiceAlert[]; now: number }) {
   const { t } = useI18n();
-  if (!alerts.length) return null;
-  return (
-    <section aria-labelledby="alerts-h" className="notice alert" style={{ display: 'block' }}>
-      <h2 id="alerts-h" className="strong" style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 15 }}><Icon.alert size={18} />{t.journey.alerts}</h2>
-      {alerts.slice(0, 5).map(a => (
-        <div key={a.id} className="alert-item">
-          <p className="strong">{a.header}</p>
-          {a.description && a.description !== a.header && <p className="caption" style={{ color: 'var(--ink)' }}>{a.description}</p>}
-          {a.url && /^https:\/\//.test(a.url) && <ExternalLink href={a.url} className="caption">{t.journey.moreInfo}</ExternalLink>}
-        </div>
-      ))}
-    </section>
-  );
+  return <Alerts list={alerts} start={new Date(now).toISOString()} end={new Date(now + 3_600_000).toISOString()} title={t.journey.alerts} />;
 }
 
 function Freshness({ at, onRefresh, loading }: { at: string; onRefresh: () => void; loading: boolean }) {
@@ -127,7 +119,7 @@ export function NearbyDepartures() {
     <section aria-labelledby="dep-h">
       <h1 id="dep-h" className="display" style={{ fontSize: 34, lineHeight: '38px' }}>{t.departures.title}</h1>
       <div style={{ marginTop: 16 }}>
-        <PlaceField label={t.departures.findStop} placeholder={t.departures.findStop} value={null} onChange={pickStop} allowLocation={false} stopsOnly />
+        <PlaceField label={t.departures.findStop} placeholder={t.departures.findStopHint} value={null} onChange={pickStop} allowLocation={false} stopsOnly />
       </div>
       <nav className="tabs" aria-label={t.departures.title}>
         <Link aria-current={tab === 'near' ? 'page' : undefined} href="/departures" replace>{t.departures.nearby}</Link>
@@ -158,7 +150,7 @@ export function NearbyDepartures() {
           {error ? <ErrorNotice error={error} onRetry={refresh} /> : null}
           {!data && loading && <Skeleton rows={4} />}
           {data && <Freshness at={data.fetchedAt} onRefresh={refresh} loading={loading} />}
-          {data && <AlertList alerts={data.alerts} />}
+          {data && <AlertList alerts={data.alerts} now={now} />}
           {data && !list.length && <Notice><p>{t.departures.noneSoon}</p></Notice>}
           {list.length > 0 && <ul className="rows" aria-label={t.departures.nearby}>{list.map((d, i) => <li key={`${d.tripId ?? i}-${d.stop.id}`}><DepartureRow d={d} showStop now={now} /></li>)}</ul>}
           {data && <p className="caption" style={{ marginTop: 8 }}>{t.results.dataFrom(data.source)}</p>}
@@ -197,7 +189,7 @@ export function StopDepartures({ id }: { id: string }) {
       {error ? <ErrorNotice error={error} onRetry={refresh} /> : null}
       {!data && loading && <Skeleton rows={4} />}
       {data && <Freshness at={data.fetchedAt} onRefresh={refresh} loading={loading} />}
-      {data && <AlertList alerts={data.alerts} />}
+      {data && <AlertList alerts={data.alerts} now={now} />}
       {data && !list.length && <Notice><p>{t.departures.noneStop}</p></Notice>}
       {list.length > 0 && <ul className="rows">{list.map((d, i) => <li key={`${d.tripId ?? i}-${d.at}`}><DepartureRow d={d} now={now} /></li>)}</ul>}
       {data && <p className="caption" style={{ marginTop: 8 }}>{t.results.dataFrom(data.source)}</p>}

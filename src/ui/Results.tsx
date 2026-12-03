@@ -1,4 +1,5 @@
 'use client';
+import { alertApplies } from '@/domain/alerts';
 import { formatMoney, summariseFares } from '@/domain/fares';
 import type { Label, Reason } from '@/domain/ranking';
 import { tripStatus } from '@/domain/realtime';
@@ -50,7 +51,8 @@ export function RouteRow({ it, labels, onOpen, current }: { it: Itinerary; label
   const nextDay = differentDay(it.start, it.end);
   const top = labels[0];
   const cancelled = it.legs.some(l => l.realtime === 'cancelled');
-  const disrupted = it.legs.some(l => l.alerts.some(a => a.severity === 'severe' || a.severity === 'warning'));
+  // Only alerts in effect during this journey count; a stop moving next week is not a disruption today.
+  const disrupted = it.legs.some(l => l.transit && l.alerts.some(a => (a.severity === 'severe' || a.severity === 'warning') && alertApplies(a, l.start.scheduled, l.end.scheduled)));
   return (
     <button type="button" className="route" onClick={onOpen} aria-current={current ? 'true' : undefined}>
       {top && (

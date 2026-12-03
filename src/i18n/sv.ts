@@ -126,6 +126,8 @@ const sv: Dict = {
     notFoundHint: 'Länken kan vara gammal. Gör en ny sökning.',
   },
   journey: {
+    details: 'Detaljer',
+    otherNotices: (n: number) => (n === 1 ? '1 meddelande för en annan dag' : `${n} meddelanden för andra dagar`),
     title: 'Resa',
     back: 'Tillbaka till resorna',
     leaveAt: (t: string) => `Gå kl. ${t}`,
@@ -209,6 +211,7 @@ const sv: Dict = {
     keepOpen: 'Håll sidan öppen för uppdateringar. VIA följer dig inte i bakgrunden.',
   },
   departures: {
+    findStopHint: 'Hållplatsens namn eller kod, t.ex. Kampen eller H1234',
     title: 'Avgångar',
     nearby: 'Nära dig',
     stop: 'Hållplats',
@@ -279,6 +282,9 @@ const sv: Dict = {
     openLeg: 'Öppna den här resan',
   },
   saved: {
+    past: 'Tidigare',
+    howTo: 'Spara en resa från dess sida, stjärnmärk en hållplats under Avgångar eller spara en plats från dina senaste sökningar. Sparade resor fungerar offline.',
+    planFirst: 'Planera en resa',
     title: 'Sparat',
     trips: 'Sparade resor',
     places: 'Sparade platser',

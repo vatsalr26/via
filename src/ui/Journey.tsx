@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { formatMoney, summariseFares, ticketAdvice } from '@/domain/fares';
 import { toICS } from '@/domain/ics';
 import { bestTime, formatClock, formatLongDate, minutesUntil } from '@/domain/time';
-import type { Itinerary, Leg, ServiceAlert, TimePoint } from '@/domain/types';
+import type { Itinerary, Leg, TimePoint } from '@/domain/types';
 import { saveTrip, useStored, type SavedTrip } from '@/lib/storage';
+import { Alerts } from './Alerts';
 import { ExternalLink, LineBadge, Notice } from './common';
 import { Icon, ModeIcon } from './icons';
 import { useI18n } from './i18n';
@@ -17,9 +18,11 @@ export function TimeShown({ tp, strong }: { tp: TimePoint; strong?: boolean }) {
   const late = tp.estimated && Math.abs(Date.parse(tp.estimated) - Date.parse(tp.scheduled)) >= 60_000;
   if (!late) return <span className={strong ? 'tl-time' : undefined}>{formatClock(tp.scheduled)}</span>;
   const d = Math.round((Date.parse(tp.estimated!) - Date.parse(tp.scheduled)) / 60_000);
+  // Early or 3+ min late needs attention; a minute or two late is normal and shown calmly.
+  const tone = d < 0 || d >= 3 ? ' alert' : '';
   return (
     <span>
-      <span className="tl-time alert">{formatClock(tp.estimated!)}</span>{' '}
+      <span className={`tl-time${tone}`}>{formatClock(tp.estimated!)}</span>{' '}
       <span className="strike caption" aria-label={t.journey.scheduledTime(formatClock(tp.scheduled))}>{formatClock(tp.scheduled)}</span>
       <span className="sr-only"> {d > 0 ? t.journey.delayed(d) : t.journey.early(-d)}</span>
     </span>
@@ -27,25 +30,6 @@ export function TimeShown({ tp, strong }: { tp: TimePoint; strong?: boolean }) {
 }
 
 const dist = (m: number, t: ReturnType<typeof useI18n>['t']) => (m >= 1000 ? t.common.km((m / 1000).toFixed(1)) : t.common.m(Math.round(m / 10) * 10));
-
-function Alerts({ list }: { list: ServiceAlert[] }) {
-  const { t } = useI18n();
-  if (!list.length) return null;
-  return (
-    <div className="notice alert" role="note" style={{ margin: '8px 0' }}>
-      <Icon.alert />
-      <div className="notice-body">
-        {list.map(a => (
-          <div key={a.id} className="alert-item">
-            <p className="strong">{a.header}</p>
-            {a.description && a.description !== a.header && <p className="caption" style={{ color: 'var(--ink)' }}>{a.description}</p>}
-            {a.url && /^https:\/\//.test(a.url) && <ExternalLink href={a.url}>{t.journey.moreInfo}</ExternalLink>}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function WalkItem({ leg, last }: { leg: Leg; last: boolean }) {
   const { t } = useI18n();
@@ -98,7 +82,7 @@ function RideItem({ leg }: { leg: Leg }) {
           {leg.bikesAllowed && leg.bikesAllowed !== 'unknown' && <span>{leg.bikesAllowed === 'allowed' ? t.journey.bikesAllowed : t.journey.bikesNotAllowed}</span>}
         </div>
       </div>
-      <Alerts list={leg.alerts} />
+      <Alerts list={leg.alerts} start={leg.start.scheduled} end={leg.end.scheduled} />
       {leg.stops.length > 0 && (
         <>
           <button type="button" className="btn-text" style={{ paddingLeft: 0 }} aria-expanded={open} onClick={() => setOpen(o => !o)}>

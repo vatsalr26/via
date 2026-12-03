@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { DEFAULT_PREFS, encodeTrip, searchToParams } from '@/domain/share';
-import { formatClock, formatDay } from '@/domain/time';
-import { removeTrip, retag, savePlace, toggleFavStop, useStored, write } from '@/lib/storage';
+import { formatClock, formatDay, toHelsinkiLocal } from '@/domain/time';
+import { retag, savePlace, toggleFavStop, useStored, write } from '@/lib/storage';
 import { LegChain, Notice } from './common';
 import { Icon } from './icons';
 import { useI18n } from './i18n';
+import { useNow } from './hooks';
 import { JourneyBody, LeaveHint } from './Journey';
 import { usePublishScene } from './map/store';
 import { sceneFor } from './Planner';
@@ -22,6 +23,20 @@ export function Saved() {
   const places = useStored('places');
   const stops = useStored('stops');
   const recent = useStored('recent');
+  const [undo, setUndo] = useState<{ label: string; restore: () => void } | null>(null);
+  useEffect(() => { if (undo) { const id = setTimeout(() => setUndo(null), 6000); return () => clearTimeout(id); } }, [undo]);
+  /** Remove now, offer Undo for a few seconds (undo over confirm). */
+  const removeWith = <K extends 'trips' | 'multi' | 'places'>(key: K, list: ReturnType<typeof useStored<K>>, next: typeof list, label: string) => {
+    write(key, next);
+    setUndo({ label, restore: () => { write(key, list); setUndo(null); } });
+  };
+  // Upcoming trips first (soonest first), past ones after (latest first).
+  const nowMs = useNow(60_000);
+  const sortedTrips = [...trips].sort((a, b) => {
+    const pa = Date.parse(a.itinerary.end) < nowMs, pb = Date.parse(b.itinerary.end) < nowMs;
+    if (pa !== pb) return pa ? 1 : -1;
+    return pa ? Date.parse(b.itinerary.start) - Date.parse(a.itinerary.start) : Date.parse(a.itinerary.start) - Date.parse(b.itinerary.start);
+  });
   const open = params.get('trip');
   const trip = open ? trips.find(x => x.id === open) : undefined;
 
@@ -29,7 +44,9 @@ export function Saved() {
   usePublishScene(scene);
 
   if (trip) {
-    const live = `/?${searchToParams({ ...trip.search, from: trip.search.from, to: trip.search.to })}`;
+    // Still ahead: check that same departure. Already past: plan the same trip from now.
+    const ahead = Date.parse(trip.itinerary.start) > nowMs;
+    const live = `/?${searchToParams({ ...trip.search, when: ahead ? { type: 'depart', at: toHelsinkiLocal(trip.itinerary.start).slice(0, 16) } : { type: 'now' } })}`;
     return (
       <section aria-labelledby="saved-trip-h">
         <div className="journey-head"><Link href="/saved" className="btn-text" style={{ display: 'inline-flex', alignItems: 'center' }}><Icon.back size={18} />{t.saved.title}</Link></div>
@@ -49,19 +66,26 @@ export function Saved() {
     <section aria-labelledby="saved-h">
       <h1 id="saved-h" className="display" style={{ fontSize: 34, lineHeight: '38px' }}>{t.saved.title}</h1>
       <p className="caption" style={{ marginTop: 8 }}>{t.saved.deviceOnly}</p>
-      {empty && <Notice><p>{t.saved.none}</p></Notice>}
+      {empty && (
+        <div className="empty">
+          <span className="empty-icon" aria-hidden="true"><Icon.saved size={28} /></span>
+          <p className="strong">{t.saved.none}</p>
+          <p className="muted">{t.saved.howTo}</p>
+          <Link href="/" className="btn btn-primary btn-small">{t.saved.planFirst}</Link>
+        </div>
+      )}
 
       {trips.length > 0 && <>
         <h2 className="section">{t.saved.trips}</h2>
-        <ul className="rows">{trips.map(s => (
+        <ul className="rows">{sortedTrips.map(s => (
           <li key={s.id} className="route-line" style={{ padding: '12px 0' }}>
             <Link href={`/saved?trip=${s.id}` as never} style={{ color: 'inherit', textDecoration: 'none', flex: 1, minWidth: 0 }}>
-              <span className="caption">{t.saved.offlineCopy} · {formatDay(s.itinerary.start, locale)}</span>
+              <span className="caption">{Date.parse(s.itinerary.end) < nowMs ? <span className="past-tag">{t.saved.past}</span> : null}{formatDay(s.itinerary.start, locale)} · {t.saved.offlineCopy}</span>
               <span className="strong" style={{ display: 'block' }}>{s.search.from?.name} → {s.search.to?.name}</span>
               <span className="times" style={{ fontSize: 20, lineHeight: '24px', display: 'block' }}>{formatClock(s.itinerary.start)}–{formatClock(s.itinerary.end)} <span className="caption">{durationText(s.itinerary.duration, t)}</span></span>
               <span style={{ display: 'block', marginTop: 4 }}><LegChain legs={s.itinerary.legs} /></span>
             </Link>
-            <button type="button" className="btn-icon" aria-label={`${t.saved.remove}: ${s.search.from?.name} → ${s.search.to?.name}`} onClick={() => removeTrip(s.id)}><Icon.close size={18} /></button>
+            <button type="button" className="btn-icon" aria-label={`${t.saved.remove}: ${s.search.from?.name} → ${s.search.to?.name}`} onClick={() => removeWith('trips', trips, trips.filter(x => x.id !== s.id), `${s.search.from?.name} → ${s.search.to?.name}`)}><Icon.close size={18} /></button>
           </li>
         ))}</ul>
       </>}
@@ -71,7 +95,7 @@ export function Saved() {
         <ul className="rows">{multi.map(m => (
           <li key={m.id} className="route-line" style={{ padding: '8px 0' }}>
             <Link href={`/trips?t=${encodeTrip(m.trip)}` as never} className="strong" style={{ color: 'inherit', flex: 1 }}>{m.name}</Link>
-            <button type="button" className="btn-icon" aria-label={`${t.saved.remove}: ${m.name}`} onClick={() => write('multi', multi.filter(x => x.id !== m.id))}><Icon.close size={18} /></button>
+            <button type="button" className="btn-icon" aria-label={`${t.saved.remove}: ${m.name}`} onClick={() => removeWith('multi', multi, multi.filter(x => x.id !== m.id), m.name)}><Icon.close size={18} /></button>
           </li>
         ))}</ul>
       </>}
@@ -101,7 +125,7 @@ export function Saved() {
               <option value="home">{t.saved.home}</option>
               <option value="work">{t.saved.work}</option>
             </select>
-            <button type="button" className="btn-icon" aria-label={`${t.saved.remove}: ${p.name}`} onClick={() => write('places', places.filter((_, k) => k !== i))}><Icon.close size={18} /></button>
+            <button type="button" className="btn-icon" aria-label={`${t.saved.remove}: ${p.name}`} onClick={() => removeWith('places', places, places.filter((_, k) => k !== i), p.name)}><Icon.close size={18} /></button>
           </li>
         ))}</ul>
       </>}
@@ -116,6 +140,7 @@ export function Saved() {
         ))}</ul>
         <button type="button" className="btn btn-text" style={{ paddingLeft: 0 }} onClick={() => write('recent', [])}>{t.saved.clearRecent}</button>
       </>}
+      {undo && <div className="toast" role="status">{t.trips.removed(undo.label)}<button type="button" className="btn-text" onClick={undo.restore}>{t.trips.undo}</button></div>}
     </section>
   );
 }

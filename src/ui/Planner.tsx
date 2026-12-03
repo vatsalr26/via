@@ -6,7 +6,7 @@ import { decodePolyline } from '@/domain/polyline';
 import { labelItineraries } from '@/domain/ranking';
 import { freshness } from '@/domain/realtime';
 import { DEFAULT_PREFS, paramsToSearch, searchToParams, type SearchState } from '@/domain/share';
-import { formatClock, toHelsinkiLocal } from '@/domain/time';
+import { formatClock, formatLongDate, toHelsinkiLocal } from '@/domain/time';
 import type { Itinerary, Place, PlanResult, RoutingIssue } from '@/domain/types';
 import { api, isAbort } from '@/lib/api';
 import { getItem } from '@/lib/storage';
@@ -194,7 +194,7 @@ export function Planner() {
           <Icon.search size={20} />
         </button>
       ) : (
-        <SearchForm value={draft} onChange={setDraft} onSubmit={submit} busy={status.kind === 'loading'} />
+        <SearchForm value={draft} onChange={setDraft} onSubmit={submit} busy={status.kind === 'loading'} onCancel={hasSearch ? () => { setDraft(submitted); setEditing(false); } : undefined} />
       )}
 
       {!hasSearch && <HomeSections onPick={(from, to) => go({ ...draft, from, to })} />}
@@ -228,7 +228,7 @@ function StaleNotice({ at, onRefresh }: { at: string; onRefresh: () => void }) {
 function ResultList({ result, labels, onOpen, onMore, paging, searchAt }: {
   result: PlanResult; labels: Map<string, import('@/domain/ranking').Label[]>; onOpen: (i: Itinerary) => void; onMore: (d: 'earlier' | 'later') => void; paging: 'earlier' | 'later' | null; searchAt: SearchState['when'];
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const list = result.itineraries;
   const walkingBetter = result.issues.includes('WALKING_BETTER_THAN_TRANSIT');
   if (!list.length) {
@@ -239,7 +239,7 @@ function ResultList({ result, labels, onOpen, onMore, paging, searchAt }: {
         {!result.issues.includes('OUTSIDE_BOUNDS') && <TomorrowLink />}
         <a className="btn btn-text" href="https://opas.matka.fi/" target="_blank" rel="noopener noreferrer">{t.states.officialPlanner}</a>
       </>}>
-        {searchAt.type !== 'now' && <p className="caption">{searchAt.at.replace('T', ' ')}</p>}
+        {searchAt.type !== 'now' && <p className="caption">{`${searchAt.type === 'arrive' ? t.when.arrive : t.when.depart} ${formatLongDate(`${searchAt.at.slice(0, 10)}T12:00:00Z`, locale)} ${searchAt.at.slice(11, 16)}`}</p>}
       </Notice>
     );
   }

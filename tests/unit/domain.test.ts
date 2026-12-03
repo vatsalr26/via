@@ -136,3 +136,17 @@ describe('dedupeItineraries', () => {
     expect(dedupeItineraries([metroEnd, walkEnd(21)])).toHaveLength(2);
   });
 });
+
+describe('alerts in effect for a journey', async () => {
+  const { alertApplies, splitAlerts } = await import('@/domain/alerts');
+  const base = { id: 'a', header: 'h', description: '', severity: 'warning' as const };
+  const trip = ['2026-12-03T08:00:00+02:00', '2026-12-03T09:00:00+02:00'] as const;
+  it('no periods means current', () => expect(alertApplies({ ...base, periods: [] }, ...trip)).toBe(true));
+  it('a period next week does not apply today', () => expect(alertApplies({ ...base, periods: [{ start: '2026-12-07T00:00:00+02:00', end: '2026-12-08T00:00:00+02:00' }] }, ...trip)).toBe(false));
+  it('an open-ended period that has started applies', () => expect(alertApplies({ ...base, periods: [{ start: '2026-12-01T00:00:00+02:00' }] }, ...trip)).toBe(true));
+  it('splits and sorts by severity', () => {
+    const r = splitAlerts([{ ...base, id: 'i', severity: 'info', periods: [] }, { ...base, id: 's', severity: 'severe', periods: [] }, { ...base, id: 'f', periods: [{ start: '2027-01-01T00:00:00Z' }] }], ...trip);
+    expect(r.now.map(a => a.id)).toEqual(['s', 'i']);
+    expect(r.later.map(a => a.id)).toEqual(['f']);
+  });
+});

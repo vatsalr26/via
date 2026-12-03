@@ -13,7 +13,7 @@ export function activePrefCount(p: Prefs) {
   return [p.fewerChanges, p.lessWalking, p.wheelchair, p.modes.length > 0, p.bike !== 'none', p.walkSpeed !== 'normal'].filter(Boolean).length;
 }
 
-export function SearchForm({ value, onChange, onSubmit, busy }: { value: SearchState; onChange: (s: SearchState) => void; onSubmit: () => void; busy?: boolean }) {
+export function SearchForm({ value, onChange, onSubmit, onCancel, busy }: { value: SearchState; onChange: (s: SearchState) => void; onSubmit: () => void; onCancel?: () => void; busy?: boolean }) {
   const { t } = useI18n();
   const [loc, setLoc] = useState<'denied' | 'unavailable' | null>(null);
   const [tried, setTried] = useState(false);
@@ -23,6 +23,7 @@ export function SearchForm({ value, onChange, onSubmit, busy }: { value: SearchS
   return (
     <form
       className="search-card" role="search" aria-label={t.search.find}
+      onKeyDown={e => { if (e.key === 'Escape' && onCancel && !e.defaultPrevented) onCancel(); }}
       onSubmit={e => { e.preventDefault(); setTried(true); if (ready) onSubmit(); }}
     >
       <div className="fields has-swap">
@@ -40,6 +41,7 @@ export function SearchForm({ value, onChange, onSubmit, busy }: { value: SearchS
         <button type="submit" className="btn btn-primary" aria-disabled={!ready} disabled={busy}>
           {busy ? t.search.searching : t.search.find}
         </button>
+        {onCancel && <button type="button" className="btn btn-text" onClick={onCancel}>{t.common.cancel}</button>}
       </div>
     </form>
   );
