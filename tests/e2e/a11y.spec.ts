@@ -7,6 +7,8 @@ import { expect, test, type Page } from '@playwright/test';
 const JOURNEY = '/?from=60.29205,25.04422,station,,Tikkurila&to=60.17184,24.94129,station,,Helsinki%20Central%20Station';
 
 async function audit(page: Page) {
+  // Check the settled page: entrance animations fade content in, and mid-fade colours are not what people read.
+  await page.waitForFunction(() => document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).every(a => a.playState === 'finished'));
   const r = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .exclude('.maplibregl-canvas') // the map canvas is decorative; the panel carries the same content

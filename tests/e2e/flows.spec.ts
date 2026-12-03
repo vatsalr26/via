@@ -68,20 +68,37 @@ test('saved place can be labelled Home and used to plan', async ({ page }) => {
   await expect(page.getByRole('combobox', { name: 'To', exact: true })).toHaveValue(/Kamppi/);
 });
 
-test('multi-city trip link restores the stops', async ({ page }) => {
+test('multi-city: add cities, connections plan themselves, link restores the trip', async ({ page }) => {
   await page.goto('/trips');
-  for (const q of ['Helsinki', 'Tampere']) {
-    const f = page.getByRole('combobox', { name: 'Add a city' });
+  for (const [label, q] of [['Where does the trip start?', 'Helsinki'], ['Add a city', 'Tampere'], ['Add a city', 'Turku']] as const) {
+    const f = page.getByRole('combobox', { name: label });
     await f.fill(q);
     await expect(page.getByRole('option').filter({ hasText: q }).first()).toBeVisible();
     await f.press('Enter');
-    await expect(page.locator('.trip-stop').filter({ hasText: q })).toBeVisible();
+    await expect(page.locator('.trip-item').filter({ hasText: q })).toBeVisible();
   }
+  // Each new journey gets the day after the previous one.
+  const days = await page.locator('.trip-when input[type=date]').evaluateAll(els => els.map(e => (e as HTMLInputElement).value));
+  expect(days).toHaveLength(2);
+  expect(days[1]! > days[0]!).toBe(true);
+  // Connections are found without pressing anything.
+  await expect(page.locator('a.trip-leg')).toHaveCount(2, { timeout: 45_000 });
+  // Moving a city keeps the dates in order.
+  await page.getByRole('button', { name: 'Move down: Tampere' }).click();
+  await expect(page.locator('.trip-item .title')).toHaveText(['Helsinki', 'Turku', 'Tampere']);
+  expect(await page.locator('.trip-when input[type=date]').evaluateAll(els => els.map(e => (e as HTMLInputElement).value))).toEqual(days);
   const url = page.url();
   expect(url).toContain('t=');
   await page.goto('/');
   await page.goto(url);
-  await expect(page.locator('.trip-stop')).toHaveCount(2);
+  await expect(page.locator('.trip-item')).toHaveCount(3);
+});
+
+test('multi-city: a starter route fills the plan', async ({ page }) => {
+  await page.goto('/trips');
+  await page.getByRole('button', { name: /Helsinki → Tampere → Turku/ }).click();
+  await expect(page.locator('.trip-item')).toHaveCount(3);
+  await expect(page.getByText(/2 nights/)).toBeVisible();
 });
 
 test('departures page offers nearby and stop search', async ({ page }) => {
