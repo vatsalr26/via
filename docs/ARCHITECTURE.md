@@ -75,7 +75,11 @@ service period" hands over to the next one.
 
 When a router finds nothing in its default search window (a few hours), or answers empty with no
 reason, the same search runs again over 24 h: long-distance and rural services may run only a few
-times a day. If there is still no public transport option, a last search allows a car or taxi ride
+times a day. If there is still no public transport option and the person's options narrow the
+search (wheelchair accessible, fewer changes, less walking, transport modes), VIA searches again
+without them — wheelchair alone first, since operators' accessibility data is patchy — and returns
+`relaxed` with the options it set aside; the UI says so prominently. Paging cursors carry an
+`x=<options>:` prefix so earlier/later repeat the same search. Then a last search allows a car or taxi ride
 to the first stop and from the last one (`CAR_DROP_OFF` / `CAR_PICKUP`, 12 h window). Rides shorter
 than 1.5 km are dropped, the result carries the `NEEDS_RIDE` issue so the UI explains it, and its
 paging cursors are prefixed `ride:` so earlier/later keep the same modes. When a search returns

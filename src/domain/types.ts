@@ -135,6 +135,9 @@ export interface Itinerary {
   accessibilityScore?: number;
 }
 
+/** Search options VIA may set aside when they rule out every connection. */
+export type RelaxableOption = 'wheelchair' | 'fewerChanges' | 'lessWalking' | 'modes';
+
 export type RouterId = 'hsl' | 'waltti' | 'varely' | 'finland';
 
 export type RoutingIssue =
@@ -162,6 +165,8 @@ export interface PlanResult {
   fetchedAt: string;
   /** The search time the router used. */
   searchDateTime?: string;
+  /** Options that had to be ignored because nothing matched them (VIA's fallback). */
+  relaxed?: RelaxableOption[];
 }
 
 export interface Departure {

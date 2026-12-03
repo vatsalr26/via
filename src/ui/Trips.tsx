@@ -10,7 +10,7 @@ import { formatClock, formatDay, toHelsinkiLocal } from '@/domain/time';
 import type { Itinerary, Place, PlanResult } from '@/domain/types';
 import { api, isAbort } from '@/lib/api';
 import { getItem, useStored, write } from '@/lib/storage';
-import { errorMessage, LegChain } from './common';
+import { errorMessage, LegChain, relaxedNames } from './common';
 import { Icon } from './icons';
 import { useI18n } from './i18n';
 import { useDebounced } from './hooks';
@@ -125,17 +125,10 @@ export function Trips() {
         const [coords, at] = k.split('@') as [string, string];
         const [from, to] = coords.split('>').map(c => { const [lat, lon] = c.split(',').map(Number); return { lat: lat!, lon: lon! }; }) as [{ lat: number; lon: number }, { lat: number; lon: number }];
         let res: LegResult;
-        const plan = (p: typeof prefs) => api<PlanResult>('/api/plan', { timeoutMs: 26_000, method: 'POST', signal: ctrl.signal, body: JSON.stringify({ from: { ...from, name: 'A' }, to: { ...to, name: 'B' }, when: { type: 'depart', at }, prefs: p, lang: locale }) });
         try {
-          let r = await plan(prefs);
-          // Options like "wheelchair accessible" can rule out every long-distance connection (operators'
-          // accessibility data is patchy). Rather than a dead end, find one without them and say so.
-          const strict = [prefs.wheelchair && t.prefs.wheelchair, prefs.fewerChanges && t.prefs.fewerChanges, prefs.lessWalking && t.prefs.lessWalking, prefs.modes.length > 0 && t.prefs.modes].filter(Boolean).join(', ');
-          let relaxed: string | undefined;
-          if (!r.itineraries.length && strict && !r.issues.includes('OUTSIDE_SERVICE_PERIOD')) {
-            r = await plan({ ...prefs, wheelchair: false, fewerChanges: false, lessWalking: false, modes: [] });
-            relaxed = strict;
-          }
+          // The server sets options aside (and says so) when they rule out every connection.
+          const r = await api<PlanResult>('/api/plan', { timeoutMs: 26_000, method: 'POST', signal: ctrl.signal, body: JSON.stringify({ from: { ...from, name: 'A' }, to: { ...to, name: 'B' }, when: { type: 'depart', at }, prefs, lang: locale }) });
+          const relaxed = r.relaxed?.length ? relaxedNames(r.relaxed, t) : undefined;
           const labels = labelItineraries(r.itineraries);
           const best = r.itineraries.find(x => labels.get(x.key)?.some(l => l.kind === 'recommended')) ?? r.itineraries[0];
           res = best ? { status: 'ok', it: best, source: r.source, relaxed, ride: r.issues.includes('NEEDS_RIDE') } : { status: 'none', note: r.issues.includes('OUTSIDE_SERVICE_PERIOD') ? t.trips.beyondTimetable : undefined };
@@ -285,7 +278,7 @@ function TripLeg({ r, from, to }: { r: LegResult; from: Place; to: Place }) {
   if (r.status === 'none') return <div className="trip-leg"><p>{t.trips.noConnection}</p>{r.note && <p className="caption">{r.note}</p>}</div>;
   const it = r.it;
   const prefs = getItem('prefs') ?? DEFAULT_PREFS;
-  const q = searchToParams({ from, to, when: { type: 'depart', at: toHelsinkiLocal(it.start).slice(0, 16) }, prefs: r.relaxed ? { ...prefs, wheelchair: false, fewerChanges: false, lessWalking: false, modes: [] } : prefs });
+  const q = searchToParams({ from, to, when: { type: 'depart', at: toHelsinkiLocal(it.start).slice(0, 16) }, prefs });
   q.set('i', it.key);
   return (
     <Link href={`/?${q}` as never} className="trip-leg found">

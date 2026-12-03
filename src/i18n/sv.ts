@@ -109,6 +109,7 @@ const sv: Dict = {
     tryTomorrow: 'Prova i morgon bitti',
     walkingBetter: 'Här går det snabbare att gå än att åka kollektivt.',
     needsRide: 'Ingen hållplats ligger på gångavstånd, så de här rutterna innehåller en bil- eller taxiresa till eller från närmaste hållplats.',
+    relaxed: (opts: string) => `Ingen resa matchar dina val (${opts}), så de här resorna bortser från dem. Kontrollera att de passar dig innan du reser.`,
     outsideCoverage: 'VIA täcker Finland och förbindelser till Estland. Platsen ligger utanför det området.',
     outsideService: 'Det finns ännu inga tidtabeller för det här datumet. Tidtabellerna gäller oftast de närmaste veckorna.',
     locationNotFound: 'Vi hittade ingen hållplats eller gata nära en av platserna. Prova en gata eller station i närheten.',

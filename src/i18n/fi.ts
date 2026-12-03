@@ -109,6 +109,7 @@ const fi: Dict = {
     tryTomorrow: 'Kokeile huomisaamua',
     walkingBetter: 'Kävellen pääset tässä nopeammin kuin joukkoliikenteellä.',
     needsRide: 'Kävelymatkan päässä ei ole pysäkkiä, joten näissä reiteissä on automatka tai taksimatka lähimmälle pysäkille tai sieltä pois.',
+    relaxed: (opts: string) => `Valinnoillasi (${opts}) ei löytynyt reittiä, joten nämä reitit ohittavat ne. Tarkista ennen matkaa, että reitti sopii sinulle.`,
     outsideCoverage: 'VIA kattaa Suomen ja yhteydet Viroon. Tämä paikka on alueen ulkopuolella.',
     outsideService: 'Tälle päivälle ei ole vielä aikataulutietoja. Aikataulut kattavat yleensä muutaman seuraavan viikon.',
     locationNotFound: 'Toisen paikan läheltä ei löytynyt pysäkkiä tai katua. Kokeile läheistä katua tai asemaa.',

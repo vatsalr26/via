@@ -116,6 +116,7 @@ const en = {
     tryTomorrow: 'Try tomorrow morning',
     walkingBetter: 'Walking is quicker than public transport here.',
     needsRide: 'No stop is within walking distance, so these routes include a car or taxi ride to or from the nearest stop.',
+    relaxed: (opts: string) => `No route matches your options (${opts}), so these routes ignore them. Check they suit you before you travel.`,
     outsideCoverage: 'VIA covers Finland, and connections to Estonia. This place is outside that area.',
     outsideService: 'There is no timetable data for this date yet. Timetables usually cover the next few weeks.',
     locationNotFound: 'We could not find a stop or street near one of these places. Try a nearby street or station.',

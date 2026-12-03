@@ -55,6 +55,11 @@ export function Notice({ tone = 'info', title, children, actions }: { tone?: 'in
 }
 
 /** Plain-language message and next step for an API failure. */
+/** "Wheelchair accessible, Fewer changes": the options the planner had to set aside. */
+export function relaxedNames(keys: import('@/domain/types').RelaxableOption[], t: Dict): string {
+  return keys.map(k => t.prefs[k]).join(', ');
+}
+
 export function errorMessage(e: unknown, t: Dict): string {
   const code = e instanceof ApiFailure ? e.code : 'NETWORK';
   switch (code) {

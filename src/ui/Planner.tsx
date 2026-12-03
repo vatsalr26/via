@@ -10,7 +10,7 @@ import { formatClock, formatLongDate, toHelsinkiLocal } from '@/domain/time';
 import type { Itinerary, Place, PlanResult, RoutingIssue } from '@/domain/types';
 import { api, isAbort } from '@/lib/api';
 import { getItem } from '@/lib/storage';
-import { ErrorNotice, Notice, Skeleton } from './common';
+import { ErrorNotice, Notice, relaxedNames, Skeleton } from './common';
 import { Icon, ModeIcon } from './icons';
 import { useI18n } from './i18n';
 import { useHydrated, useNow, useOnline } from './hooks';
@@ -265,6 +265,7 @@ function ResultList({ result, labels, onOpen, onMore, paging, searchAt }: {
   return (
     <>
       {walkingBetter && <Notice><p>{t.states.walkingBetter}</p></Notice>}
+      {result.relaxed?.length ? <Notice tone="alert"><p>{t.states.relaxed(relaxedNames(result.relaxed, t))}</p></Notice> : null}
       {result.issues.includes('NEEDS_RIDE') && <Notice><p>{t.states.needsRide}</p></Notice>}
       <div className="pager">
         <button type="button" className="btn-text" disabled={!result.earlier || !!paging} onClick={() => onMore('earlier')}>{paging === 'earlier' ? t.results.loadingMore : <><Icon.up size={16} />{t.results.earlier}</>}</button>

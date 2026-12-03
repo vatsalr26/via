@@ -116,6 +116,38 @@ describe('POST /api/plan', async () => {
     expect(body.itineraries.length).toBeGreaterThan(0);
   });
 
+  it('sets aside wheelchair first when options rule out every route, and says so', async () => {
+    const prefs = { fewerChanges: true, lessWalking: false, wheelchair: true, modes: [], bike: 'none', walkSpeed: 'normal' };
+    const korso = { ...planBody, from: { name: 'Korso', lat: 60.3633, lon: 25.0328 }, to: { name: 'Möysä', lat: 60.9805, lon: 25.7011 }, prefs };
+    fetchMock
+      .mockResolvedValueOnce(json(empty('NO_TRANSIT_CONNECTION')))
+      .mockResolvedValueOnce(json(fixture('digitransit-plan-hsl.json')));
+    const body = await (await POST(post(korso))).json();
+    const vars = fetchMock.mock.calls.map(c => JSON.parse(c[1].body).variables);
+    expect(vars[0].prefs.accessibility).toEqual({ wheelchair: { enabled: true } });
+    expect(vars[1].prefs.accessibility).toBeUndefined();
+    expect(vars[1].prefs.transit).toEqual({ transfer: { cost: 600 } }); // fewer changes kept
+    expect(body.relaxed).toEqual(['wheelchair']);
+    expect(body.itineraries.length).toBeGreaterThan(0);
+    if (body.later) expect(body.later.startsWith('x=wheelchair:')).toBe(true);
+
+    // The next page repeats the same relaxed search.
+    fetchMock.mockClear();
+    fetchMock.mockResolvedValueOnce(json(fixture('digitransit-plan-hsl.json')));
+    const page = await (await POST(post({ ...korso, cursor: { value: 'x=wheelchair:abcdefgh', router: 'finland', direction: 'later' } }))).json();
+    const pv = JSON.parse(fetchMock.mock.calls[0]![1].body).variables;
+    expect(pv.after).toBe('abcdefgh');
+    expect(pv.prefs.accessibility).toBeUndefined();
+    expect(page.relaxed).toEqual(['wheelchair']);
+  });
+
+  it('keeps options when they still give routes', async () => {
+    fetchMock.mockResolvedValueOnce(json(fixture('digitransit-plan-hsl.json')));
+    const body = await (await POST(post({ ...planBody, prefs: { fewerChanges: false, lessWalking: false, wheelchair: true, modes: [], bike: 'none', walkSpeed: 'normal' } }))).json();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(body.relaxed).toBeUndefined();
+  });
+
   it('answers STALE_PAGE for an empty or unreadable results cursor', async () => {
     const empty1 = await POST(post({ ...planBody, cursor: { value: 'ride:', router: 'finland', direction: 'later' } }));
     expect(empty1.status).toBe(410);

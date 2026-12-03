@@ -1,6 +1,6 @@
 import type { VariablesOf } from 'gql.tada';
 import { dedupeItineraries } from '@/domain/dedupe';
-import type { BikeStation, Departure, DeparturesResult, Itinerary, LatLon, Locale, PlanResult, RouterId, RoutingIssue, ServiceAlert } from '@/domain/types';
+import type { BikeStation, Departure, DeparturesResult, Itinerary, LatLon, Locale, PlanResult, RelaxableOption, RouterId, RoutingIssue, ServiceAlert } from '@/domain/types';
 import { dedupeDepartures, upcoming } from '@/domain/departures';
 import { AppError } from '@/server/errors';
 import { TtlCache } from '@/server/cache';
@@ -55,8 +55,22 @@ export function planVariables(req: PlanRequest): VariablesOf<typeof PlanQuery> {
 const FALLBACK_CODES = new Set(['OUTSIDE_BOUNDS', 'LOCATION_NOT_FOUND', 'NO_STOPS_IN_RANGE', 'OUTSIDE_SERVICE_PERIOD']);
 /** No transit found for these reasons may mean a stop is just beyond walking distance. */
 const RIDE_CODES = new Set(['NO_STOPS_IN_RANGE', 'NO_TRANSIT_CONNECTION', 'NO_TRANSIT_CONNECTION_IN_SEARCH_WINDOW']);
-/** Cursor prefix for pages of a "ride to the stop" search, so paging keeps the same modes. */
+/** Cursor prefixes, so paging repeats the same kind of search: options set aside, and/or a ride to the stop. */
 const RIDE_CURSOR = 'ride:';
+/** "x=wheelchair.modes:" — which options the first page set aside. */
+const RELAXED_CURSOR = /^x=([a-zA-Z.]+):/;
+const RELAXABLE: readonly RelaxableOption[] = ['wheelchair', 'fewerChanges', 'lessWalking', 'modes'];
+
+/** Options that narrow the search and can rule out every connection. */
+const strictOptions = (p: PlanRequest['prefs']): RelaxableOption[] =>
+  [p.wheelchair && 'wheelchair', p.fewerChanges && 'fewerChanges', p.lessWalking && 'lessWalking', p.modes.length > 0 && 'modes'].filter((x): x is RelaxableOption => !!x);
+const relaxPrefs = (p: PlanRequest['prefs'], keys: readonly RelaxableOption[] = RELAXABLE): PlanRequest['prefs'] => ({
+  ...p,
+  ...(keys.includes('wheelchair') ? { wheelchair: false } : {}),
+  ...(keys.includes('fewerChanges') ? { fewerChanges: false } : {}),
+  ...(keys.includes('lessWalking') ? { lessWalking: false } : {}),
+  ...(keys.includes('modes') ? { modes: [] } : {}),
+});
 /** Shorter car legs than this are walkable; such itineraries are dropped from ride results. */
 const MIN_RIDE_M = 1500;
 
@@ -84,7 +98,7 @@ function abortable<T>(p: Promise<T>, signal?: AbortSignal): Promise<T> {
 
 const hasTransit = (i: Itinerary) => i.legs.some(l => l.transit);
 
-async function planOn(router: RouterId, vars: Vars, req: PlanRequest, ride: boolean): Promise<PlanResult> {
+async function planOn(router: RouterId, vars: Vars, req: PlanRequest, ride: boolean, relaxed?: RelaxableOption[]): Promise<PlanResult> {
   let res = await abortable(runPlan(router, vars), req.signal);
   // Long-distance and rural routes may run only a few times a day, beyond the router's
   // default window (a couple of hours). Look across a whole day before saying there is nothing.
@@ -102,7 +116,7 @@ async function planOn(router: RouterId, vars: Vars, req: PlanRequest, ride: bool
     itineraries = itineraries.filter(i => hasTransit(i) && i.legs.every(l => l.mode !== 'TAXI' || l.distance >= MIN_RIDE_M));
     if (itineraries.some(i => i.legs.some(l => l.mode === 'TAXI'))) issues.push('NEEDS_RIDE');
   }
-  const cur = (c: string | null | undefined) => (c ? (ride ? RIDE_CURSOR + c : c) : undefined);
+  const cur = (c: string | null | undefined) => (c ? (relaxed?.length ? `x=${relaxed.join('.')}:` : '') + (ride ? RIDE_CURSOR : '') + c : undefined);
   return {
     itineraries,
     issues,
@@ -112,6 +126,7 @@ async function planOn(router: RouterId, vars: Vars, req: PlanRequest, ride: bool
     later: conn.pageInfo.hasNextPage ? cur(conn.pageInfo.endCursor) : undefined,
     fetchedAt: new Date().toISOString(),
     searchDateTime: conn.searchDateTime ?? undefined,
+    ...(relaxed?.length ? { relaxed } : {}),
   };
 }
 
@@ -124,21 +139,9 @@ function rideVars(vars: Vars): Vars {
 
 async function plan(req: PlanRequest): Promise<PlanResult> {
   if (!covered(req.from, req.to)) throw new AppError('OUTSIDE_COVERAGE', 'VIA plans journeys in Finland (and to Estonia).');
-  // Paging a ride search: keep its modes.
-  const rideCursor = req.cursor?.value.startsWith(RIDE_CURSOR);
-  const cleanReq: PlanRequest = rideCursor && req.cursor ? { ...req, cursor: { ...req.cursor, value: req.cursor.value.slice(RIDE_CURSOR.length) } } : req;
-  if (cleanReq.cursor && !cleanReq.cursor.value) throw new AppError('STALE_PAGE', 'This page of results is no longer available.');
-  const vars = planVariables(cleanReq);
-  if (req.cursor) {
-    try {
-      return await planOn(req.cursor.router, rideCursor ? rideVars(vars) : vars, cleanReq, !!rideCursor);
-    } catch (e) {
-      // The router rejects cursors it cannot read (tampered, or from an older timetable).
-      if (e instanceof AppError && e.code === 'UPSTREAM_ERROR' && e.message.startsWith('Digitransit:')) throw new AppError('STALE_PAGE', 'This page of results is no longer available.');
-      throw e;
-    }
-  }
+  if (req.cursor) return planPage(req, req.cursor);
 
+  const vars = planVariables(req);
   const routers = routerOrder(req.from, req.to);
   let best: PlanResult | undefined;
   let failure: unknown;
@@ -159,20 +162,72 @@ async function plan(req: PlanRequest): Promise<PlanResult> {
       log('warn', 'plan.router_failed', { router, error: e });
     }
   }
-  // Nothing by public transport alone. In the countryside the nearest stop is often a few
-  // kilometres away: offer routes that start or end with a car or taxi ride to that stop.
-  // Only when a router really answered: after upstream failures there is nothing to improve on.
-  if (best && !best.itineraries.some(hasTransit) && req.prefs.bike === 'none' && (!best.issues.length || best.issues.some(c => RIDE_CODES.has(c)))) {
-    try {
-      const ride = await planOn('finland', rideVars(vars), req, true);
-      if (ride.itineraries.length) { log('info', 'plan.ride_fallback', { itineraries: ride.itineraries.length }); return ride; }
-    } catch (e) {
-      if (req.signal?.aborted) throw e;
-      log('warn', 'plan.ride_failed', { error: e });
-    }
+  // Nothing by public transport, although a router really answered (after upstream failures
+  // there is nothing to improve on, and "outside the timetable" is not fixed by trying harder).
+  if (best && !best.itineraries.some(hasTransit) && (!best.issues.length || best.issues.some(c => RIDE_CODES.has(c)))) {
+    const rescued = await fallbacks(req, best.router);
+    if (rescued) return rescued;
   }
   if (best) return best;
   throw failure instanceof AppError ? failure : new AppError('UPSTREAM_ERROR', 'Journey planning failed.');
+}
+
+/**
+ * Last tries before "no route", cheapest first:
+ * 1. Options such as "wheelchair accessible" often rule out every connection (operators'
+ *    accessibility data is patchy): search without them, and say which were set aside.
+ * 2. In the countryside the nearest stop is often a few kilometres away: allow a car or
+ *    taxi ride to the first stop and from the last one.
+ */
+async function fallbacks(req: PlanRequest, router: RouterId): Promise<PlanResult | null> {
+  const strict = strictOptions(req.prefs);
+  const relaxedReq: PlanRequest = strict.length ? { ...req, prefs: relaxPrefs(req.prefs) } : req;
+  const relaxedVars = planVariables(relaxedReq);
+  const attempt = async (name: string, run: () => Promise<PlanResult>) => {
+    try {
+      const r = await run();
+      if (r.itineraries.some(hasTransit)) { log('info', `plan.${name}`, { itineraries: r.itineraries.length, relaxed: r.relaxed }); return r; }
+    } catch (e) {
+      if (req.signal?.aborted) throw e;
+      log('warn', `plan.${name}_failed`, { error: e });
+    }
+    return null;
+  };
+  // Wheelchair is by far the most common blocker: set aside only that first, keeping the rest.
+  if (req.prefs.wheelchair && strict.length > 1) {
+    const onlyReq: PlanRequest = { ...req, prefs: relaxPrefs(req.prefs, ['wheelchair']) };
+    const r = await attempt('relaxed', () => planOn(router, planVariables(onlyReq), onlyReq, false, ['wheelchair']));
+    if (r) return r;
+  }
+  if (strict.length) {
+    const r = await attempt('relaxed', () => planOn(router, relaxedVars, relaxedReq, false, strict));
+    if (r) return r;
+  }
+  if (req.prefs.bike === 'none') {
+    const r = await attempt('ride', () => planOn('finland', rideVars(relaxedVars), relaxedReq, true, strict));
+    if (r) return r;
+  }
+  return null;
+}
+
+/** Earlier/later pages repeat the kind of search the first page came from. */
+async function planPage(req: PlanRequest, cursor: NonNullable<PlanRequest['cursor']>): Promise<PlanResult> {
+  let value = cursor.value;
+  const m = RELAXED_CURSOR.exec(value);
+  const relaxed = m ? m[1]!.split('.').filter((k): k is RelaxableOption => (RELAXABLE as readonly string[]).includes(k)) : [];
+  if (m) value = value.slice(m[0].length);
+  const ride = value.startsWith(RIDE_CURSOR);
+  if (ride) value = value.slice(RIDE_CURSOR.length);
+  if (!value) throw new AppError('STALE_PAGE', 'This page of results is no longer available.');
+  const pageReq: PlanRequest = { ...req, prefs: relaxPrefs(req.prefs, relaxed), cursor: { ...cursor, value } };
+  const vars = planVariables(pageReq);
+  try {
+    return await planOn(cursor.router, ride ? rideVars(vars) : vars, pageReq, ride, relaxed);
+  } catch (e) {
+    // The router rejects cursors it cannot read (tampered, or from an older timetable).
+    if (e instanceof AppError && e.code === 'UPSTREAM_ERROR' && e.message.startsWith('Digitransit:')) throw new AppError('STALE_PAGE', 'This page of results is no longer available.');
+    throw e;
+  }
 }
 
 const FEED_ROUTER: Record<string, RouterId> = { HSL: 'hsl', HSLlautta: 'hsl', FOLI: 'waltti' };
